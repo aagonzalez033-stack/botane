@@ -1,6 +1,6 @@
 
 /* ==========================================
-   BOTANE | IDENTIDAD VISUAL
+   BOTANE | IDENTIDAD VISUAL GENERAL
    ========================================== */
 
 :root {
@@ -36,11 +36,17 @@ img {
 }
 
 /* ==========================================
-   NAVEGACIÓN
+   NAVEGACIÓN PRINCIPAL
    ========================================== */
+
+.inicio-header {
+    position: relative;
+    z-index: 100;
+}
 
 .inicio-header .navbar {
     height: 82px;
+    min-height: 82px;
     padding: 0;
     background: var(--marfil);
     border-bottom: 1px solid #e8e1d6;
@@ -48,22 +54,31 @@ img {
 
 .inicio-header .navbar .container {
     position: relative;
-    max-width: 1440px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1500px;
     height: 100%;
+    padding-right: 35px;
+    padding-left: 35px;
 }
 
 .inicio-header .navbar-collapse {
-    height: 100%;
-    justify-content: space-between;
+    display: flex !important;
+    flex-basis: 100%;
     align-items: center;
+    justify-content: space-between;
+    height: 100%;
 }
 
 .inicio-header .navbar-brand {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    display: block;
     margin: 0;
+    transform: translate(-50%, -50%);
     color: var(--verde);
     font-family: var(--serif);
     font-size: 2.55rem;
@@ -78,8 +93,9 @@ img {
 .inicio-header .nav-izquierda,
 .inicio-header .nav-derecha {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 23px;
+    gap: 25px;
 }
 
 .inicio-header .nav-link {
@@ -100,13 +116,13 @@ img {
     right: 0;
     bottom: 3px;
     left: 0;
-    height: 2px;
-    background: #8da184;
+    height: 1px;
+    background: var(--verde);
     content: "";
 }
 
 .inicio-header .boton-sesion {
-    padding: 8px 16px !important;
+    padding: 8px 17px !important;
     border: 1px solid #879384;
     border-radius: 25px;
 }
@@ -156,76 +172,77 @@ img {
 }
 
 .marca-movil {
-    display: none;
+    display: none !important;
 }
 
 /* ==========================================
-   PORTADA
+   PORTADA PRINCIPAL
    ========================================== */
 
 .portada-botane {
     position: relative;
+    width: 100%;
+    overflow: hidden;
     background: #eee5d8;
 }
 
 .portada-slide {
     position: relative;
+    width: 100%;
     height: 482px;
     overflow: hidden;
     background-color: #eee5d8;
     background-position: center;
+    background-repeat: no-repeat;
     background-size: cover;
 }
 
-/* Imágenes existentes: no se necesitan archivos nuevos */
+/* Fotografías de las diapositivas */
 
 .portada-uno {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(242,233,220,.97) 0%,
-            rgba(242,233,220,.94) 35%,
-            rgba(242,233,220,.68) 49%,
-            rgba(242,233,220,.05) 73%
-        ),
-        url("https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=2000&q=90");
+    background-image: url("https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=2000&q=90");
 }
 
 .portada-dos {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(242,233,220,.97) 0%,
-            rgba(242,233,220,.91) 38%,
-            rgba(242,233,220,.45) 65%,
-            rgba(242,233,220,.05) 100%
-        ),
-        url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=2000&q=90");
+    background-image: url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=2000&q=90");
 }
 
 .portada-tres {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(242,233,220,.97) 0%,
-            rgba(242,233,220,.90) 38%,
-            rgba(242,233,220,.42) 65%,
-            rgba(242,233,220,.05) 100%
-        ),
-        url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=2000&q=90");
+    background-image: url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=2000&q=90");
+}
+
+/* Capa clara para mantener la legibilidad del texto */
+
+.portada-slide::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(242, 233, 220, .98) 0%,
+        rgba(242, 233, 220, .95) 31%,
+        rgba(242, 233, 220, .82) 45%,
+        rgba(242, 233, 220, .35) 61%,
+        rgba(242, 233, 220, .02) 82%
+    );
+    content: "";
+    pointer-events: none;
 }
 
 .portada-container {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
+    width: 100%;
     height: 100%;
     max-width: 1240px;
 }
 
 .portada-texto {
     position: relative;
-    z-index: 2;
-    width: 56%;
+    z-index: 3;
+    width: 57%;
     padding-bottom: 10px;
 }
 
@@ -235,6 +252,7 @@ img {
     gap: 17px;
     margin-bottom: 24px;
     color: var(--verde);
+    font-family: var(--serif);
     font-size: .7rem;
     font-weight: 700;
     letter-spacing: 2.3px;
@@ -314,12 +332,12 @@ img {
 }
 
 /* ==========================================
-   FLECHAS
+   CONTROLES DEL CARRUSEL
    ========================================== */
 
 .portada-botane .carousel-control-prev,
 .portada-botane .carousel-control-next {
-    z-index: 4;
+    z-index: 5;
     width: 8%;
     opacity: 1;
 }
@@ -344,13 +362,9 @@ img {
     color: white;
 }
 
-/* ==========================================
-   INDICADORES
-   ========================================== */
-
 .portada-indicadores {
     position: absolute;
-    z-index: 5;
+    z-index: 6;
     bottom: 17px;
     left: 50%;
     display: flex;
@@ -382,7 +396,10 @@ img {
 }
 
 .categorias-botane .container {
-    max-width: 1360px;
+    width: 100%;
+    max-width: 1450px;
+    padding-right: 35px;
+    padding-left: 35px;
 }
 
 .titulo-categorias {
@@ -391,9 +408,11 @@ img {
     justify-content: center;
     gap: 21px;
     margin-bottom: 31px;
+    text-align: center;
 }
 
 .titulo-categorias span {
+    display: block;
     width: 75px;
     height: 1px;
     background: #b9b9aa;
@@ -408,36 +427,43 @@ img {
     letter-spacing: 2.5px;
 }
 
+/* Tarjetas panorámicas */
+
 .tarjeta-categoria {
     position: relative;
     display: block;
+    width: 100%;
     height: 141px;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 13px;
     background: #d8ddcb;
+}
+
+.tarjeta-categoria img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s ease;
 }
 
 .tarjeta-categoria::after {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(
         90deg,
-        rgba(25,48,31,.38),
-        rgba(25,48,31,.02)
+        rgba(25, 48, 31, .48),
+        rgba(25, 48, 31, .12) 65%,
+        rgba(25, 48, 31, .02)
     );
     content: "";
-    transition: .3s;
+    transition: background .3s ease;
 }
 
 .tarjeta-categoria:hover::after {
-    background: rgba(25,48,31,.25);
-}
-
-.tarjeta-categoria img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .5s;
+    background: rgba(25, 48, 31, .28);
 }
 
 .tarjeta-categoria:hover img {
@@ -447,13 +473,13 @@ img {
 .tarjeta-categoria > span {
     position: absolute;
     z-index: 2;
-    bottom: 17px;
+    bottom: 16px;
     left: 20px;
     color: white;
     font-family: var(--serif);
     font-size: 1.48rem;
     font-style: italic;
-    text-shadow: 0 1px 5px rgba(0,0,0,.3);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .3);
 }
 
 .tarjeta-categoria b {
@@ -464,7 +490,7 @@ img {
 }
 
 /* ==========================================
-   OTRAS PÁGINAS DE BOTANE
+   ESTILOS GENERALES DE LAS DEMÁS PÁGINAS
    ========================================== */
 
 body:not(.inicio-botane) .navbar {
@@ -520,8 +546,10 @@ body:not(.inicio-botane) .hero h1 {
 .form-control:focus,
 .form-select:focus {
     border-color: #82977b;
-    box-shadow: 0 0 0 .2rem rgba(113,141,112,.15);
+    box-shadow: 0 0 0 .2rem rgba(113, 141, 112, .15);
 }
+
+/* Catálogo */
 
 #listaProductos .card {
     height: 100%;
@@ -551,6 +579,8 @@ body:not(.inicio-botane) .hero h1 {
     color: var(--verde);
 }
 
+/* Detalle y carrito */
+
 #detalleProducto {
     padding-top: 25px;
     padding-bottom: 50px;
@@ -564,25 +594,32 @@ body:not(.inicio-botane) .hero h1 {
     background: #fffdf8;
 }
 
-footer:not(.footer-inicio) {
+/* Pie de página */
+
+footer:not(.inicio-footer) {
     padding: 35px 15px;
     background: var(--verde);
     color: white;
     text-align: center;
 }
 
-footer:not(.footer-inicio) a {
+footer:not(.inicio-footer) a {
     color: #d7e2ce;
 }
 
 /* ==========================================
-   RESPONSIVE
+   RESPONSIVE: TABLET
    ========================================== */
 
 @media (max-width: 1199px) {
+    .inicio-header .navbar .container {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
     .inicio-header .nav-izquierda,
     .inicio-header .nav-derecha {
-        gap: 13px;
+        gap: 15px;
     }
 
     .inicio-header .navbar-brand {
@@ -598,6 +635,7 @@ footer:not(.footer-inicio) a {
 @media (max-width: 991px) {
     .inicio-header .navbar {
         height: 72px;
+        min-height: 72px;
     }
 
     .inicio-header .navbar .container {
@@ -611,9 +649,10 @@ footer:not(.footer-inicio) a {
     }
 
     .marca-movil {
-        display: block;
+        display: block !important;
         margin-left: auto;
         color: var(--verde);
+        font-family: var(--serif);
         font-size: 1.6rem;
         letter-spacing: 4px;
     }
@@ -633,7 +672,7 @@ footer:not(.footer-inicio) a {
         top: 72px;
         right: 0;
         left: 0;
-        z-index: 20;
+        z-index: 30;
         display: none !important;
         height: auto;
         padding: 15px 25px;
@@ -647,6 +686,8 @@ footer:not(.footer-inicio) a {
 
     .inicio-header .nav-izquierda,
     .inicio-header .nav-derecha {
+        display: flex;
+        flex-direction: column;
         align-items: flex-start;
         gap: 3px;
     }
@@ -662,18 +703,36 @@ footer:not(.footer-inicio) a {
     .portada-texto h1 {
         font-size: 3.8rem;
     }
+
+    .categorias-botane .container {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
 }
+
+/* ==========================================
+   RESPONSIVE: MÓVIL
+   ========================================== */
 
 @media (max-width: 575px) {
     .portada-slide {
         height: 490px;
-        background-position: 62% center;
+        background-position: 65% center;
     }
 
     .portada-uno,
     .portada-dos,
     .portada-tres {
-        background-position: center, 65% center;
+        background-position: 65% center;
+    }
+
+    .portada-slide::before {
+        background: linear-gradient(
+            90deg,
+            rgba(242, 233, 220, .97),
+            rgba(242, 233, 220, .88) 65%,
+            rgba(242, 233, 220, .45)
+        );
     }
 
     .portada-container {
@@ -683,7 +742,7 @@ footer:not(.footer-inicio) a {
 
     .portada-texto {
         width: 100%;
-        padding-top: 40px;
+        padding-top: 35px;
     }
 
     .portada-texto h1 {
@@ -729,6 +788,11 @@ footer:not(.footer-inicio) a {
 
     .categorias-botane {
         padding: 30px 0;
+    }
+
+    .categorias-botane .container {
+        padding-right: 15px;
+        padding-left: 15px;
     }
 
     .titulo-categorias {
