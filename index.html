@@ -1,11 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Botane | La esencia de la naturaleza</title>
+
     <meta name="description" content="Productos botánicos cuidadosamente seleccionados para tu bienestar cotidiano.">
+    <meta name="keywords" content="Botane, productos naturales, botánica, extractos, aceites, infusiones">
+    <meta name="author" content="Equipo Botane">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
@@ -13,220 +18,412 @@
 
 <body class="inicio-botane">
 
-<header class="inicio-header">
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
+    <!-- NAVEGACIÓN -->
+    <header class="inicio-header">
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false"
-                aria-label="Abrir menú">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
 
-            <a class="marca-movil" href="index.html">✳ BOTANE</a>
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
 
-            <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                <ul class="navbar-nav nav-izquierda">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                </ul>
-
-                <a class="navbar-brand" href="index.html">
-                    <span>✳</span> BOTANE
+                <a class="marca-movil" href="index.html">
+                    ✳ BOTANE
                 </a>
 
-                <ul class="navbar-nav nav-derecha">
-                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cuenta.html">Mi cuenta</a></li>
-                    <li class="nav-item"><a class="nav-link boton-sesion" href="cuenta.html">Iniciar sesión</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link icono-nav" href="productos.html#catalogo" aria-label="Buscar">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                                <path d="m16 16 5 5"></path>
-                            </svg>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <!-- MENÚ IZQUIERDO -->
+                    <ul class="navbar-nav nav-izquierda">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Inicio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="productos.html">Productos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="nosotros.html">Nosotros</a>
+                        </li>
+
+                    </ul>
+
+                    <!-- LOGOTIPO CENTRAL -->
+                    <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
+                        <span>✳</span> BOTANE
+                    </a>
+
+                    <!-- MENÚ DERECHO -->
+                    <ul class="navbar-nav nav-derecha">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto.html">Contacto</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="cuenta.html">Mi cuenta</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link boton-sesion" href="cuenta.html">
+                                Iniciar sesión
+                            </a>
+                        </li>
+
+                        <!-- BUSCADOR -->
+                        <li class="nav-item">
+                            <a class="nav-link icono-nav"
+                                href="productos.html#catalogo"
+                                aria-label="Buscar productos">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                    <path d="m16 16 5 5"></path>
+                                </svg>
+
+                            </a>
+                        </li>
+
+                        <!-- CARRITO -->
+                        <li class="nav-item">
+                            <a class="nav-link icono-nav icono-carrito"
+                                href="carrito.html"
+                                aria-label="Ver carrito">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
+                                    <circle cx="9" cy="20" r="1"></circle>
+                                    <circle cx="18" cy="20" r="1"></circle>
+                                </svg>
+
+                                <span id="contadorCarrito" class="contador-nav">0</span>
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PORTADA PRINCIPAL -->
+        <section class="portada-botane" id="inicio">
+
+            <div id="carruselBotane"
+                class="carousel slide"
+                data-bs-ride="carousel"
+                data-bs-interval="6500">
+
+                <div class="carousel-inner">
+
+                    <!-- DIAPOSITIVA 1 -->
+                    <div class="carousel-item active">
+
+                        <div class="portada-slide portada-uno">
+
+                            <div class="container portada-container">
+
+                                <div class="portada-texto">
+
+                                    <span class="portada-etiqueta">
+                                        EL ARTE DE VOLVER A LO NATURAL
+                                    </span>
+
+                                    <h1>
+                                        La esencia de la
+                                        <em>naturaleza</em>
+                                    </h1>
+
+                                    <p>
+                                        Productos botánicos cuidadosamente seleccionados
+                                        para tu bienestar cotidiano.
+                                    </p>
+
+                                    <div class="portada-acciones">
+
+                                        <a href="productos.html" class="boton-explorar">
+                                            Explorar productos
+                                            <span>→</span>
+                                        </a>
+
+                                        <a href="nosotros.html" class="enlace-historia">
+                                            Conoce nuestra historia
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DIAPOSITIVA 2 -->
+                    <div class="carousel-item">
+
+                        <div class="portada-slide portada-dos">
+
+                            <div class="container portada-container">
+
+                                <div class="portada-texto">
+
+                                    <span class="portada-etiqueta">
+                                        DESCUBRE EL MUNDO BOTÁNICO
+                                    </span>
+
+                                    <h1>
+                                        Conecta con lo
+                                        <em>natural</em>
+                                    </h1>
+
+                                    <p>
+                                        Explora ingredientes, aromas y productos
+                                        inspirados en la naturaleza.
+                                    </p>
+
+                                    <div class="portada-acciones">
+
+                                        <a href="productos.html" class="boton-explorar">
+                                            Conocer productos
+                                            <span>→</span>
+                                        </a>
+
+                                        <a href="nosotros.html" class="enlace-historia">
+                                            Nuestra historia
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DIAPOSITIVA 3 -->
+                    <div class="carousel-item">
+
+                        <div class="portada-slide portada-tres">
+
+                            <div class="container portada-container">
+
+                                <div class="portada-texto">
+
+                                    <span class="portada-etiqueta">
+                                        LA ESENCIA DE BOTANE
+                                    </span>
+
+                                    <h1>
+                                        La naturaleza en
+                                        <em>cada detalle</em>
+                                    </h1>
+
+                                    <p>
+                                        Una selección de productos botánicos
+                                        para descubrir nuevas esencias.
+                                    </p>
+
+                                    <div class="portada-acciones">
+
+                                        <a href="productos.html" class="boton-explorar">
+                                            Explorar colección
+                                            <span>→</span>
+                                        </a>
+
+                                        <a href="contacto.html" class="enlace-historia">
+                                            Contáctanos
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FLECHA ANTERIOR -->
+                <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#carruselBotane"
+                    data-bs-slide="prev"
+                    aria-label="Diapositiva anterior">
+
+                    <span class="flecha-circulo" aria-hidden="true">‹</span>
+
+                </button>
+
+                <!-- FLECHA SIGUIENTE -->
+                <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#carruselBotane"
+                    data-bs-slide="next"
+                    aria-label="Diapositiva siguiente">
+
+                    <span class="flecha-circulo" aria-hidden="true">›</span>
+
+                </button>
+
+                <!-- INDICADORES -->
+                <div class="portada-indicadores">
+
+                    <button type="button"
+                        data-bs-target="#carruselBotane"
+                        data-bs-slide-to="0"
+                        class="active"
+                        aria-label="Diapositiva 1">
+                        01
+                    </button>
+
+                    <button type="button"
+                        data-bs-target="#carruselBotane"
+                        data-bs-slide-to="1"
+                        aria-label="Diapositiva 2">
+                        02
+                    </button>
+
+                    <button type="button"
+                        data-bs-target="#carruselBotane"
+                        data-bs-slide-to="2"
+                        aria-label="Diapositiva 3">
+                        03
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORÍAS -->
+        <section class="categorias-botane">
+
+            <div class="container">
+
+                <div class="titulo-categorias">
+                    <span></span>
+                    <h2>EXPLORA NUESTRAS CATEGORÍAS</h2>
+                    <span></span>
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- EXTRACTOS -->
+                    <div class="col-6 col-lg-3">
+
+                        <a href="productos.html" class="tarjeta-categoria categoria-extractos">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85"
+                                alt="Extractos botánicos"
+                                loading="lazy">
+
+                            <span>Extractos <b>→</b></span>
+
                         </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link icono-nav icono-carrito" href="carrito.html" aria-label="Carrito">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
-                                <circle cx="9" cy="20" r="1"></circle>
-                                <circle cx="18" cy="20" r="1"></circle>
-                            </svg>
-                            <span id="contadorCarrito" class="contador-nav">0</span>
+
+                    </div>
+
+                    <!-- ACEITES -->
+                    <div class="col-6 col-lg-3">
+
+                        <a href="productos.html" class="tarjeta-categoria categoria-aceites">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85"
+                                alt="Aceites naturales"
+                                loading="lazy">
+
+                            <span>Aceites <b>→</b></span>
+
                         </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-</header>
 
-<main>
-
-    <!-- PORTADA -->
-    <section class="portada-botane">
-
-        <div id="carruselBotane" class="carousel slide"
-            data-bs-ride="carousel" data-bs-interval="6500">
-
-            <div class="carousel-inner">
-
-                <div class="carousel-item active">
-                    <div class="portada-slide portada-uno">
-                        <div class="container portada-container">
-                            <div class="portada-texto">
-                                <span class="portada-etiqueta">EL ARTE DE VOLVER A LO NATURAL</span>
-                                <h1>La esencia de la <em>naturaleza</em></h1>
-                                <p>Productos botánicos cuidadosamente seleccionados para tu bienestar cotidiano.</p>
-
-                                <div class="portada-acciones">
-                                    <a href="productos.html" class="boton-explorar">
-                                        Explorar productos <span>→</span>
-                                    </a>
-                                    <a href="nosotros.html" class="enlace-historia">
-                                        Conoce nuestra historia
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-                </div>
 
-                <div class="carousel-item">
-                    <div class="portada-slide portada-dos">
-                        <div class="container portada-container">
-                            <div class="portada-texto">
-                                <span class="portada-etiqueta">DESCUBRE EL MUNDO BOTÁNICO</span>
-                                <h1>Conecta con lo <em>natural</em></h1>
-                                <p>Explora ingredientes, aromas y productos inspirados en la naturaleza.</p>
+                    <!-- AGUAS BOTÁNICAS -->
+                    <div class="col-6 col-lg-3">
 
-                                <div class="portada-acciones">
-                                    <a href="productos.html" class="boton-explorar">
-                                        Conocer productos <span>→</span>
-                                    </a>
-                                    <a href="nosotros.html" class="enlace-historia">
-                                        Nuestra historia
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        <a href="productos.html" class="tarjeta-categoria categoria-aguas">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85"
+                                alt="Aguas botánicas"
+                                loading="lazy">
+
+                            <span>Aguas botánicas <b>→</b></span>
+
+                        </a>
+
                     </div>
-                </div>
 
-                <div class="carousel-item">
-                    <div class="portada-slide portada-tres">
-                        <div class="container portada-container">
-                            <div class="portada-texto">
-                                <span class="portada-etiqueta">LA ESENCIA DE BOTANE</span>
-                                <h1>La naturaleza en <em>cada detalle</em></h1>
-                                <p>Una selección de productos botánicos para descubrir nuevas esencias.</p>
+                    <!-- INFUSIONES -->
+                    <div class="col-6 col-lg-3">
 
-                                <div class="portada-acciones">
-                                    <a href="productos.html" class="boton-explorar">
-                                        Explorar colección <span>→</span>
-                                    </a>
-                                    <a href="contacto.html" class="enlace-historia">
-                                        Contáctanos
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        <a href="productos.html" class="tarjeta-categoria categoria-infusiones">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85"
+                                alt="Infusiones naturales"
+                                loading="lazy">
+
+                            <span>Infusiones <b>→</b></span>
+
+                        </a>
+
                     </div>
+
                 </div>
 
             </div>
 
-            <button class="carousel-control-prev" type="button"
-                data-bs-target="#carruselBotane" data-bs-slide="prev"
-                aria-label="Anterior">
-                <span class="flecha-circulo">‹</span>
-            </button>
+        </section>
 
-            <button class="carousel-control-next" type="button"
-                data-bs-target="#carruselBotane" data-bs-slide="next"
-                aria-label="Siguiente">
-                <span class="flecha-circulo">›</span>
-            </button>
+    </main>
 
-            <div class="portada-indicadores">
-                <button type="button" data-bs-target="#carruselBotane" data-bs-slide-to="0" class="active">01</button>
-                <button type="button" data-bs-target="#carruselBotane" data-bs-slide-to="1">02</button>
-                <button type="button" data-bs-target="#carruselBotane" data-bs-slide-to="2">03</button>
-            </div>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
 
-        </div>
-    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-    <!-- CATEGORÍAS -->
-    <section class="categorias-botane">
-        <div class="container">
+            const carrusel = document.getElementById("carruselBotane");
 
-            <div class="titulo-categorias">
-                <span></span>
-                <h2>EXPLORA NUESTRAS CATEGORÍAS</h2>
-                <span></span>
-            </div>
+            if (!carrusel) return;
 
-            <div class="row g-3">
+            carrusel.addEventListener("slid.bs.carousel", function (event) {
 
-                <div class="col-6 col-lg-3">
-                    <a href="productos.html" class="tarjeta-categoria categoria-extractos">
-                        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85"
-                            alt="Extractos botánicos" loading="lazy">
-                        <span>Extractos <b>→</b></span>
-                    </a>
-                </div>
+                document.querySelectorAll(".portada-indicadores button")
+                    .forEach((boton, indice) => {
+                        boton.classList.toggle("active", indice === event.to);
+                    });
 
-                <div class="col-6 col-lg-3">
-                    <a href="productos.html" class="tarjeta-categoria categoria-aceites">
-                        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85"
-                            alt="Aceites naturales" loading="lazy">
-                        <span>Aceites <b>→</b></span>
-                    </a>
-                </div>
+            });
 
-                <div class="col-6 col-lg-3">
-                    <a href="productos.html" class="tarjeta-categoria categoria-aguas">
-                        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85"
-                            alt="Aguas botánicas" loading="lazy">
-                        <span>Aguas botánicas <b>→</b></span>
-                    </a>
-                </div>
-
-                <div class="col-6 col-lg-3">
-                    <a href="productos.html" class="tarjeta-categoria categoria-infusiones">
-                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85"
-                            alt="Infusiones naturales" loading="lazy">
-                        <span>Infusiones <b>→</b></span>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/app.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const carrusel = document.getElementById("carruselBotane");
-    if (!carrusel) return;
-
-    carrusel.addEventListener("slid.bs.carousel", function (event) {
-        document.querySelectorAll(".portada-indicadores button").forEach((boton, i) => {
-            boton.classList.toggle("active", i === event.to);
         });
-    });
-});
-</script>
+    </script>
 
 </body>
 </html>
