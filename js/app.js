@@ -108,7 +108,11 @@ const filtros = document.querySelectorAll(".filtro");
 
 let categoriaActual = "todos";
 
-// MOSTRAR PRODUCTOS
+
+// =====================================
+// MOSTRAR PRODUCTOS - DISEÑO BOTANE
+// =====================================
+
 function mostrarProductos() {
     if (!listaProductos) return;
 
@@ -116,7 +120,7 @@ function mostrarProductos() {
 
     if (productosDisponibles.length === 0) {
         listaProductos.innerHTML = `
-            <div class="col-12 text-center">
+            <div class="col-12 text-center py-5">
                 <p>No encontramos productos disponibles.</p>
             </div>
         `;
@@ -143,8 +147,9 @@ function mostrarProductos() {
 
     if (productosFiltrados.length === 0) {
         listaProductos.innerHTML = `
-            <div class="col-12 text-center">
+            <div class="col-12 text-center py-5">
                 <p>No encontramos productos.</p>
+                <span>Prueba con otra búsqueda o categoría.</span>
             </div>
         `;
         return;
@@ -152,45 +157,55 @@ function mostrarProductos() {
 
     productosFiltrados.forEach(producto => {
         const tarjeta = document.createElement("div");
-        tarjeta.className = "col-12 col-sm-6 col-lg-4";
+        tarjeta.className = "col-12 col-md-6 col-xl-4";
 
         tarjeta.innerHTML = `
-            <div class="card h-100">
-                <img src="${escaparHTML(producto.imagen)}"
-                     class="card-img-top"
-                     alt="${escaparHTML(producto.nombre)}"
-                     loading="lazy"
-                     onerror="this.style.display='none'">
+            <article class="producto-card">
 
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title h5">
+                <div class="producto-imagen">
+                    <img
+                        src="${escaparHTML(producto.imagen)}"
+                        alt="${escaparHTML(producto.nombre)}"
+                        loading="lazy"
+                        onerror="this.style.display='none'">
+                </div>
+
+                <div class="producto-informacion">
+
+                    <h3 class="producto-nombre">
                         ${escaparHTML(producto.nombre)}
                     </h3>
 
-                    <p class="card-text">
+                    <p class="producto-descripcion">
                         ${escaparHTML(producto.descripcion)}
                     </p>
 
-                    <p class="fw-bold mt-auto">
+                    <p class="producto-precio">
                         ${formatoPrecio.format(Number(producto.precio) || 0)}
                     </p>
 
-                    <a href="detalle.html?id=${encodeURIComponent(producto.id)}"
-                       class="btn btn-outline-success mb-2">
+                    <a
+                        href="detalle.html?id=${encodeURIComponent(producto.id)}"
+                        class="producto-detalles">
                         Ver detalles
                     </a>
 
-                    <button class="btn btn-success agregar-carrito"
-                            data-id="${escaparHTML(producto.id)}">
+                    <button
+                        type="button"
+                        class="producto-agregar agregar-carrito"
+                        data-id="${escaparHTML(producto.id)}">
                         Agregar al carrito
                     </button>
+
                 </div>
-            </div>
+
+            </article>
         `;
 
         listaProductos.appendChild(tarjeta);
     });
 }
+
 
 // BUSCADOR Y FILTROS
 if (buscador) {
