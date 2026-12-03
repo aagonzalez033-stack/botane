@@ -1,15 +1,14 @@
 
-/* =========================================
+/* ==========================================
    BOTANE | IDENTIDAD VISUAL
-   ========================================= */
+   ========================================== */
 
 :root {
     --verde: #183f2c;
-    --verde-suave: #718d70;
-    --marfil: #f8f4eb;
-    --crema: #f3eee3;
-    --texto: #344536;
-    --borde: #d9d8cc;
+    --verde-claro: #8da184;
+    --marfil: #faf6ef;
+    --crema: #f1e9dc;
+    --texto: #354638;
     --serif: Georgia, "Times New Roman", serif;
 }
 
@@ -23,8 +22,8 @@ html {
 
 body {
     margin: 0;
-    color: var(--texto);
     background: var(--marfil);
+    color: var(--texto);
     font-family: var(--serif);
 }
 
@@ -36,37 +35,33 @@ img {
     max-width: 100%;
 }
 
-/* =========================================
+/* ==========================================
    NAVEGACIÓN
-   ========================================= */
+   ========================================== */
 
 .inicio-header .navbar {
-    min-height: 82px;
+    height: 82px;
     padding: 0;
     background: var(--marfil);
-    border-bottom: 1px solid #e9e4d9;
+    border-bottom: 1px solid #e8e1d6;
 }
 
 .inicio-header .navbar .container {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     max-width: 1440px;
-    min-height: 82px;
+    height: 100%;
 }
 
 .inicio-header .navbar-collapse {
-    display: flex !important;
-    align-items: center;
+    height: 100%;
     justify-content: space-between;
-    width: 100%;
+    align-items: center;
 }
 
 .inicio-header .navbar-brand {
     position: absolute;
-    left: 50%;
     top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
     margin: 0;
     color: var(--verde);
@@ -76,25 +71,15 @@ img {
     white-space: nowrap;
 }
 
-.marca-icono {
-    display: inline-block;
-    margin-right: 4px;
+.inicio-header .navbar-brand span {
     font-size: 2rem;
-    font-weight: 400;
-}
-
-.marca-movil {
-    display: none;
-    color: var(--verde);
-    font-size: 1.65rem;
-    letter-spacing: 4px;
 }
 
 .inicio-header .nav-izquierda,
 .inicio-header .nav-derecha {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 23px;
 }
 
 .inicio-header .nav-link {
@@ -106,9 +91,8 @@ img {
     white-space: nowrap;
 }
 
-.inicio-header .nav-link:hover,
-.inicio-header .nav-link.active {
-    color: var(--verde);
+.inicio-header .nav-link:hover {
+    color: var(--verde-claro);
 }
 
 .inicio-header .nav-izquierda .nav-link.active::after {
@@ -117,13 +101,13 @@ img {
     bottom: 3px;
     left: 0;
     height: 2px;
+    background: #8da184;
     content: "";
-    background: var(--verde-suave);
 }
 
 .inicio-header .boton-sesion {
-    padding: 8px 17px !important;
-    border: 1px solid #8c9a88;
+    padding: 8px 16px !important;
+    border: 1px solid #879384;
     border-radius: 25px;
 }
 
@@ -136,8 +120,8 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 38px;
+    width: 30px;
+    height: 36px;
 }
 
 .inicio-header .icono-nav svg {
@@ -154,7 +138,7 @@ img {
     position: relative;
 }
 
-.inicio-header .contador-nav {
+.contador-nav {
     position: absolute;
     top: 0;
     right: -8px;
@@ -171,105 +155,121 @@ img {
     font-size: .65rem;
 }
 
-/* =========================================
-   PORTADA PRINCIPAL
-   ========================================= */
+.marca-movil {
+    display: none;
+}
+
+/* ==========================================
+   PORTADA
+   ========================================== */
 
 .portada-botane {
     position: relative;
-    background: #eee6d8;
+    background: #eee5d8;
 }
 
 .portada-slide {
     position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 460px;
-    height: 460px;
+    height: 482px;
     overflow: hidden;
-    background: #eee6d8;
+    background-color: #eee5d8;
+    background-position: center;
+    background-size: cover;
 }
 
-.portada-imagen {
-    position: absolute;
-    inset: 0 0 0 42%;
-    overflow: hidden;
+/* Imágenes existentes: no se necesitan archivos nuevos */
+
+.portada-uno {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(242,233,220,.97) 0%,
+            rgba(242,233,220,.94) 35%,
+            rgba(242,233,220,.68) 49%,
+            rgba(242,233,220,.05) 73%
+        ),
+        url("https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=2000&q=90");
 }
 
-.portada-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+.portada-dos {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(242,233,220,.97) 0%,
+            rgba(242,233,220,.91) 38%,
+            rgba(242,233,220,.45) 65%,
+            rgba(242,233,220,.05) 100%
+        ),
+        url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=2000&q=90");
 }
 
-.portada-degradado {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        #eee6d8 0%,
-        #eee6d8 33%,
-        rgba(238,230,216,.96) 42%,
-        rgba(238,230,216,.55) 55%,
-        rgba(238,230,216,0) 73%
-    );
+.portada-tres {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(242,233,220,.97) 0%,
+            rgba(242,233,220,.90) 38%,
+            rgba(242,233,220,.42) 65%,
+            rgba(242,233,220,.05) 100%
+        ),
+        url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=2000&q=90");
 }
 
 .portada-container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 100%;
     max-width: 1240px;
 }
 
 .portada-texto {
-    width: 54%;
-    padding: 35px 0 55px;
+    position: relative;
+    z-index: 2;
+    width: 56%;
+    padding-bottom: 10px;
 }
 
 .portada-etiqueta {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 22px;
+    gap: 17px;
+    margin-bottom: 24px;
     color: var(--verde);
     font-size: .7rem;
     font-weight: 700;
-    letter-spacing: 2.4px;
+    letter-spacing: 2.3px;
 }
 
 .portada-etiqueta::after {
-    display: block;
     width: 65px;
     height: 1px;
+    background: #a5ad98;
     content: "";
-    background: #a7b39a;
 }
 
 .portada-texto h1 {
-    max-width: 610px;
-    margin: 0 0 19px;
+    max-width: 620px;
+    margin: 0 0 18px;
     color: var(--verde);
     font-family: var(--serif);
-    font-size: clamp(3.5rem, 5.2vw, 5.3rem);
+    font-size: clamp(4rem, 5.4vw, 5.5rem);
     font-weight: 400;
-    letter-spacing: -2.8px;
-    line-height: .98;
+    letter-spacing: -3px;
+    line-height: .99;
 }
 
 .portada-texto h1 em {
     display: block;
-    color: #82977b;
+    color: #8ba184;
     font-weight: 400;
 }
 
 .portada-texto p {
-    max-width: 480px;
-    margin: 0 0 25px;
+    max-width: 470px;
+    margin-bottom: 27px;
     color: #405440;
     font-family: var(--serif);
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     font-style: italic;
     line-height: 1.5;
 }
@@ -277,49 +277,50 @@ img {
 .portada-acciones {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 28px;
+    gap: 30px;
 }
 
 .boton-explorar {
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    padding: 13px 25px;
-    border-radius: 28px;
+    gap: 17px;
+    padding: 13px 27px;
+    border-radius: 30px;
     background: var(--verde);
     color: white;
-    font-size: .95rem;
-    transition: background .25s, transform .25s;
+    font-size: .96rem;
+    transition: .25s;
 }
 
 .boton-explorar:hover {
     transform: translateY(-2px);
-    background: #315b40;
+    background: #315c40;
     color: white;
 }
 
 .boton-explorar span {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
 }
 
 .enlace-historia {
     padding-bottom: 5px;
-    border-bottom: 1px solid #81917b;
+    border-bottom: 1px solid #7e9079;
     color: var(--verde);
-    font-size: .93rem;
+    font-size: .95rem;
 }
 
 .enlace-historia:hover {
-    color: var(--verde-suave);
+    color: var(--verde-claro);
 }
 
-/* Flechas del carrusel */
+/* ==========================================
+   FLECHAS
+   ========================================== */
 
 .portada-botane .carousel-control-prev,
 .portada-botane .carousel-control-next {
-    z-index: 5;
-    width: 9%;
+    z-index: 4;
+    width: 8%;
     opacity: 1;
 }
 
@@ -327,16 +328,15 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid #8b9a83;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #899781;
     border-radius: 50%;
     color: var(--verde);
     font-family: Arial, sans-serif;
     font-size: 2rem;
-    font-weight: 300;
     line-height: 1;
-    transition: all .25s;
+    transition: .2s;
 }
 
 .flecha-circulo:hover {
@@ -344,75 +344,74 @@ img {
     color: white;
 }
 
-/* Indicadores 01, 02, 03 */
+/* ==========================================
+   INDICADORES
+   ========================================== */
 
 .portada-indicadores {
     position: absolute;
-    z-index: 8;
-    bottom: 20px;
+    z-index: 5;
+    bottom: 17px;
     left: 50%;
     display: flex;
-    gap: 28px;
+    gap: 27px;
     transform: translateX(-50%);
 }
 
 .portada-indicadores button {
-    padding: 3px 2px 6px;
+    padding: 3px 2px 5px;
     border: 0;
     border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--verde);
     font-family: var(--serif);
     font-size: 1rem;
-    opacity: .8;
 }
 
 .portada-indicadores button.active {
     border-bottom-color: var(--verde);
-    opacity: 1;
 }
 
-/* =========================================
+/* ==========================================
    CATEGORÍAS
-   ========================================= */
+   ========================================== */
 
 .categorias-botane {
-    padding: 34px 0 55px;
+    padding: 37px 0 45px;
     background: var(--marfil);
 }
 
 .categorias-botane .container {
-    max-width: 1320px;
+    max-width: 1360px;
 }
 
 .titulo-categorias {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-    margin-bottom: 28px;
+    gap: 21px;
+    margin-bottom: 31px;
 }
 
 .titulo-categorias span {
     width: 75px;
     height: 1px;
-    background: #b9bcae;
+    background: #b9b9aa;
 }
 
 .titulo-categorias h2 {
     margin: 0;
     color: var(--verde);
     font-family: var(--serif);
-    font-size: .95rem;
+    font-size: .96rem;
     font-weight: 700;
-    letter-spacing: 2.6px;
-    text-align: center;
+    letter-spacing: 2.5px;
 }
 
 .tarjeta-categoria {
     position: relative;
     display: block;
-    height: 138px;
+    height: 141px;
     overflow: hidden;
     border-radius: 14px;
     background: #d8ddcb;
@@ -421,17 +420,17 @@ img {
 .tarjeta-categoria::after {
     position: absolute;
     inset: 0;
-    content: "";
     background: linear-gradient(
         90deg,
-        rgba(22,43,28,.38),
-        rgba(22,43,28,.02) 100%
+        rgba(25,48,31,.38),
+        rgba(25,48,31,.02)
     );
-    transition: background .3s;
+    content: "";
+    transition: .3s;
 }
 
 .tarjeta-categoria:hover::after {
-    background: rgba(22,43,28,.22);
+    background: rgba(25,48,31,.25);
 }
 
 .tarjeta-categoria img {
@@ -452,21 +451,21 @@ img {
     left: 20px;
     color: white;
     font-family: var(--serif);
-    font-size: 1.45rem;
+    font-size: 1.48rem;
     font-style: italic;
-    text-shadow: 0 1px 5px rgba(0,0,0,.25);
+    text-shadow: 0 1px 5px rgba(0,0,0,.3);
 }
 
 .tarjeta-categoria b {
     font-family: Arial, sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-style: normal;
     font-weight: 400;
 }
 
-/* =========================================
-   ESTILOS GENERALES PARA LAS DEMÁS PÁGINAS
-   ========================================= */
+/* ==========================================
+   OTRAS PÁGINAS DE BOTANE
+   ========================================== */
 
 body:not(.inicio-botane) .navbar {
     background: var(--marfil);
@@ -475,16 +474,6 @@ body:not(.inicio-botane) .navbar {
 body:not(.inicio-botane) .navbar-brand,
 body:not(.inicio-botane) .navbar .nav-link {
     color: var(--verde) !important;
-}
-
-body:not(.inicio-botane) .navbar-toggler {
-    border-color: var(--verde);
-}
-
-body:not(.inicio-botane) .navbar-toggler-icon {
-    filter: brightness(0) saturate(100%)
-        invert(21%) sepia(17%) saturate(1100%)
-        hue-rotate(91deg) brightness(91%);
 }
 
 body:not(.inicio-botane) .hero {
@@ -500,18 +489,14 @@ body:not(.inicio-botane) .hero h1 {
     font-weight: 400;
 }
 
-body:not(.inicio-botane) .hero p {
-    color: #667363;
-}
-
 .btn-success {
     border-color: var(--verde);
     background: var(--verde);
 }
 
 .btn-success:hover {
-    border-color: #315b40;
-    background: #315b40;
+    border-color: #315c40;
+    background: #315c40;
 }
 
 .btn-outline-success {
@@ -590,45 +575,35 @@ footer:not(.footer-inicio) a {
     color: #d7e2ce;
 }
 
-/* =========================================
+/* ==========================================
    RESPONSIVE
-   ========================================= */
+   ========================================== */
 
 @media (max-width: 1199px) {
     .inicio-header .nav-izquierda,
     .inicio-header .nav-derecha {
-        gap: 15px;
+        gap: 13px;
     }
 
     .inicio-header .navbar-brand {
-        font-size: 2.1rem;
-        letter-spacing: 5px;
+        font-size: 2rem;
+        letter-spacing: 4px;
     }
 
     .portada-texto h1 {
-        font-size: 4.2rem;
+        font-size: 4.3rem;
     }
 }
 
 @media (max-width: 991px) {
+    .inicio-header .navbar {
+        height: 72px;
+    }
+
     .inicio-header .navbar .container {
-        min-height: 72px;
-    }
-
-    .inicio-header .navbar-collapse {
-        position: absolute;
-        top: 72px;
-        right: 0;
-        left: 0;
-        z-index: 20;
-        display: block !important;
-        padding: 15px 25px 20px;
-        border-top: 1px solid #e7e1d5;
-        background: var(--marfil);
-    }
-
-    .inicio-header .navbar-collapse:not(.show) {
-        display: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
 
     .inicio-header .navbar-brand {
@@ -638,25 +613,46 @@ footer:not(.footer-inicio) a {
     .marca-movil {
         display: block;
         margin-left: auto;
+        color: var(--verde);
+        font-size: 1.6rem;
+        letter-spacing: 4px;
+    }
+
+    .inicio-header .navbar-toggler {
+        border-color: var(--verde);
+    }
+
+    .inicio-header .navbar-toggler-icon {
+        filter: brightness(0) saturate(100%)
+            invert(21%) sepia(17%) saturate(1100%)
+            hue-rotate(91deg) brightness(91%);
+    }
+
+    .inicio-header .navbar-collapse {
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        z-index: 20;
+        display: none !important;
+        height: auto;
+        padding: 15px 25px;
+        border-top: 1px solid #e7e1d5;
+        background: var(--marfil);
+    }
+
+    .inicio-header .navbar-collapse.show {
+        display: block !important;
     }
 
     .inicio-header .nav-izquierda,
     .inicio-header .nav-derecha {
         align-items: flex-start;
-        gap: 4px;
-    }
-
-    .inicio-header .nav-link {
-        display: inline-block;
+        gap: 3px;
     }
 
     .portada-slide {
-        height: 430px;
-        min-height: 430px;
-    }
-
-    .portada-imagen {
-        left: 35%;
+        height: 440px;
     }
 
     .portada-texto {
@@ -664,47 +660,20 @@ footer:not(.footer-inicio) a {
     }
 
     .portada-texto h1 {
-        font-size: 3.7rem;
-    }
-
-    .portada-degradado {
-        background: linear-gradient(
-            90deg,
-            #eee6d8 0%,
-            rgba(238,230,216,.97) 38%,
-            rgba(238,230,216,.65) 65%,
-            rgba(238,230,216,.1) 100%
-        );
+        font-size: 3.8rem;
     }
 }
 
 @media (max-width: 575px) {
-    .inicio-header .navbar .container {
-        padding-right: 20px;
-        padding-left: 20px;
-    }
-
     .portada-slide {
-        height: 520px;
-        min-height: 520px;
-        align-items: flex-start;
+        height: 490px;
+        background-position: 62% center;
     }
 
-    .portada-imagen {
-        inset: 0;
-    }
-
-    .portada-imagen img {
-        object-position: 65% center;
-    }
-
-    .portada-degradado {
-        background: linear-gradient(
-            90deg,
-            rgba(238,230,216,.96),
-            rgba(238,230,216,.78) 65%,
-            rgba(238,230,216,.35)
-        );
+    .portada-uno,
+    .portada-dos,
+    .portada-tres {
+        background-position: center, 65% center;
     }
 
     .portada-container {
@@ -714,17 +683,7 @@ footer:not(.footer-inicio) a {
 
     .portada-texto {
         width: 100%;
-        padding-top: 75px;
-    }
-
-    .portada-etiqueta {
-        gap: 9px;
-        font-size: .58rem;
-        letter-spacing: 1.4px;
-    }
-
-    .portada-etiqueta::after {
-        width: 30px;
+        padding-top: 40px;
     }
 
     .portada-texto h1 {
@@ -733,14 +692,23 @@ footer:not(.footer-inicio) a {
     }
 
     .portada-texto p {
-        max-width: 310px;
         font-size: 1rem;
+    }
+
+    .portada-etiqueta {
+        gap: 9px;
+        font-size: .58rem;
+        letter-spacing: 1.3px;
+    }
+
+    .portada-etiqueta::after {
+        width: 28px;
     }
 
     .portada-acciones {
         align-items: flex-start;
         flex-direction: column;
-        gap: 16px;
+        gap: 17px;
     }
 
     .portada-botane .carousel-control-prev,
@@ -751,40 +719,40 @@ footer:not(.footer-inicio) a {
     .flecha-circulo {
         width: 32px;
         height: 32px;
-        font-size: 1.6rem;
+        font-size: 1.5rem;
     }
 
     .portada-indicadores {
-        bottom: 14px;
-        gap: 22px;
+        bottom: 12px;
+        gap: 20px;
     }
 
     .categorias-botane {
-        padding: 30px 0 40px;
+        padding: 30px 0;
     }
 
     .titulo-categorias {
         gap: 10px;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .titulo-categorias span {
-        width: 22px;
+        width: 20px;
     }
 
     .titulo-categorias h2 {
-        font-size: .72rem;
-        letter-spacing: 1.3px;
+        font-size: .7rem;
+        letter-spacing: 1px;
     }
 
     .tarjeta-categoria {
-        height: 125px;
+        height: 115px;
         border-radius: 10px;
     }
 
     .tarjeta-categoria > span {
         bottom: 12px;
         left: 12px;
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 }
