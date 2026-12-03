@@ -21,13 +21,9 @@
     <!-- NAVEGACIÓN -->
     <header class="inicio-header">
         <nav class="navbar navbar-expand-lg">
-            <div class="container">
+            <div class="container position-relative">
 
-                <a class="navbar-brand" href="index.html">
-                    <span class="marca-simbolo">✳</span> BOTANE
-                </a>
-
-                <button class="navbar-toggler" type="button"
+                <button class="navbar-toggler order-0" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#menuPrincipal"
                     aria-controls="menuPrincipal"
@@ -36,15 +32,15 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                <a class="navbar-brand" href="index.html" aria-label="Botane, página de inicio">
+                    <span class="marca-simbolo">✳</span> BOTANE
+                </a>
 
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <ul class="navbar-nav nav-izquierda">
                         <li class="nav-item">
                             <a class="nav-link active" href="index.html">Inicio</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="productos.html">Productos</a>
                         </li>
 
                         <li class="nav-item">
@@ -54,18 +50,25 @@
                         <li class="nav-item">
                             <a class="nav-link" href="contacto.html">Contacto</a>
                         </li>
+                    </ul>
 
+                    <ul class="navbar-nav nav-derecha align-items-lg-center">
                         <li class="nav-item">
-                            <a class="nav-link" href="cuenta.html">Mi cuenta</a>
+                            <a class="nav-link" href="productos.html">Productos</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="btn btn-success ms-lg-3" href="carrito.html">
-                                Carrito (<span id="contadorCarrito">0</span>)
+                            <a class="nav-link" href="carrito.html">
+                                Carrito
+                                <span class="contador-nav" id="contadorCarrito">0</span>
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link enlace-cuenta" href="cuenta.html">Mi cuenta</a>
+                        </li>
                     </ul>
+
                 </div>
             </div>
         </nav>
@@ -73,7 +76,7 @@
 
     <main>
 
-        <!-- PORTADA PRINCIPAL -->
+        <!-- CARRUSEL PRINCIPAL -->
         <section class="inicio-hero" id="inicio">
 
             <div class="hero-fondo"></div>
@@ -82,71 +85,228 @@
             <div class="hero-hoja hero-hoja-dos">❋</div>
             <div class="hero-hoja hero-hoja-tres">✦</div>
 
-            <div class="container">
-                <div class="row align-items-center">
+            <div id="carruselBotane" class="carousel slide carousel-fade inicio-carrusel"
+                data-bs-ride="carousel" data-bs-interval="6000">
 
-                    <div class="col-lg-6 hero-texto">
-                        <span class="hero-etiqueta">
-                            EL ARTE DE VOLVER A LO NATURAL
-                        </span>
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carruselBotane"
+                        data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Diapositiva 1"></button>
 
-                        <h1>
-                            La esencia de la
-                            <em>naturaleza.</em>
-                        </h1>
+                    <button type="button" data-bs-target="#carruselBotane"
+                        data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
 
-                        <p>
-                            Descubre una selección de productos botánicos
-                            creados para acercarte a la riqueza de la naturaleza.
-                        </p>
-
-                        <div class="hero-acciones">
-                            <a href="productos.html" class="btn btn-success btn-hero">
-                                Explorar colección
-                                <span>↗</span>
-                            </a>
-
-                            <a href="nosotros.html" class="hero-link">
-                                Conoce nuestra historia
-                            </a>
-                        </div>
-
-                        <div class="hero-firma">
-                            <span></span>
-                            NATURALMENTE BOTANE
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 hero-visual">
-
-                        <div class="hero-imagen-principal">
-                            <img
-                                src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85"
-                                alt="Productos naturales y botánicos"
-                            >
-                        </div>
-
-                        <div class="hero-imagen-flotante">
-                            <img
-                                src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=500&q=85"
-                                alt="Detalle de hojas naturales"
-                            >
-                        </div>
-
-                        <div class="hero-sello">
-                            <span>BOTANE</span>
-                            <strong>Desde la naturaleza</strong>
-                            <small>Conoce nuestra esencia</small>
-                        </div>
-
-                    </div>
+                    <button type="button" data-bs-target="#carruselBotane"
+                        data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
                 </div>
+
+                <div class="carousel-inner">
+
+                    <!-- DIAPOSITIVA 1 -->
+                    <div class="carousel-item active">
+                        <div class="container">
+                            <div class="row align-items-center">
+
+                                <div class="col-lg-6 hero-texto">
+                                    <span class="hero-etiqueta">
+                                        EL ARTE DE VOLVER A LO NATURAL
+                                    </span>
+
+                                    <h1>
+                                        La esencia de la
+                                        <em>naturaleza.</em>
+                                    </h1>
+
+                                    <p>
+                                        Descubre una selección de productos botánicos
+                                        creados para acercarte a la riqueza de la naturaleza.
+                                    </p>
+
+                                    <div class="hero-acciones">
+                                        <a href="productos.html" class="btn btn-success btn-hero">
+                                            Explorar colección
+                                            <span>↗</span>
+                                        </a>
+
+                                        <a href="nosotros.html" class="hero-link">
+                                            Conoce nuestra historia
+                                        </a>
+                                    </div>
+
+                                    <div class="hero-firma">
+                                        <span></span>
+                                        NATURALMENTE BOTANE
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 hero-visual">
+                                    <div class="hero-imagen-principal">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85"
+                                            alt="Productos naturales y botánicos">
+                                    </div>
+
+                                    <div class="hero-imagen-flotante">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=500&q=85"
+                                            alt="Detalle de hojas naturales">
+                                    </div>
+
+                                    <div class="hero-sello">
+                                        <span>BOTANE</span>
+                                        <strong>Desde la naturaleza</strong>
+                                        <small>Conoce nuestra esencia</small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIAPOSITIVA 2 -->
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row align-items-center">
+
+                                <div class="col-lg-6 hero-texto">
+                                    <span class="hero-etiqueta">
+                                        DESCUBRE NUEVOS INGREDIENTES
+                                    </span>
+
+                                    <h1>
+                                        La naturaleza en
+                                        <em>cada detalle.</em>
+                                    </h1>
+
+                                    <p>
+                                        Explora nuestra colección de extractos,
+                                        aceites, infusiones y productos botánicos.
+                                    </p>
+
+                                    <div class="hero-acciones">
+                                        <a href="productos.html" class="btn btn-success btn-hero">
+                                            Ver productos
+                                            <span>↗</span>
+                                        </a>
+
+                                        <a href="contacto.html" class="hero-link">
+                                            Estamos para ayudarte
+                                        </a>
+                                    </div>
+
+                                    <div class="hero-firma">
+                                        <span></span>
+                                        DESCUBRE BOTANE
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 hero-visual">
+                                    <div class="hero-imagen-principal">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=1100&q=85"
+                                            alt="Ingredientes y elementos botánicos">
+                                    </div>
+
+                                    <div class="hero-imagen-flotante">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=85"
+                                            alt="Infusión natural">
+                                    </div>
+
+                                    <div class="hero-sello">
+                                        <span>BOTANE</span>
+                                        <strong>Inspiración natural</strong>
+                                        <small>Explora nuestra colección</small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIAPOSITIVA 3 -->
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row align-items-center">
+
+                                <div class="col-lg-6 hero-texto">
+                                    <span class="hero-etiqueta">
+                                        CONOCE NUESTRA FILOSOFÍA
+                                    </span>
+
+                                    <h1>
+                                        Volver a lo natural
+                                        <em>es volver al origen.</em>
+                                    </h1>
+
+                                    <p>
+                                        En Botane creemos en acercarte al mundo
+                                        botánico mediante una experiencia sencilla,
+                                        informativa y accesible.
+                                    </p>
+
+                                    <div class="hero-acciones">
+                                        <a href="nosotros.html" class="btn btn-success btn-hero">
+                                            Nuestra historia
+                                            <span>↗</span>
+                                        </a>
+
+                                        <a href="productos.html" class="hero-link">
+                                            Conoce nuestros productos
+                                        </a>
+                                    </div>
+
+                                    <div class="hero-firma">
+                                        <span></span>
+                                        LA ESENCIA DE BOTANE
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 hero-visual">
+                                    <div class="hero-imagen-principal">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1100&q=85"
+                                            alt="Plantas y hojas naturales">
+                                    </div>
+
+                                    <div class="hero-imagen-flotante">
+                                        <img
+                                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=500&q=85"
+                                            alt="Paisaje natural">
+                                    </div>
+
+                                    <div class="hero-sello">
+                                        <span>BOTANE</span>
+                                        <strong>Una esencia especial</strong>
+                                        <small>Conoce nuestra filosofía</small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button"
+                    data-bs-target="#carruselBotane" data-bs-slide="prev"
+                    aria-label="Diapositiva anterior">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button"
+                    data-bs-target="#carruselBotane" data-bs-slide="next"
+                    aria-label="Diapositiva siguiente">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+
             </div>
 
             <div class="hero-indicador">
                 <span></span>
                 EXPLORA BOTANE
             </div>
+
         </section>
 
         <!-- FRASE DE MARCA -->
@@ -157,6 +317,7 @@
                     <em>Nosotros te acercamos a él.</em>
                 </p>
             </div>
+
             <div class="frase-decoracion">BOTANE · BOTANE · BOTANE ·</div>
         </section>
 
@@ -182,8 +343,8 @@
                             <img
                                 src="https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=700&q=85"
                                 alt="Ingredientes botánicos"
-                                loading="lazy"
-                            >
+                                loading="lazy">
+
                             <div class="categoria-overlay">
                                 <span>01 / BOTÁNICA</span>
                                 <h3>Extractos</h3>
@@ -198,8 +359,8 @@
                             <img
                                 src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85"
                                 alt="Productos de cuidado natural"
-                                loading="lazy"
-                            >
+                                loading="lazy">
+
                             <div class="categoria-overlay">
                                 <span>02 / ESENCIA</span>
                                 <h3>Aceites</h3>
@@ -214,8 +375,8 @@
                             <img
                                 src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85"
                                 alt="Infusión de plantas"
-                                loading="lazy"
-                            >
+                                loading="lazy">
+
                             <div class="categoria-overlay">
                                 <span>03 / CALMA</span>
                                 <h3>Infusiones</h3>
@@ -230,8 +391,8 @@
                             <img
                                 src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85"
                                 alt="Paisaje natural"
-                                loading="lazy"
-                            >
+                                loading="lazy">
+
                             <div class="categoria-overlay">
                                 <span>04 / NATURALEZA</span>
                                 <h3>Botánicos</h3>
@@ -255,8 +416,7 @@
                             <img
                                 src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85"
                                 alt="Plantas y hojas naturales"
-                                loading="lazy"
-                            >
+                                loading="lazy">
                         </div>
 
                         <div class="filosofia-detalle">
@@ -303,6 +463,7 @@
                 <div class="banner-contenido">
                     <span>UN MUNDO DE POSIBILIDADES NATURALES</span>
                     <h2>Encuentra tu próxima esencia favorita.</h2>
+
                     <a href="productos.html" class="btn btn-light">
                         Descubrir productos ↗
                     </a>
@@ -320,6 +481,7 @@
                     <div>
                         <span class="inicio-sobretitulo">ESTAMOS PARA AYUDARTE</span>
                         <h2>¿Tienes alguna pregunta?</h2>
+
                         <p>
                             Nos encantará ayudarte a conocer más sobre
                             nuestros productos y nuestra marca.
@@ -363,8 +525,8 @@
         </div>
     </footer>
 
-    <script src="js/app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
 
 </body>
 </html>
