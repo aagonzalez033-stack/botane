@@ -1838,3 +1838,217 @@ footer:not(.inicio-footer) a:hover {
         padding: 10px;
     }
 }
+
+/* ==========================================
+   BOTANE | NAVEGACIÓN Y CARRUSEL
+   ========================================== */
+
+/* Navegación */
+
+.inicio-header .navbar .container {
+    min-height: 48px;
+}
+
+.inicio-header .navbar-brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    margin: 0;
+    color: var(--verde-oscuro) !important;
+    white-space: nowrap;
+}
+
+.inicio-header .navbar-collapse {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.inicio-header .nav-izquierda,
+.inicio-header .nav-derecha {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.inicio-header .nav-link {
+    color: var(--verde-oscuro) !important;
+}
+
+.inicio-header .nav-link::after {
+    background: var(--verde-hoja);
+}
+
+.inicio-header .nav-link.active {
+    color: var(--verde-hoja) !important;
+}
+
+.inicio-header .navbar-toggler {
+    z-index: 3;
+}
+
+.contador-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    margin-left: 3px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: var(--verde-oscuro);
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: .7rem;
+}
+
+/* Carrusel */
+
+.inicio-carrusel {
+    width: 100%;
+}
+
+.inicio-carrusel .carousel-item {
+    min-height: 550px;
+}
+
+.inicio-carrusel .carousel-item .container {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+}
+
+.inicio-carrusel .carousel-item .row {
+    width: 100%;
+}
+
+.inicio-carrusel .hero-texto,
+.inicio-carrusel .hero-visual {
+    animation: botaneEntrada .8s ease both;
+}
+
+.inicio-carrusel .carousel-indicators {
+    bottom: -45px;
+    margin-bottom: 0;
+    z-index: 5;
+}
+
+.inicio-carrusel .carousel-indicators button {
+    width: 25px;
+    height: 3px;
+    margin: 0 5px;
+    border: 0;
+    background-color: var(--verde-hoja);
+    opacity: .35;
+}
+
+.inicio-carrusel .carousel-indicators button.active {
+    width: 42px;
+    opacity: 1;
+}
+
+.inicio-carrusel .carousel-control-prev,
+.inicio-carrusel .carousel-control-next {
+    top: 45%;
+    bottom: auto;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(36, 76, 53, .25);
+    border-radius: 50%;
+    background: rgba(255, 254, 250, .7);
+    opacity: .8;
+}
+
+.inicio-carrusel .carousel-control-prev {
+    left: 15px;
+}
+
+.inicio-carrusel .carousel-control-next {
+    right: 15px;
+}
+
+.inicio-carrusel .carousel-control-prev-icon,
+.inicio-carrusel .carousel-control-next-icon {
+    filter: brightness(0) saturate(100%)
+        invert(23%) sepia(19%) saturate(1100%)
+        hue-rotate(88deg) brightness(91%);
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 991px) {
+    .inicio-header .navbar .container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .inicio-header .navbar-brand {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        margin-right: auto;
+        order: 1;
+    }
+
+    .inicio-header .navbar-toggler {
+        order: 0;
+    }
+
+    .inicio-header .navbar-collapse {
+        order: 2;
+        flex-basis: 100%;
+        padding-top: 20px;
+    }
+
+    .inicio-header .nav-izquierda,
+    .inicio-header .nav-derecha {
+        gap: 0;
+        align-items: flex-start;
+    }
+
+    .inicio-header .nav-link {
+        display: inline-block;
+    }
+
+    .inicio-carrusel .carousel-item,
+    .inicio-carrusel .carousel-item .container {
+        min-height: auto;
+    }
+
+    .inicio-carrusel .carousel-item .container {
+        padding-bottom: 65px;
+    }
+
+    .inicio-carrusel .carousel-indicators {
+        bottom: 20px;
+    }
+
+    .inicio-carrusel .carousel-control-prev {
+        left: 5px;
+    }
+
+    .inicio-carrusel .carousel-control-next {
+        right: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .inicio-carrusel .hero-texto h1 {
+        font-size: 3rem;
+    }
+
+    .inicio-carrusel .hero-visual {
+        min-height: 350px;
+    }
+
+    .inicio-carrusel .carousel-item .container {
+        padding-bottom: 65px;
+    }
+
+    .inicio-carrusel .carousel-control-prev,
+    .inicio-carrusel .carousel-control-next {
+        width: 34px;
+        height: 34px;
+    }
+}
