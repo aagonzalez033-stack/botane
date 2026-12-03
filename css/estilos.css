@@ -1389,3 +1389,452 @@ footer a:hover {
         transition-duration: .01ms !important;
     }
 }
+
+/* ==========================================
+   BOTANE | REDISEÑO VISUAL GENERAL
+   Referencia: identidad editorial natural
+   ========================================== */
+
+:root {
+    --verde-oscuro: #183F2C;
+    --verde-hoja: #426B4D;
+    --verde-salvia: #A5B596;
+    --verde-claro: #E8EBDD;
+    --crema: #F8F2E9;
+    --blanco: #FFFCF7;
+    --tierra: #C5A47A;
+    --texto: #26392D;
+    --gris: #77796F;
+    --borde: #E8DED1;
+
+    --fuente-editorial: Georgia, "Times New Roman", serif;
+    --sombra-suave: 0 8px 25px rgba(37, 55, 40, .07);
+}
+
+/* BASE */
+
+body {
+    background: var(--blanco);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--fuente-editorial);
+    color: var(--verde-oscuro);
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    max-width: 1320px;
+}
+
+/* ==========================================
+   NAVEGACIÓN GENERAL
+   ========================================== */
+
+.navbar {
+    position: relative;
+    z-index: 1000;
+    background: var(--crema) !important;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(36, 76, 53, .09);
+    box-shadow: none;
+}
+
+.navbar .container {
+    min-height: 48px;
+}
+
+.navbar-brand {
+    color: var(--verde-oscuro) !important;
+    font-family: var(--fuente-editorial);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.navbar .nav-link {
+    color: var(--verde-oscuro) !important;
+    font-family: var(--fuente-editorial);
+    font-size: .95rem;
+    font-weight: 500;
+    margin: 0 9px;
+    padding: 9px 2px !important;
+    position: relative;
+    transition: color .25s ease;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 1px;
+    background: var(--verde-hoja);
+    transition: width .25s ease;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--verde-hoja) !important;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--verde-hoja);
+    border-radius: 4px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(86, 132, 91, .15);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) saturate(100%)
+        invert(23%) sepia(19%) saturate(1100%)
+        hue-rotate(88deg) brightness(91%);
+}
+
+/* Contador del carrito */
+
+#contadorCarrito {
+    background: var(--verde-oscuro) !important;
+    color: white !important;
+    border: 2px solid var(--crema);
+    font-size: .68rem;
+}
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.btn-success {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    color: white;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-family: var(--fuente-editorial);
+    font-size: .96rem;
+    font-weight: 500;
+    transition: all .3s ease;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: var(--verde-hoja);
+    border-color: var(--verde-hoja);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline-success {
+    color: var(--verde-oscuro);
+    border: 1px solid var(--verde-hoja);
+    background: transparent;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: var(--fuente-editorial);
+    transition: all .3s ease;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success.active {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    color: white;
+}
+
+/* ==========================================
+   PORTADAS INTERIORES
+   ========================================== */
+
+body:not(.inicio-botane) .hero {
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 42px max(6%, calc((100% - 1180px) / 2));
+    background:
+        linear-gradient(
+            90deg,
+            rgba(248, 242, 233, .97) 0%,
+            rgba(248, 242, 233, .86) 45%,
+            rgba(248, 242, 233, .15) 100%
+        ),
+        url("https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1800&q=85")
+        center 48% / cover no-repeat;
+}
+
+body:not(.inicio-botane) .hero h1 {
+    font-family: var(--fuente-editorial);
+    font-size: clamp(2.8rem, 5vw, 4.3rem);
+    font-weight: 500;
+    line-height: 1.08;
+    margin-bottom: 12px;
+}
+
+body:not(.inicio-botane) .hero p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-family: var(--fuente-editorial);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+/* ==========================================
+   TÍTULOS Y SECCIONES
+   ========================================== */
+
+.section-title {
+    font-family: var(--fuente-editorial);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: .3px;
+    color: var(--verde-oscuro);
+}
+
+.section-description {
+    color: var(--gris);
+    font-family: var(--fuente-editorial);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   CATÁLOGO
+   ========================================== */
+
+#catalogo {
+    background: var(--blanco);
+}
+
+#listaProductos .card {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--crema);
+    box-shadow: 0 3px 12px rgba(36, 76, 53, .035);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#listaProductos .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-suave);
+}
+
+#listaProductos .card-img-top {
+    height: 235px;
+    object-fit: cover;
+}
+
+#listaProductos .card-body {
+    padding: 20px;
+}
+
+#listaProductos .card-title {
+    font-family: var(--fuente-editorial);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--verde-oscuro);
+}
+
+#listaProductos .card-text {
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+#listaProductos .card-body .fw-bold {
+    color: var(--verde-oscuro);
+    font-family: var(--fuente-editorial);
+    font-size: 1.2rem;
+}
+
+.form-control {
+    background: var(--blanco);
+    border: 1px solid #D9D7CB;
+    border-radius: 30px;
+    padding: 12px 17px;
+}
+
+.form-control:focus {
+    border-color: var(--verde-hoja);
+    box-shadow: 0 0 0 3px rgba(86, 132, 91, .12);
+}
+
+/* ==========================================
+   DETALLE DEL PRODUCTO
+   ========================================== */
+
+.detalle-imagen {
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+}
+
+.detalle-titulo {
+    font-family: var(--fuente-editorial);
+    font-weight: 500;
+}
+
+.detalle-descripcion {
+    line-height: 1.9;
+}
+
+/* ==========================================
+   CARRITO
+   ========================================== */
+
+#panelCarrito {
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra-suave);
+}
+
+#carritoContenido {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+#carritoContenido table {
+    vertical-align: middle;
+}
+
+#carritoContenido th {
+    color: var(--verde-oscuro);
+    font-family: var(--fuente-editorial);
+    font-size: .85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--borde);
+}
+
+#carritoContenido td {
+    border-color: var(--borde);
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+#totalCarrito,
+#totalCompra {
+    color: var(--verde-oscuro);
+    font-family: var(--fuente-editorial);
+    font-size: 1.6rem;
+}
+
+/* ==========================================
+   FORMULARIOS
+   ========================================== */
+
+form label {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+form .form-control,
+form .form-select {
+    border-radius: 8px;
+    min-height: 46px;
+}
+
+form textarea.form-control {
+    min-height: 120px;
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
+
+footer:not(.inicio-footer) {
+    background: #193C2A;
+    color: var(--crema);
+    padding: 45px 20px;
+}
+
+footer:not(.inicio-footer) h4 {
+    font-family: var(--fuente-editorial);
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+footer:not(.inicio-footer) a {
+    color: #D6E0CC;
+}
+
+footer:not(.inicio-footer) a:hover {
+    color: white;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 991px) {
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.65rem;
+    }
+
+    .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .navbar .nav-link {
+        display: inline-block;
+        margin: 3px 0;
+    }
+
+    body:not(.inicio-botane) .hero {
+        min-height: 180px;
+        padding: 38px 25px;
+        background-position: 60% center;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.45rem;
+        letter-spacing: 3px;
+    }
+
+    body:not(.inicio-botane) .hero {
+        min-height: 165px;
+        padding: 30px 20px;
+        background-position: 65% center;
+    }
+
+    body:not(.inicio-botane) .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    body:not(.inicio-botane) .hero p {
+        font-size: 1rem;
+    }
+
+    #listaProductos .card-img-top {
+        height: 200px;
+    }
+
+    #carritoContenido {
+        padding: 10px;
+    }
+}
