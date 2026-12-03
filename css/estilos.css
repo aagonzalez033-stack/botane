@@ -952,3 +952,466 @@ footer:not(.footer-inicio) a {
         font-size: .8rem;
     }
 }
+
+/* ==========================================
+   BOTANE | NUEVO DISEÑO DE PRODUCTOS
+   ========================================== */
+
+.pagina-productos {
+    background: var(--marfil);
+    color: var(--texto);
+}
+
+/* NAVEGACIÓN */
+
+.pagina-productos .inicio-header .nav-derecha .nav-link.active::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 1px;
+    background: var(--verde-claro);
+    content: "";
+}
+
+/* PORTADA */
+
+.productos-portada {
+    position: relative;
+    min-height: 210px;
+    overflow: hidden;
+    background-color: var(--crema);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(241, 232, 218, 1) 0%,
+            rgba(241, 232, 218, .97) 33%,
+            rgba(241, 232, 218, .70) 52%,
+            rgba(241, 232, 218, .08) 100%
+        ),
+        url("https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=2000&q=90");
+
+    background-position: center, 75% 48%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.productos-portada-contenido {
+    display: flex;
+    align-items: center;
+    min-height: 210px;
+    max-width: 1250px;
+}
+
+.productos-portada-texto {
+    width: 60%;
+    padding: 20px 0;
+}
+
+.productos-etiqueta {
+    display: block;
+    margin-bottom: 17px;
+    color: var(--verde);
+    font-family: Arial, sans-serif;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.productos-portada h1 {
+    margin: 0 0 9px;
+    color: var(--verde);
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 4.3vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.productos-portada h1 em {
+    color: var(--verde-claro);
+    font-weight: 400;
+}
+
+.productos-portada p {
+    max-width: 450px;
+    margin: 0;
+    color: #485647;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* CATÁLOGO */
+
+.catalogo-botane {
+    min-height: 450px;
+    padding: 18px 0 45px;
+    background: var(--marfil);
+}
+
+.catalogo-botane .container {
+    max-width: 1450px;
+}
+
+/* TÍTULO */
+
+.titulo-catalogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 13px;
+    text-align: center;
+}
+
+.titulo-catalogo span {
+    width: 50px;
+    height: 1px;
+    background: #c8c5b7;
+}
+
+.titulo-catalogo h2 {
+    margin: 0;
+    color: var(--verde);
+    font-family: var(--serif);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+}
+
+/* BUSCADOR */
+
+.buscador-productos {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(100%, 550px);
+    height: 39px;
+    margin: 0 auto 12px;
+    padding: 0 14px;
+    border: 1px solid #b9bfb1;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.buscador-productos svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.buscador-productos input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+}
+
+.buscador-productos input::placeholder {
+    color: #777d72;
+}
+
+.buscador-productos:focus-within {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 2px rgba(23, 63, 44, .08);
+}
+
+/* FILTROS */
+
+.filtros-productos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.filtros-productos .filtro {
+    min-height: 32px;
+    padding: 5px 19px;
+    border: 1px solid #8d9c89;
+    border-radius: 30px;
+    background: transparent;
+    color: var(--verde);
+    font-family: var(--serif);
+    font-size: .82rem;
+    transition: .2s ease;
+}
+
+.filtros-productos .filtro:hover,
+.filtros-productos .filtro.activo {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: white;
+}
+
+/* CUADRÍCULA */
+
+.productos-grid {
+    --bs-gutter-x: 16px;
+    --bs-gutter-y: 16px;
+}
+
+/* TARJETAS HORIZONTALES */
+
+.producto-card {
+    display: flex;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border: 1px solid #e7e0d6;
+    border-radius: 12px;
+    background: #fffdf9;
+    box-shadow: 0 2px 5px rgba(49, 58, 43, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(49, 58, 43, .08);
+}
+
+/* IMAGEN */
+
+.producto-imagen {
+    flex: 0 0 48%;
+    min-width: 0;
+    overflow: hidden;
+    background: #eee7d9;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.producto-card:hover .producto-imagen img {
+    transform: scale(1.04);
+}
+
+/* INFORMACIÓN */
+
+.producto-informacion {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 13px 11px;
+}
+
+.producto-nombre {
+    margin: 0 0 5px;
+    color: var(--verde);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.producto-descripcion {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 7px;
+    color: #666b61;
+    font-family: Arial, sans-serif;
+    font-size: .69rem;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.producto-precio {
+    margin: auto 0 8px;
+    color: var(--verde);
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+/* BOTONES */
+
+.producto-detalles,
+.producto-agregar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 28px;
+    padding: 4px 7px;
+    border: 1px solid #8d9c89;
+    border-radius: 25px;
+    font-family: var(--serif);
+    font-size: .75rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.producto-detalles {
+    margin-bottom: 6px;
+    background: transparent;
+    color: var(--verde);
+}
+
+.producto-detalles:hover {
+    background: var(--verde-suave);
+    color: var(--verde);
+}
+
+.producto-agregar {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: white;
+    cursor: pointer;
+}
+
+.producto-agregar:hover {
+    border-color: #315c40;
+    background: #315c40;
+    color: white;
+}
+
+/* PIE DE PÁGINA */
+
+.footer-productos {
+    padding: 27px 15px;
+    background: var(--verde);
+    color: white;
+    text-align: center;
+}
+
+.footer-productos h4 {
+    margin-bottom: 7px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+}
+
+.footer-productos p {
+    margin-bottom: 5px;
+    font-size: .82rem;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .productos-portada {
+        min-height: 200px;
+    }
+
+    .productos-portada-contenido {
+        min-height: 200px;
+    }
+
+    .productos-portada-texto {
+        width: 70%;
+    }
+
+    .producto-card {
+        height: 185px;
+    }
+}
+
+/* MÓVIL */
+
+@media (max-width: 575px) {
+    .productos-portada {
+        min-height: 220px;
+        background-position: center, 68% center;
+    }
+
+    .productos-portada-contenido {
+        min-height: 220px;
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .productos-portada-texto {
+        width: 100%;
+    }
+
+    .productos-etiqueta {
+        font-size: .55rem;
+        letter-spacing: 1.3px;
+    }
+
+    .productos-portada h1 {
+        font-size: 2.7rem;
+    }
+
+    .productos-portada p {
+        max-width: 290px;
+        font-size: .92rem;
+    }
+
+    .catalogo-botane {
+        padding-top: 22px;
+    }
+
+    .titulo-catalogo {
+        gap: 10px;
+    }
+
+    .titulo-catalogo span {
+        width: 23px;
+    }
+
+    .titulo-catalogo h2 {
+        font-size: .72rem;
+        letter-spacing: 1.5px;
+    }
+
+    .filtros-productos {
+        gap: 8px;
+    }
+
+    .filtros-productos .filtro {
+        padding: 5px 12px;
+        font-size: .75rem;
+    }
+
+    .producto-card {
+        height: 175px;
+    }
+
+    .producto-imagen {
+        flex-basis: 43%;
+    }
+
+    .producto-informacion {
+        padding: 10px;
+    }
+
+    .producto-nombre {
+        font-size: .95rem;
+    }
+
+    .producto-descripcion {
+        font-size: .65rem;
+    }
+
+    .producto-precio {
+        font-size: .78rem;
+    }
+
+    .producto-detalles,
+    .producto-agregar {
+        min-height: 27px;
+        font-size: .7rem;
+    }
+}
