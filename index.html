@@ -20,7 +20,6 @@
 
     <!-- NAVEGACIÓN -->
     <header class="inicio-header">
-
         <nav class="navbar navbar-expand-lg">
             <div class="container">
 
@@ -30,19 +29,17 @@
                     aria-controls="menuPrincipal"
                     aria-expanded="false"
                     aria-label="Abrir menú">
-
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <a class="marca-movil" href="index.html">
-                    ✳ BOTANE
+                    <span>✳</span> BOTANE
                 </a>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
 
-                    <!-- MENÚ IZQUIERDO -->
+                    <!-- NAVEGACIÓN IZQUIERDA -->
                     <ul class="navbar-nav nav-izquierda">
-
                         <li class="nav-item">
                             <a class="nav-link active" href="index.html">Inicio</a>
                         </li>
@@ -54,7 +51,6 @@
                         <li class="nav-item">
                             <a class="nav-link" href="nosotros.html">Nosotros</a>
                         </li>
-
                     </ul>
 
                     <!-- LOGOTIPO CENTRAL -->
@@ -62,9 +58,8 @@
                         <span>✳</span> BOTANE
                     </a>
 
-                    <!-- MENÚ DERECHO -->
+                    <!-- NAVEGACIÓN DERECHA -->
                     <ul class="navbar-nav nav-derecha">
-
                         <li class="nav-item">
                             <a class="nav-link" href="contacto.html">Contacto</a>
                         </li>
@@ -89,7 +84,6 @@
                                     <circle cx="10.8" cy="10.8" r="6.8"></circle>
                                     <path d="m16 16 5 5"></path>
                                 </svg>
-
                             </a>
                         </li>
 
@@ -106,16 +100,13 @@
                                 </svg>
 
                                 <span id="contadorCarrito" class="contador-nav">0</span>
-
                             </a>
                         </li>
-
                     </ul>
 
                 </div>
             </div>
         </nav>
-
     </header>
 
     <main>
@@ -126,17 +117,17 @@
             <div id="carruselBotane"
                 class="carousel slide"
                 data-bs-ride="carousel"
-                data-bs-interval="6500">
+                data-bs-interval="6500"
+                data-bs-pause="hover"
+                data-bs-touch="true">
 
                 <div class="carousel-inner">
 
                     <!-- DIAPOSITIVA 1 -->
                     <div class="carousel-item active">
-
                         <div class="portada-slide portada-uno">
 
                             <div class="container portada-container">
-
                                 <div class="portada-texto">
 
                                     <span class="portada-etiqueta">
@@ -154,7 +145,6 @@
                                     </p>
 
                                     <div class="portada-acciones">
-
                                         <a href="productos.html" class="boton-explorar">
                                             Explorar productos
                                             <span>→</span>
@@ -163,24 +153,19 @@
                                         <a href="nosotros.html" class="enlace-historia">
                                             Conoce nuestra historia
                                         </a>
-
                                     </div>
 
                                 </div>
-
                             </div>
 
                         </div>
-
                     </div>
 
                     <!-- DIAPOSITIVA 2 -->
                     <div class="carousel-item">
-
                         <div class="portada-slide portada-dos">
 
                             <div class="container portada-container">
-
                                 <div class="portada-texto">
 
                                     <span class="portada-etiqueta">
@@ -198,7 +183,6 @@
                                     </p>
 
                                     <div class="portada-acciones">
-
                                         <a href="productos.html" class="boton-explorar">
                                             Conocer productos
                                             <span>→</span>
@@ -207,24 +191,19 @@
                                         <a href="nosotros.html" class="enlace-historia">
                                             Nuestra historia
                                         </a>
-
                                     </div>
 
                                 </div>
-
                             </div>
 
                         </div>
-
                     </div>
 
                     <!-- DIAPOSITIVA 3 -->
                     <div class="carousel-item">
-
                         <div class="portada-slide portada-tres">
 
                             <div class="container portada-container">
-
                                 <div class="portada-texto">
 
                                     <span class="portada-etiqueta">
@@ -242,7 +221,6 @@
                                     </p>
 
                                     <div class="portada-acciones">
-
                                         <a href="productos.html" class="boton-explorar">
                                             Explorar colección
                                             <span>→</span>
@@ -251,15 +229,12 @@
                                         <a href="contacto.html" class="enlace-historia">
                                             Contáctanos
                                         </a>
-
                                     </div>
 
                                 </div>
-
                             </div>
 
                         </div>
-
                     </div>
 
                 </div>
@@ -272,7 +247,6 @@
                     aria-label="Diapositiva anterior">
 
                     <span class="flecha-circulo" aria-hidden="true">‹</span>
-
                 </button>
 
                 <!-- FLECHA SIGUIENTE -->
@@ -283,7 +257,6 @@
                     aria-label="Diapositiva siguiente">
 
                     <span class="flecha-circulo" aria-hidden="true">›</span>
-
                 </button>
 
                 <!-- INDICADORES -->
@@ -293,7 +266,8 @@
                         data-bs-target="#carruselBotane"
                         data-bs-slide-to="0"
                         class="active"
-                        aria-label="Diapositiva 1">
+                        aria-label="Diapositiva 1"
+                        aria-current="true">
                         01
                     </button>
 
@@ -314,11 +288,10 @@
                 </div>
 
             </div>
-
         </section>
 
         <!-- CATEGORÍAS -->
-        <section class="categorias-botane">
+        <section class="categorias-botane" id="categorias">
 
             <div class="container">
 
@@ -332,7 +305,6 @@
 
                     <!-- EXTRACTOS -->
                     <div class="col-6 col-lg-3">
-
                         <a href="productos.html" class="tarjeta-categoria categoria-extractos">
 
                             <img
@@ -341,14 +313,11 @@
                                 loading="lazy">
 
                             <span>Extractos <b>→</b></span>
-
                         </a>
-
                     </div>
 
                     <!-- ACEITES -->
                     <div class="col-6 col-lg-3">
-
                         <a href="productos.html" class="tarjeta-categoria categoria-aceites">
 
                             <img
@@ -357,14 +326,11 @@
                                 loading="lazy">
 
                             <span>Aceites <b>→</b></span>
-
                         </a>
-
                     </div>
 
                     <!-- AGUAS BOTÁNICAS -->
                     <div class="col-6 col-lg-3">
-
                         <a href="productos.html" class="tarjeta-categoria categoria-aguas">
 
                             <img
@@ -373,14 +339,11 @@
                                 loading="lazy">
 
                             <span>Aguas botánicas <b>→</b></span>
-
                         </a>
-
                     </div>
 
                     <!-- INFUSIONES -->
                     <div class="col-6 col-lg-3">
-
                         <a href="productos.html" class="tarjeta-categoria categoria-infusiones">
 
                             <img
@@ -389,15 +352,11 @@
                                 loading="lazy">
 
                             <span>Infusiones <b>→</b></span>
-
                         </a>
-
                     </div>
 
                 </div>
-
             </div>
-
         </section>
 
     </main>
@@ -418,6 +377,7 @@
                 document.querySelectorAll(".portada-indicadores button")
                     .forEach((boton, indice) => {
                         boton.classList.toggle("active", indice === event.to);
+                        boton.setAttribute("aria-current", indice === event.to ? "true" : "false");
                     });
 
             });
