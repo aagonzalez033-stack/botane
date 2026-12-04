@@ -2706,3 +2706,439 @@ footer:not(.footer-inicio) a {
         font-size: 20px;
     }
 }
+
+/* =========================================
+   PÁGINA MI CUENTA - BOTANE
+   Estilos exclusivos de cuenta.html
+========================================= */
+
+.pagina-cuenta {
+    background: #faf6ef;
+    color: #354638;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+
+.pagina-cuenta .cuenta-navbar {
+    background: #faf6ef;
+    border-bottom: 1px solid #e6dfd3;
+    padding: 15px 0;
+}
+
+.pagina-cuenta .navbar-brand {
+    color: #173f2c !important;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.pagina-cuenta .navbar .nav-link {
+    color: #173f2c !important;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+.pagina-cuenta .cuenta-carrito {
+    background: #173f2c;
+    color: white;
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 13px;
+}
+
+.pagina-cuenta .cuenta-carrito:hover {
+    background: #426b4c;
+    color: white;
+}
+
+/* PORTADA */
+
+.cuenta-portada {
+    background: #f1e8da;
+    overflow: hidden;
+}
+
+.cuenta-portada-contenido {
+    min-height: 255px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.cuenta-portada-texto {
+    padding: 35px 20px 35px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.cuenta-etiqueta {
+    display: block;
+    color: #52694e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.cuenta-portada-texto h1 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 75px);
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.cuenta-portada-texto p {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 510px;
+    margin: 0;
+}
+
+.cuenta-portada-imagen {
+    height: 255px;
+    overflow: hidden;
+}
+
+.cuenta-portada-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* CONTENIDO */
+
+.cuenta-contenido {
+    padding: 28px 0 35px;
+    background: #faf6ef;
+}
+
+/* TARJETAS DE ACCESO Y REGISTRO */
+
+.cuenta-panel {
+    height: 100%;
+    min-height: 440px;
+    background: #fffefa;
+    border: 1px solid #e6dfd3;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 3px 12px rgba(53, 70, 56, .04);
+}
+
+.cuenta-formulario-contenido {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 30px 35px;
+}
+
+.cuenta-panel h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 6px;
+}
+
+.cuenta-introduccion {
+    color: #526052;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    max-width: 430px;
+}
+
+/* DECORACIÓN FOTOGRÁFICA */
+
+.cuenta-panel-decoracion {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 23%;
+    overflow: hidden;
+    opacity: .9;
+    pointer-events: none;
+}
+
+.cuenta-decoracion-login {
+    left: 0;
+}
+
+.cuenta-decoracion-registro {
+    right: 0;
+}
+
+.cuenta-panel-decoracion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cuenta-decoracion-login img {
+    mask-image: linear-gradient(to right, black, transparent);
+}
+
+.cuenta-decoracion-registro img {
+    mask-image: linear-gradient(to left, black, transparent);
+}
+
+/* FORMULARIOS */
+
+.cuenta-panel .form-label {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cuenta-panel .form-control {
+    border: 1px solid #d8d5cc;
+    border-radius: 10px;
+    background: rgba(255, 254, 250, .95);
+    color: #354638;
+    font-size: 14px;
+    padding: 10px 13px;
+    box-shadow: none;
+}
+
+.cuenta-panel .form-control:focus {
+    border-color: #829477;
+    box-shadow: 0 0 0 3px rgba(130, 148, 119, .15);
+}
+
+.cuenta-ayuda {
+    display: block;
+    color: #71836b;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.cuenta-boton-principal {
+    display: block;
+    border: none;
+    border-radius: 35px;
+    background: #173f2c;
+    color: white;
+    padding: 12px 20px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    transition: .3s ease;
+}
+
+.cuenta-boton-principal:hover {
+    background: #426b4c;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.cuenta-mensaje {
+    color: #315b40;
+    font-size: 13px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* BENEFICIOS */
+
+.cuenta-beneficios {
+    margin-top: 30px;
+    background: #faf6ef;
+    border: 1px solid #e6dfd3;
+    border-radius: 17px;
+    padding: 25px 20px;
+}
+
+.cuenta-titulo-beneficios {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.cuenta-titulo-beneficios span {
+    width: 55px;
+    height: 1px;
+    background: #829477;
+}
+
+.cuenta-titulo-beneficios h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0;
+    text-align: center;
+}
+
+.cuenta-beneficio {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 10px;
+    border-right: 1px solid #ded6c7;
+}
+
+.cuenta-beneficio-icono {
+    color: #315b40;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1;
+    min-width: 40px;
+    text-align: center;
+}
+
+.cuenta-beneficio h3 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 3px;
+}
+
+.cuenta-beneficio p {
+    color: #526052;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.cuenta-beneficio:last-child {
+    border-right: none;
+}
+
+/* PIE DE PÁGINA */
+
+.pagina-cuenta .cuenta-footer {
+    background: #173f2c;
+    color: #faf6ef;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.pagina-cuenta .cuenta-footer h2 {
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+    font-size: 22px;
+}
+
+.pagina-cuenta .cuenta-footer p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+/* TABLETS */
+
+@media (max-width: 991px) {
+    .cuenta-panel {
+        min-height: auto;
+    }
+
+    .cuenta-formulario-contenido {
+        padding: 28px 25px;
+    }
+
+    .cuenta-beneficio {
+        border-right: none;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 767px) {
+
+    .cuenta-portada-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .cuenta-portada-texto {
+        padding: 35px 10px 25px;
+        text-align: center;
+    }
+
+    .cuenta-portada-texto h1 {
+        font-size: 48px;
+    }
+
+    .cuenta-portada-texto p {
+        font-size: 16px;
+        margin: 0 auto;
+    }
+
+    .cuenta-portada-imagen {
+        height: 195px;
+    }
+
+    .cuenta-contenido {
+        padding: 22px 0 30px;
+    }
+
+    .cuenta-formulario-contenido {
+        padding: 28px 22px;
+    }
+
+    .cuenta-panel h2 {
+        font-size: 27px;
+    }
+
+    .cuenta-panel-decoracion {
+        width: 18%;
+        opacity: .45;
+    }
+
+    .cuenta-beneficios {
+        padding: 22px 15px;
+    }
+
+    .cuenta-titulo-beneficios {
+        gap: 10px;
+    }
+
+    .cuenta-titulo-beneficios span {
+        width: 25px;
+    }
+
+    .cuenta-titulo-beneficios h2 {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .cuenta-beneficio {
+        justify-content: flex-start;
+        border-bottom: 1px solid #e6dfd3;
+        padding: 15px 10px;
+    }
+
+    .cuenta-beneficio:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .cuenta-portada-texto h1 {
+        font-size: 41px;
+    }
+
+    .cuenta-panel h2 {
+        font-size: 24px;
+    }
+
+    .cuenta-formulario-contenido {
+        padding: 25px 17px;
+    }
+}
