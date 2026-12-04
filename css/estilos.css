@@ -3142,3 +3142,42 @@ footer:not(.footer-inicio) a {
         padding: 25px 17px;
     }
 }
+
+/* CORRECCIÓN: LOGOTIPO SIEMPRE CENTRADO */
+@media (min-width: 992px) {
+    .inicio-header .navbar {
+        position: relative;
+    }
+
+    .inicio-header .navbar .container {
+        position: relative;
+    }
+
+    .inicio-header .navbar-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        z-index: 5;
+    }
+
+    .inicio-header .navbar-collapse {
+        display: flex !important;
+        justify-content: space-between;
+    }
+
+    .inicio-header .nav-izquierda,
+    .inicio-header .nav-derecha {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    .inicio-header .nav-izquierda {
+        justify-content: flex-start;
+    }
+
+    .inicio-header .nav-derecha {
+        justify-content: flex-end;
+    }
+}
