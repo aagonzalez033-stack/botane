@@ -13,41 +13,95 @@
 
 <body class="pagina-carrito">
 
-    <!-- NAVEGACIÓN -->
-    <nav class="navbar navbar-expand-lg carrito-navbar">
+   
+<!-- NAVEGACIÓN BOTANE -->
+<header class="inicio-header">
+    <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="index.html">BOTANE</a>
 
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal"
+                aria-expanded="false"
                 aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+            <a class="marca-movil" href="index.html">
+                <span>✳</span> BOTANE
+            </a>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                <!-- NAVEGACIÓN IZQUIERDA -->
+                <ul class="navbar-nav nav-izquierda">
                     <li class="nav-item">
                         <a class="nav-link" href="index.html">Inicio</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="productos.html">Productos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="nosotros.html">Nosotros</a>
-                    </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="contacto.html">Contacto</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="btn carrito-nav-boton ms-lg-2" href="carrito.html">
-                            Carrito <span id="contadorCarrito">0</span>
+                        <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+                </ul>
+
+                <!-- LOGOTIPO CENTRAL -->
+                <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
+                    <span>✳</span> BOTANE
+                </a>
+
+                <!-- NAVEGACIÓN DERECHA -->
+                <ul class="navbar-nav nav-derecha">
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos.html">Productos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cuenta.html">Mi cuenta</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link boton-sesion" href="cuenta.html">
+                            Iniciar sesión
+                        </a>
+                    </li>
+
+                    <!-- BUSCADOR -->
+                    <li class="nav-item">
+                        <a class="nav-link icono-nav"
+                            href="productos.html#catalogo"
+                            aria-label="Buscar productos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                <path d="m16 16 5 5"></path>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <!-- CARRITO -->
+                    <li class="nav-item">
+                        <a class="nav-link icono-nav icono-carrito"
+                            href="carrito.html"
+                            aria-label="Ver carrito">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
+                                <circle cx="9" cy="20" r="1"></circle>
+                                <circle cx="18" cy="20" r="1"></circle>
+                            </svg>
+
+                            <span id="contadorCarrito" class="contador-nav">0</span>
                         </a>
                     </li>
                 </ul>
+
             </div>
         </div>
     </nav>
+</header>
 
     <!-- PORTADA -->
     <header class="carrito-portada">
