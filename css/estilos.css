@@ -2260,3 +2260,449 @@ footer:not(.footer-inicio) a {
         font-size: 11px;
     }
 }
+
+/* =========================================
+   PÁGINA CARRITO - BOTANE
+   Estilos exclusivos de carrito.html
+========================================= */
+
+.pagina-carrito {
+    background: #faf6ef;
+    color: #354638;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+
+.pagina-carrito .carrito-navbar {
+    background: #faf6ef;
+    border-bottom: 1px solid #e6dfd3;
+    padding: 15px 0;
+}
+
+.pagina-carrito .navbar-brand {
+    color: #173f2c !important;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.pagina-carrito .navbar .nav-link {
+    color: #173f2c !important;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+.pagina-carrito .carrito-nav-boton {
+    background: #173f2c;
+    color: white;
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 13px;
+}
+
+.pagina-carrito .carrito-nav-boton:hover {
+    background: #426b4c;
+    color: white;
+}
+
+/* PORTADA */
+
+.carrito-portada {
+    background: #f1e8da;
+    overflow: hidden;
+}
+
+.carrito-portada-contenido {
+    min-height: 240px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.carrito-portada-texto {
+    padding: 35px 20px 35px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.carrito-etiqueta {
+    display: block;
+    color: #52694e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.carrito-portada-texto h1 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 75px);
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.carrito-portada-texto p {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    margin: 0;
+}
+
+.carrito-portada-imagen {
+    height: 240px;
+    overflow: hidden;
+}
+
+.carrito-portada-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SECCIÓN PRINCIPAL */
+
+.carrito-seccion {
+    padding: 35px 0 45px;
+    background: #faf6ef;
+}
+
+/* ESTADO VACÍO */
+
+.carrito-vacio {
+    background: #fffefa;
+    border: 1px solid #e6dfd3;
+    border-radius: 18px;
+    padding: 55px 20px !important;
+}
+
+.carrito-vacio-icono {
+    display: block;
+    color: #829477;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.carrito-vacio h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.carrito-vacio p {
+    color: #687365;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+/* PANEL DE PRODUCTOS */
+
+.carrito-tabla-panel {
+    background: #fffefa;
+    border: 1px solid #e6dfd3;
+    border-radius: 17px;
+    padding: 24px 25px;
+    box-shadow: 0 4px 14px rgba(53, 70, 56, .04);
+}
+
+.carrito-tabla-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.carrito-tabla-titulo h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 0;
+}
+
+.carrito-tabla-titulo span {
+    color: #71836b;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.carrito-tabla {
+    margin-bottom: 0;
+    color: #354638;
+    vertical-align: middle;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #e9e2d8;
+}
+
+.carrito-tabla thead th {
+    color: #315b40;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 10px;
+    white-space: nowrap;
+}
+
+.carrito-tabla tbody td {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    padding: 15px 10px;
+    border-color: #e9e2d8;
+}
+
+/* PRODUCTOS Y CONTROLES GENERADOS POR APP.JS */
+
+.carrito-tabla tbody td:first-child {
+    color: #173f2c;
+    font-weight: 600;
+}
+
+.carrito-tabla tbody button {
+    border: 1px solid #829477;
+    border-radius: 50px;
+    background: transparent;
+    color: #173f2c;
+    padding: 5px 10px;
+    transition: .2s ease;
+}
+
+.carrito-tabla tbody button:hover {
+    background: #e9eddf;
+    color: #173f2c;
+}
+
+.carrito-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RESUMEN DE COMPRA */
+
+.carrito-resumen {
+    background: #e9eddf;
+    border: 1px solid #e0e4d6;
+    border-radius: 17px;
+    padding: 30px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carrito-resumen h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.carrito-resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(113, 131, 107, .2);
+    color: #354638;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.carrito-resumen-linea strong {
+    color: #173f2c;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.carrito-envio em {
+    color: #71836b;
+    font-size: 12px;
+    text-align: right;
+}
+
+.carrito-resumen-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.carrito-resumen-total strong {
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+/* BOTONES */
+
+.carrito-boton-principal,
+.carrito-boton-secundario {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 35px;
+    padding: 13px 18px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.carrito-boton-principal {
+    border: none;
+    background: #173f2c;
+    color: white;
+}
+
+.carrito-boton-principal:hover {
+    background: #426b4c;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.carrito-boton-secundario {
+    margin-top: 12px;
+    border: 1px solid #71836b;
+    color: #173f2c;
+    background: transparent;
+}
+
+.carrito-boton-secundario:hover {
+    background: #fffefa;
+    color: #173f2c;
+}
+
+/* PIE DE PÁGINA */
+
+.pagina-carrito .carrito-footer {
+    background: #173f2c;
+    color: #faf6ef;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.pagina-carrito .carrito-footer h4 {
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+    font-size: 22px;
+}
+
+.pagina-carrito .carrito-footer p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+/* TABLETS */
+
+@media (max-width: 991px) {
+    .carrito-resumen {
+        margin-top: 5px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 767px) {
+
+    .carrito-portada-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito-portada-texto {
+        padding: 35px 10px 25px;
+        text-align: center;
+    }
+
+    .carrito-portada-texto h1 {
+        font-size: 48px;
+    }
+
+    .carrito-portada-texto p {
+        font-size: 17px;
+    }
+
+    .carrito-portada-imagen {
+        height: 190px;
+    }
+
+    .carrito-seccion {
+        padding: 22px 0 30px;
+    }
+
+    .carrito-tabla-panel {
+        padding: 18px 12px;
+    }
+
+    .carrito-tabla-titulo {
+        padding: 0 5px;
+    }
+
+    .carrito-tabla-titulo h2 {
+        font-size: 21px;
+    }
+
+    .carrito-tabla thead th {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 12px 7px;
+    }
+
+    .carrito-tabla tbody td {
+        font-size: 12px;
+        padding: 12px 7px;
+    }
+
+    .carrito-tabla tbody button {
+        padding: 4px 7px;
+        font-size: 11px;
+    }
+
+    .carrito-resumen {
+        padding: 25px 20px;
+    }
+
+    .carrito-resumen-total {
+        font-size: 25px;
+    }
+
+    .carrito-resumen-total strong {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 400px) {
+    .carrito-portada-texto h1 {
+        font-size: 41px;
+    }
+
+    .carrito-tabla-panel {
+        padding: 15px 8px;
+    }
+
+    .carrito-tabla thead th {
+        font-size: 8px;
+        letter-spacing: .5px;
+        padding: 10px 5px;
+    }
+
+    .carrito-tabla tbody td {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .carrito-resumen h2 {
+        font-size: 20px;
+    }
+}
