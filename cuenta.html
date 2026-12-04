@@ -5,20 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Mi cuenta | Botane</title>
-
     <meta name="description" content="Accede a tu cuenta o regístrate en Botane.">
+    <title>Mi cuenta | Botane</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="pagina-cuenta">
 
     <!-- NAVEGACIÓN -->
     <header>
-        <nav class="navbar navbar-expand-lg">
+        <nav class="navbar navbar-expand-lg cuenta-navbar">
             <div class="container">
 
                 <a class="navbar-brand" href="index.html">BOTANE</a>
@@ -33,8 +31,8 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-
                     <ul class="navbar-nav ms-auto align-items-lg-center">
+
                         <li class="nav-item">
                             <a class="nav-link" href="index.html">Inicio</a>
                         </li>
@@ -52,119 +50,272 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="btn btn-success ms-lg-2" href="carrito.html">
+                            <a class="btn cuenta-carrito ms-lg-2" href="carrito.html">
                                 Carrito (<span id="contadorCarrito">0</span>)
                             </a>
                         </li>
-                    </ul>
 
+                    </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-    <main class="container py-5">
+    <main>
 
-        <div class="titulo-seccion mb-4">
-            <h1>Mi cuenta</h1>
-            <p>Accede a Botane y disfruta de tu experiencia de compra.</p>
-        </div>
+        <!-- PORTADA -->
+        <section class="cuenta-portada">
+            <div class="container">
+                <div class="cuenta-portada-contenido">
 
-        <div class="row justify-content-center g-4">
+                    <div class="cuenta-portada-texto">
+                        <span class="cuenta-etiqueta">
+                            EL ARTE DE VOLVER A LO NATURAL
+                        </span>
 
-            <!-- INICIAR SESIÓN -->
-            <div class="col-12 col-md-6 col-lg-5">
+                        <h1>Mi cuenta</h1>
 
-                <div class="card h-100 shadow-sm p-4">
+                        <p>
+                            Bienvenido a tu espacio BOTANE. Inicia sesión o crea
+                            tu cuenta para gestionar tus pedidos, favoritos y más.
+                        </p>
+                    </div>
 
-                    <h2 class="h4 mb-3">Iniciar sesión</h2>
+                    <div class="cuenta-portada-imagen">
+                        <img
+                            src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85"
+                            alt="Productos naturales y botánicos">
+                    </div>
 
-                    <form id="formLogin">
+                </div>
+            </div>
+        </section>
 
-                        <div class="mb-3">
-                            <label for="loginCorreo" class="form-label">Correo electrónico</label>
-                            <input type="email" class="form-control"
-                                id="loginCorreo" required>
+        <!-- ACCESO Y REGISTRO -->
+        <section class="cuenta-contenido">
+            <div class="container">
+
+                <div class="row g-4 align-items-stretch">
+
+                    <!-- INICIAR SESIÓN -->
+                    <div class="col-lg-6">
+                        <div class="cuenta-panel cuenta-login">
+
+                            <div class="cuenta-panel-decoracion cuenta-decoracion-login">
+                                <img
+                                    src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=500&q=85"
+                                    alt="">
+                            </div>
+
+                            <div class="cuenta-formulario-contenido">
+
+                                <span class="cuenta-etiqueta">
+                                    BIENVENIDO DE NUEVO
+                                </span>
+
+                                <h2>Iniciar sesión</h2>
+
+                                <p class="cuenta-introduccion">
+                                    Accede a tu cuenta y continúa tu experiencia BOTANE.
+                                </p>
+
+                                <form id="formLogin">
+
+                                    <div class="mb-3">
+                                        <label for="loginCorreo" class="form-label">
+                                            Correo electrónico
+                                        </label>
+
+                                        <input type="email"
+                                            class="form-control"
+                                            id="loginCorreo"
+                                            placeholder="Tu correo electrónico"
+                                            autocomplete="email"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label">
+                                            Contraseña
+                                        </label>
+
+                                        <input type="password"
+                                            class="form-control"
+                                            id="loginPassword"
+                                            placeholder="Tu contraseña"
+                                            autocomplete="current-password"
+                                            required>
+                                    </div>
+
+                                    <button type="submit" class="cuenta-boton-principal w-100">
+                                        Entrar a mi cuenta →
+                                    </button>
+
+                                    <p id="mensajeLogin"
+                                        class="cuenta-mensaje"
+                                        aria-live="polite"></p>
+
+                                </form>
+
+                            </div>
                         </div>
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="loginPassword" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control"
-                                id="loginPassword" required>
+                    <!-- CREAR CUENTA -->
+                    <div class="col-lg-6">
+                        <div class="cuenta-panel cuenta-registro">
+
+                            <div class="cuenta-panel-decoracion cuenta-decoracion-registro">
+                                <img
+                                    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
+                                    alt="">
+                            </div>
+
+                            <div class="cuenta-formulario-contenido">
+
+                                <span class="cuenta-etiqueta">
+                                    ÚNETE A BOTANE
+                                </span>
+
+                                <h2>Crear mi cuenta</h2>
+
+                                <p class="cuenta-introduccion">
+                                    Crea tu cuenta BOTANE y disfruta de una experiencia
+                                    más completa y personalizada.
+                                </p>
+
+                                <form id="formRegistro">
+
+                                    <div class="mb-3">
+                                        <label for="registroNombre" class="form-label">
+                                            Nombre completo
+                                        </label>
+
+                                        <input type="text"
+                                            class="form-control"
+                                            id="registroNombre"
+                                            maxlength="100"
+                                            autocomplete="name"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="registroTelefono" class="form-label">
+                                            Teléfono
+                                        </label>
+
+                                        <input type="tel"
+                                            class="form-control"
+                                            id="registroTelefono"
+                                            maxlength="20"
+                                            autocomplete="tel"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="registroCorreo" class="form-label">
+                                            Correo electrónico
+                                        </label>
+
+                                        <input type="email"
+                                            class="form-control"
+                                            id="registroCorreo"
+                                            autocomplete="email"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="registroPassword" class="form-label">
+                                            Contraseña
+                                        </label>
+
+                                        <input type="password"
+                                            class="form-control"
+                                            id="registroPassword"
+                                            minlength="8"
+                                            autocomplete="new-password"
+                                            required>
+
+                                        <small class="cuenta-ayuda">
+                                            Mínimo 8 caracteres.
+                                        </small>
+                                    </div>
+
+                                    <button type="submit" class="cuenta-boton-principal w-100">
+                                        Crear mi cuenta →
+                                    </button>
+
+                                    <p id="mensajeRegistro"
+                                        class="cuenta-mensaje"
+                                        aria-live="polite"></p>
+
+                                </form>
+
+                            </div>
                         </div>
-
-                        <button type="submit" class="btn btn-success w-100">
-                            Entrar a mi cuenta
-                        </button>
-
-                        <p id="mensajeLogin" class="mt-3 mb-0" aria-live="polite"></p>
-
-                    </form>
+                    </div>
 
                 </div>
 
-            </div>
+                <!-- BENEFICIOS -->
+                <section class="cuenta-beneficios">
 
-            <!-- REGISTRO -->
-            <div class="col-12 col-md-6 col-lg-5">
+                    <div class="cuenta-titulo-beneficios">
+                        <span></span>
+                        <h2>BENEFICIOS DE TU CUENTA</h2>
+                        <span></span>
+                    </div>
 
-                <div class="card h-100 shadow-sm p-4">
+                    <div class="row g-3">
 
-                    <h2 class="h4 mb-3">Crear cuenta</h2>
-
-                    <form id="formRegistro">
-
-                        <div class="mb-3">
-                            <label for="registroNombre" class="form-label">Nombre completo</label>
-                            <input type="text" class="form-control"
-                                id="registroNombre" required maxlength="100">
+                        <div class="col-md-4">
+                            <div class="cuenta-beneficio">
+                                <span class="cuenta-beneficio-icono">□</span>
+                                <div>
+                                    <h3>Mis pedidos</h3>
+                                    <p>Consulta y da seguimiento a tus compras.</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="registroTelefono" class="form-label">Teléfono</label>
-                            <input type="tel" class="form-control"
-                                id="registroTelefono" required maxlength="20">
+                        <div class="col-md-4">
+                            <div class="cuenta-beneficio">
+                                <span class="cuenta-beneficio-icono">♡</span>
+                                <div>
+                                    <h3>Mis favoritos</h3>
+                                    <p>Guarda tus productos BOTANE preferidos.</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="registroCorreo" class="form-label">Correo electrónico</label>
-                            <input type="email" class="form-control"
-                                id="registroCorreo" required>
+                        <div class="col-md-4">
+                            <div class="cuenta-beneficio">
+                                <span class="cuenta-beneficio-icono">♧</span>
+                                <div>
+                                    <h3>Experiencia personalizada</h3>
+                                    <p>Disfruta de una experiencia pensada para ti.</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="registroPassword" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control"
-                                id="registroPassword" required minlength="8">
-                            <small class="text-muted">Mínimo 8 caracteres.</small>
-                        </div>
-
-                        <button type="submit" class="btn btn-success w-100">
-                            Crear mi cuenta
-                        </button>
-
-                        <p id="mensajeRegistro" class="mt-3 mb-0" aria-live="polite"></p>
-
-                    </form>
-
-                </div>
+                    </div>
+                </section>
 
             </div>
-
-        </div>
+        </section>
 
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="footer">
+    <footer class="cuenta-footer">
         <div class="container">
             <h2>BOTANE</h2>
-            <p>Conectando naturaleza y bienestar.</p>
+            <p>La naturaleza en cada detalle.</p>
             <p>© 2026 Botane. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT ORIGINAL -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/app.js"></script>
@@ -173,4 +324,3 @@
 
 </body>
 </html>
-
