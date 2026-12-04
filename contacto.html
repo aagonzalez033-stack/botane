@@ -11,15 +11,17 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="pagina-contacto">
 
     <!-- NAVEGACIÓN -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg contacto-navbar">
         <div class="container">
             <a class="navbar-brand" href="index.html">BOTANE</a>
 
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
+                data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false"
+                aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -38,7 +40,7 @@
                         <a class="nav-link active" href="contacto.html">Contacto</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-success ms-lg-2" href="carrito.html">
+                        <a class="btn contacto-carrito ms-lg-2" href="carrito.html">
                             Carrito <span id="contadorCarrito">0</span>
                         </a>
                     </li>
@@ -48,30 +50,36 @@
     </nav>
 
     <!-- PORTADA -->
-    <header class="hero">
+    <header class="contacto-portada">
         <div class="container">
-            <h1>Estamos para ayudarte</h1>
-            <p>
-                ¿Tienes alguna duda sobre nuestros productos?
-                Nos encantará saber de ti.
-            </p>
+            <div class="contacto-portada-contenido">
+                <div class="contacto-portada-texto">
+                    <span class="contacto-etiqueta">CONTACTO</span>
+                    <h1>Estamos para <em>ayudarte</em></h1>
+                    <p>
+                        ¿Tienes alguna duda sobre nuestros productos?
+                        Nos encantará saber de ti.
+                    </p>
+                </div>
+
+                <div class="contacto-portada-imagen">
+                    <img
+                        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
+                        alt="Flores y elementos naturales">
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- CONTACTO -->
+    <!-- FORMULARIO Y ATENCIÓN -->
     <main>
-        <section id="contacto">
+        <section class="contacto-contenido">
             <div class="container">
+                <div class="row g-4 align-items-stretch">
 
-                <h2 class="section-title">Contáctanos</h2>
-                <p class="section-description">
-                    Completa el siguiente formulario.
-                </p>
-
-                <div class="row justify-content-center">
-                    <div class="col-lg-7">
-
-                        <form id="formContacto" class="bg-white p-4 rounded-4 shadow-sm">
+                    <!-- FORMULARIO -->
+                    <div class="col-lg-5">
+                        <form id="formContacto" class="contacto-formulario">
 
                             <div class="mb-3">
                                 <label for="nombre" class="form-label">
@@ -102,27 +110,90 @@
                                     Mensaje
                                 </label>
                                 <textarea id="mensaje" class="form-control"
-                                    rows="5" required></textarea>
+                                    rows="4" required></textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-success w-100">
+                            <button type="submit" class="contacto-boton-enviar">
                                 Enviar mensaje
                             </button>
 
                             <p id="respuestaContacto"
-                                class="mt-3 text-center" aria-live="polite">
+                                class="contacto-respuesta"
+                                aria-live="polite">
                             </p>
 
                         </form>
-
                     </div>
+
+                    <!-- INFORMACIÓN -->
+                    <div class="col-lg-7">
+                        <section class="contacto-panel">
+                            <div class="contacto-panel-texto">
+                                <span class="contacto-etiqueta">
+                                    CONTÁCTANOS
+                                </span>
+
+                                <h2>Atención personalizada</h2>
+
+                                <p class="contacto-descripcion">
+                                    Nuestro objetivo es ayudarte a conocer
+                                    mejor nuestros productos y orientarte
+                                    para encontrar la opción adecuada para ti.
+                                </p>
+
+                                <div class="contacto-info-lista">
+
+                                    <div class="contacto-info-item">
+                                        <span class="contacto-info-icono">✉</span>
+                                        <div>
+                                            <h3>Escríbenos</h3>
+                                            <p>
+                                                Comparte tus dudas mediante
+                                                nuestro formulario.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="contacto-info-item">
+                                        <span class="contacto-info-icono">♡</span>
+                                        <div>
+                                            <h3>Estamos para ayudarte</h3>
+                                            <p>
+                                                Cuéntanos qué necesitas
+                                                y cómo podemos orientarte.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="contacto-info-item">
+                                        <span class="contacto-info-icono">✧</span>
+                                        <div>
+                                            <h3>Conoce Botane</h3>
+                                            <p>
+                                                Explora nuestra propuesta
+                                                de productos naturales.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="contacto-panel-imagen">
+                                <img
+                                    src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85"
+                                    alt="Hojas verdes con gotas de agua">
+                            </div>
+                        </section>
+                    </div>
+
                 </div>
             </div>
         </section>
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer>
+    <footer class="contacto-footer">
         <div class="container">
             <h4>BOTANE</h4>
             <p>La naturaleza en cada detalle.</p>
