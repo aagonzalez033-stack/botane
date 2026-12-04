@@ -1855,3 +1855,408 @@ footer:not(.footer-inicio) a {
         font-size: 19px;
     }
 }
+
+/* =========================================
+   PÁGINA CONTACTO - BOTANE
+   Estilos exclusivos de contacto.html
+========================================= */
+
+.pagina-contacto {
+    background: #faf6ef;
+    color: #354638;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+
+.pagina-contacto .contacto-navbar {
+    background: #faf6ef;
+    border-bottom: 1px solid #e6dfd3;
+    padding: 15px 0;
+}
+
+.pagina-contacto .navbar-brand {
+    color: #173f2c !important;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.pagina-contacto .navbar .nav-link {
+    color: #173f2c !important;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+.pagina-contacto .navbar .nav-link.active {
+    border-bottom: 1px solid #173f2c;
+}
+
+.pagina-contacto .contacto-carrito {
+    background: #173f2c;
+    color: white;
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 13px;
+}
+
+.pagina-contacto .contacto-carrito:hover {
+    background: #315b40;
+    color: white;
+}
+
+/* PORTADA */
+
+.contacto-portada {
+    background: #f1e8da;
+    overflow: hidden;
+}
+
+.contacto-portada-contenido {
+    min-height: 195px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.contacto-portada-texto {
+    padding: 28px 20px 28px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.contacto-etiqueta {
+    display: block;
+    color: #52694e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.contacto-portada-texto h1 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.contacto-portada-texto h1 em {
+    color: #829477;
+    font-weight: normal;
+}
+
+.contacto-portada-texto p {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 470px;
+}
+
+.contacto-portada-imagen {
+    height: 195px;
+    overflow: hidden;
+}
+
+.contacto-portada-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contacto-contenido {
+    padding: 28px 0 34px;
+    background: #faf6ef;
+}
+
+/* FORMULARIO */
+
+.contacto-formulario {
+    height: 100%;
+    background: #fffefa;
+    border: 1px solid #e6dfd3;
+    border-radius: 16px;
+    padding: 25px 28px;
+    box-shadow: 0 3px 12px rgba(53, 70, 56, .04);
+}
+
+.contacto-formulario .form-label {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.contacto-formulario .form-control {
+    border: 1px solid #d8d5cc;
+    border-radius: 9px;
+    background: #fffefa;
+    color: #354638;
+    font-size: 14px;
+    padding: 9px 12px;
+    box-shadow: none;
+}
+
+.contacto-formulario .form-control:focus {
+    border-color: #829477;
+    box-shadow: 0 0 0 3px rgba(130, 148, 119, .15);
+}
+
+.contacto-formulario textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.contacto-boton-enviar {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    background: #173f2c;
+    color: white;
+    padding: 11px 20px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    transition: .3s ease;
+}
+
+.contacto-boton-enviar:hover {
+    background: #426b4c;
+    transform: translateY(-2px);
+}
+
+.contacto-respuesta {
+    color: #315b40;
+    font-size: 13px;
+    margin-bottom: 0;
+    margin-top: 12px;
+}
+
+/* PANEL DE ATENCIÓN */
+
+.contacto-panel {
+    height: 100%;
+    min-height: 395px;
+    background: #e9eddf;
+    border-radius: 17px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.contacto-panel-texto {
+    width: 65%;
+    padding: 28px 0 28px 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.contacto-panel-texto h2 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.contacto-descripcion {
+    color: #354638;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.45;
+    max-width: 360px;
+    margin-bottom: 18px;
+}
+
+.contacto-info-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: 320px;
+}
+
+.contacto-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 11px 15px;
+    background: rgba(255, 254, 250, .85);
+    border: 1px solid rgba(230, 223, 211, .6);
+    border-radius: 12px;
+}
+
+.contacto-info-icono {
+    min-width: 35px;
+    color: #315b40;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    text-align: center;
+}
+
+.contacto-info-item h3 {
+    color: #173f2c;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 2px;
+}
+
+.contacto-info-item p {
+    color: #526052;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.contacto-panel-imagen {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 43%;
+}
+
+.contacto-panel-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    mask-image: linear-gradient(to right, transparent, black 35%);
+}
+
+/* PIE DE PÁGINA */
+
+.pagina-contacto .contacto-footer {
+    background: #173f2c;
+    color: #faf6ef;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.pagina-contacto .contacto-footer h4 {
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+    font-size: 22px;
+}
+
+.pagina-contacto .contacto-footer p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+/* ADAPTACIÓN A TABLETS */
+
+@media (max-width: 991px) {
+    .contacto-panel {
+        min-height: 390px;
+    }
+
+    .contacto-panel-texto {
+        width: 72%;
+        padding-left: 25px;
+    }
+
+    .contacto-panel-imagen {
+        width: 38%;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 767px) {
+
+    .contacto-portada-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-portada-texto {
+        padding: 35px 10px 22px;
+        text-align: center;
+    }
+
+    .contacto-portada-texto h1 {
+        font-size: 39px;
+    }
+
+    .contacto-portada-texto p {
+        font-size: 16px;
+        margin: 0 auto;
+    }
+
+    .contacto-portada-imagen {
+        height: 190px;
+    }
+
+    .contacto-contenido {
+        padding: 22px 0 28px;
+    }
+
+    .contacto-formulario {
+        padding: 23px 19px;
+    }
+
+    .contacto-panel {
+        min-height: 390px;
+    }
+
+    .contacto-panel-texto {
+        width: 80%;
+        padding: 25px 0 25px 20px;
+    }
+
+    .contacto-panel-texto h2 {
+        font-size: 26px;
+    }
+
+    .contacto-descripcion {
+        font-size: 14px;
+    }
+
+    .contacto-panel-imagen {
+        width: 35%;
+        opacity: .7;
+    }
+
+    .contacto-info-lista {
+        max-width: 100%;
+    }
+
+    .contacto-info-item {
+        padding: 10px;
+        gap: 9px;
+    }
+}
+
+@media (max-width: 400px) {
+    .contacto-portada-texto h1 {
+        font-size: 33px;
+    }
+
+    .contacto-panel-texto {
+        width: 88%;
+        padding-left: 15px;
+    }
+
+    .contacto-panel-texto h2 {
+        font-size: 23px;
+    }
+
+    .contacto-info-item h3 {
+        font-size: 13px;
+    }
+
+    .contacto-info-item p {
+        font-size: 11px;
+    }
+}
