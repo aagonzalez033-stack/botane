@@ -11,15 +11,17 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="pagina-nosotros">
 
     <!-- NAVEGACIÓN -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg nosotros-navbar">
         <div class="container">
             <a class="navbar-brand" href="index.html">BOTANE</a>
 
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
+                data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false"
+                aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -38,7 +40,7 @@
                         <a class="nav-link" href="contacto.html">Contacto</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-success ms-lg-2" href="carrito.html">
+                        <a class="btn nosotros-carrito ms-lg-2" href="carrito.html">
                             Carrito <span id="contadorCarrito">0</span>
                         </a>
                     </li>
@@ -48,56 +50,81 @@
     </nav>
 
     <!-- PORTADA -->
-    <header class="hero">
+    <header class="nosotros-portada">
         <div class="container">
-            <h1>Conoce Botane</h1>
-            <p>
-                Una propuesta que conecta la naturaleza con
-                productos botánicos para el día a día.
-            </p>
+            <div class="nosotros-portada-contenido">
+                <div class="nosotros-portada-texto">
+                    <span class="nosotros-etiqueta">EL PODER DE LO NATURAL</span>
+                    <h1>Conoce Botane</h1>
+                    <p>
+                        Una propuesta que conecta la naturaleza con
+                        productos botánicos para el día a día.
+                    </p>
+                </div>
+
+                <div class="nosotros-portada-imagen">
+                    <img
+                        src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85"
+                        alt="Productos naturales para el cuidado personal">
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- HISTORIA -->
     <main>
-        <section>
+
+        <!-- NUESTRA ESENCIA -->
+        <section class="nosotros-esencia">
             <div class="container">
                 <div class="row align-items-center g-4">
 
-                    <div class="col-lg-6">
-                        <h2 class="section-title text-start">
-                            Nuestra esencia
-                        </h2>
-
-                        <p>
-                            Botane es un proyecto enfocado en la elaboración
-                            y comercialización de productos naturales y
-                            botánicos, preparados bajo la supervisión
-                            de un biólogo.
-                        </p>
-
-                        <p>
-                            Buscamos acercar nuestros productos a más
-                            personas mediante una plataforma digital
-                            que facilite conocer sus características,
-                            ingredientes, presentaciones y precios.
-                        </p>
-
-                        <p>
-                            Nuestra propuesta también contempla ampliar
-                            el alcance comercial mediante nuevos canales
-                            de distribución.
-                        </p>
+                    <div class="col-lg-3">
+                        <div class="esencia-fotografia">
+                            <img
+                                src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85"
+                                alt="Planta natural con hojas verdes">
+                        </div>
                     </div>
 
-                    <div class="col-lg-6">
-                        <div class="categoria-card">
-                            <h3>Naturaleza y confianza</h3>
+                    <div class="col-lg-4">
+                        <div class="esencia-texto">
+                            <h2>Nuestra esencia</h2>
+
                             <p>
-                                Queremos ofrecer una experiencia de compra
-                                sencilla, visual y accesible, donde cada
-                                producto tenga información clara.
+                                Botane es un proyecto enfocado en la elaboración
+                                y comercialización de productos naturales y
+                                botánicos, preparados bajo la supervisión
+                                de un biólogo.
                             </p>
+
+                            <p>
+                                Buscamos acercar nuestros productos a más
+                                personas mediante una plataforma digital
+                                que facilite conocer sus características,
+                                ingredientes, presentaciones y precios.
+                            </p>
+
+                            <p>
+                                Nuestra propuesta también contempla ampliar
+                                el alcance comercial mediante nuevos canales
+                                de distribución.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="esencia-destacada">
+                            <div>
+                                <h3>Naturaleza y confianza</h3>
+                                <p>
+                                    Queremos ofrecer una experiencia de compra
+                                    sencilla, visual y accesible, donde cada
+                                    producto tenga información clara.
+                                </p>
+                            </div>
+                            <img
+                                src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=500&q=85"
+                                alt="Hojas y flores naturales">
                         </div>
                     </div>
 
@@ -105,66 +132,81 @@
             </div>
         </section>
 
-        <!-- PROPÓSITO -->
-        <section style="background-color: var(--verde-claro);">
+        <!-- NUESTRO PROPÓSITO -->
+        <section class="nosotros-proposito">
             <div class="container">
-                <h2 class="section-title">Nuestro propósito</h2>
 
-                <div class="row g-4 mt-3">
+                <div class="nosotros-titulo-seccion">
+                    <span></span>
+                    <h2>NUESTRO PROPÓSITO</h2>
+                    <span></span>
+                </div>
+
+                <div class="row g-4">
 
                     <div class="col-md-4">
-                        <div class="categoria-card">
-                            <h3>Calidad</h3>
-                            <p>
-                                Dar importancia a la elaboración y
-                                presentación de nuestros productos.
-                            </p>
-                        </div>
+                        <article class="proposito-card proposito-calidad">
+                            <div class="proposito-contenido">
+                                <span class="proposito-icono">✧</span>
+                                <h3>Calidad</h3>
+                                <p>
+                                    Dar importancia a la elaboración y
+                                    presentación de nuestros productos.
+                                </p>
+                            </div>
+                        </article>
                     </div>
 
                     <div class="col-md-4">
-                        <div class="categoria-card">
-                            <h3>Naturalidad</h3>
-                            <p>
-                                Mantener una identidad inspirada
-                                en los elementos botánicos.
-                            </p>
-                        </div>
+                        <article class="proposito-card proposito-naturalidad">
+                            <div class="proposito-contenido">
+                                <span class="proposito-icono">❀</span>
+                                <h3>Naturalidad</h3>
+                                <p>
+                                    Mantener una identidad inspirada en
+                                    los elementos botánicos.
+                                </p>
+                            </div>
+                        </article>
                     </div>
 
                     <div class="col-md-4">
-                        <div class="categoria-card">
-                            <h3>Accesibilidad</h3>
-                            <p>
-                                Facilitar que más personas conozcan
-                                y consulten nuestro catálogo.
-                            </p>
-                        </div>
+                        <article class="proposito-card proposito-accesibilidad">
+                            <div class="proposito-contenido">
+                                <span class="proposito-icono">❧</span>
+                                <h3>Accesibilidad</h3>
+                                <p>
+                                    Facilitar que más personas conozcan
+                                    y consulten nuestro catálogo.
+                                </p>
+                            </div>
+                        </article>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- DISTRIBUCIÓN -->
-        <section>
+        <!-- PROYECTO EN CRECIMIENTO -->
+        <section class="nosotros-crecimiento">
             <div class="container text-center">
-                <h2 class="section-title">Un proyecto en crecimiento</h2>
+                <h2>Un proyecto en crecimiento</h2>
 
-                <p class="section-description">
+                <p>
                     Buscamos ampliar nuestro alcance mediante la venta
                     digital y nuevos canales de comercialización.
                 </p>
 
-                <a href="productos.html" class="btn btn-success">
-                    Explorar productos
+                <a href="productos.html" class="nosotros-boton">
+                    Explorar productos <span>→</span>
                 </a>
             </div>
         </section>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer>
+    <footer class="nosotros-footer">
         <div class="container">
             <h4>BOTANE</h4>
             <p>La naturaleza en cada detalle.</p>
