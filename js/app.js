@@ -863,3 +863,76 @@ if (obtenerProductos().length > 0) {
     mostrarDetalleProducto();
     actualizarCarrito();
 }
+// =====================================
+// BOTANE | NAVEGACIÓN SEGÚN LA SESIÓN
+// =====================================
+
+async function actualizarMenuSesion() {
+    // Buscar los enlaces de cuenta del menú
+    const enlacesCuenta = document.querySelectorAll(
+        ".nav-derecha a[href='cuenta.html']"
+    );
+
+    if (enlacesCuenta.length === 0) return;
+
+    // Identificar los elementos del menú
+    const enlaceCuenta = Array.from(enlacesCuenta).find(
+        enlace => !enlace.classList.contains("boton-sesion")
+    );
+
+    const enlaceSesion = document.querySelector(
+        ".nav-derecha .boton-sesion"
+    );
+
+    if (!enlaceCuenta || !enlaceSesion) return;
+
+    const elementoCuenta = enlaceCuenta.closest(".nav-item");
+    const elementoSesion = enlaceSesion.closest(".nav-item");
+
+    try {
+        if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase no está disponible.");
+        }
+
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        const usuarioAutenticado = Boolean(data.session);
+
+        if (usuarioAutenticado) {
+            // Usuario con sesión iniciada
+            enlaceCuenta.textContent = "Mi cuenta";
+            enlaceCuenta.href = "cuenta.html";
+
+            elementoCuenta.hidden = false;
+            elementoSesion.hidden = true;
+
+        } else {
+            // Usuario sin sesión
+            enlaceCuenta.textContent = "Crear cuenta";
+            enlaceCuenta.href = "cuenta.html";
+
+            enlaceSesion.textContent = "Iniciar sesión";
+            enlaceSesion.href = "cuenta.html";
+
+            elementoCuenta.hidden = false;
+            elementoSesion.hidden = false;
+        }
+
+    } catch (error) {
+        console.error("Error al actualizar el menú:", error);
+    }
+}
+
+// Actualizar el menú cuando se carga la página
+document.addEventListener("DOMContentLoaded", () => {
+    actualizarMenuSesion();
+});
+
+// Actualizar el menú cuando cambia la sesión
+if (typeof supabaseClient !== "undefined") {
+    supabaseClient.auth.onAuthStateChange(() => {
+        actualizarMenuSesion();
+    });
+}
