@@ -18,7 +18,6 @@
 
 <body class="pagina-productos">
 
-    <!-- NAVEGACIÓN -->
     <header class="inicio-header">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
@@ -38,27 +37,22 @@
 
                 <div class="collapse navbar-collapse" id="menuProductos">
 
-                    <!-- NAVEGACIÓN IZQUIERDA -->
                     <ul class="navbar-nav nav-izquierda">
                         <li class="nav-item">
                             <a class="nav-link" href="index.html">Inicio</a>
                         </li>
-
                         <li class="nav-item">
                             <a class="nav-link" href="contacto.html">Contacto</a>
                         </li>
-
                         <li class="nav-item">
                             <a class="nav-link" href="nosotros.html">Nosotros</a>
                         </li>
                     </ul>
 
-                    <!-- LOGOTIPO CENTRAL -->
                     <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
                         <span>✳</span> BOTANE
                     </a>
 
-                    <!-- NAVEGACIÓN DERECHA -->
                     <ul class="navbar-nav nav-derecha">
                         <li class="nav-item">
                             <a class="nav-link active" href="productos.html" aria-current="page">
@@ -76,12 +70,10 @@
                             </a>
                         </li>
 
-                        <!-- BUSCADOR -->
                         <li class="nav-item">
                             <a class="nav-link icono-nav"
                                 href="#catalogo"
                                 aria-label="Buscar productos">
-
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="10.8" cy="10.8" r="6.8"></circle>
                                     <path d="m16 16 5 5"></path>
@@ -89,18 +81,15 @@
                             </a>
                         </li>
 
-                        <!-- CARRITO -->
                         <li class="nav-item">
                             <a class="nav-link icono-nav icono-carrito"
                                 href="carrito.html"
                                 aria-label="Ver carrito">
-
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
                                     <circle cx="9" cy="20" r="1"></circle>
                                     <circle cx="18" cy="20" r="1"></circle>
                                 </svg>
-
                                 <span id="contadorCarrito" class="contador-nav">0</span>
                             </a>
                         </li>
@@ -113,19 +102,15 @@
 
     <main>
 
-        <!-- PORTADA DE PRODUCTOS -->
         <section class="productos-portada">
             <div class="container productos-portada-contenido">
-
                 <div class="productos-portada-texto">
 
                     <span class="productos-etiqueta">
                         EL ARTE DE VOLVER A LO NATURAL
                     </span>
 
-                    <h1>
-                        Nuestros <em>productos</em>
-                    </h1>
+                    <h1>Nuestros <em>productos</em></h1>
 
                     <p>
                         Descubre nuestra selección de productos botánicos
@@ -133,13 +118,10 @@
                     </p>
 
                 </div>
-
             </div>
         </section>
 
-        <!-- CATÁLOGO -->
         <section class="catalogo-botane" id="catalogo">
-
             <div class="container">
 
                 <div class="titulo-catalogo">
@@ -148,7 +130,6 @@
                     <span></span>
                 </div>
 
-                <!-- BUSCADOR -->
                 <div class="buscador-productos">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="10.8" cy="10.8" r="6.8"></circle>
@@ -162,42 +143,28 @@
                         aria-label="Buscar productos">
                 </div>
 
-                <!-- FILTROS -->
                 <div class="filtros-productos">
-
-                    <button type="button"
-                        class="filtro activo"
-                        data-categoria="todos">
+                    <button type="button" class="filtro activo" data-categoria="todos">
                         Todos
                     </button>
 
-                    <button type="button"
-                        class="filtro"
-                        data-categoria="extractos">
+                    <button type="button" class="filtro" data-categoria="extractos">
                         Extractos
                     </button>
 
-                    <button type="button"
-                        class="filtro"
-                        data-categoria="aceites">
+                    <button type="button" class="filtro" data-categoria="aceites">
                         Aceites
                     </button>
 
-                    <button type="button"
-                        class="filtro"
-                        data-categoria="botanicos">
+                    <button type="button" class="filtro" data-categoria="botanicos">
                         Aguas botánicas
                     </button>
 
-                    <button type="button"
-                        class="filtro"
-                        data-categoria="infusiones">
+                    <button type="button" class="filtro" data-categoria="infusiones">
                         Infusiones
                     </button>
-
                 </div>
 
-                <!-- PRODUCTOS CARGADOS DESDE SUPABASE -->
                 <div class="row productos-grid" id="listaProductos"></div>
 
             </div>
@@ -205,7 +172,6 @@
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
     <footer class="footer-productos">
         <div class="container">
             <h4>✳ BOTANE</h4>
@@ -214,7 +180,6 @@
         </div>
     </footer>
 
-    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
