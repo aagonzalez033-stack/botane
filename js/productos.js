@@ -1,9 +1,11 @@
 
 // =====================================
-// BOTANE - CARGA DE PRODUCTOS
+// BOTANE | CARGA DE PRODUCTOS
 // =====================================
 
 let productos = [];
+
+window.productos = productos;
 
 // =====================================
 // CONSULTAR PRODUCTOS EN SUPABASE
@@ -13,15 +15,19 @@ async function cargarProductos() {
     const contenedor = document.getElementById("listaProductos");
 
     try {
-        if (typeof supabaseClient === "undefined") {
+        if (!window.supabase || typeof supabaseClient === "undefined") {
             throw new Error("No se pudo inicializar la conexión con Supabase.");
+        }
+
+        if (contenedor) {
+            contenedor.textContent = "Cargando productos...";
         }
 
         const { data, error } = await supabaseClient
             .from("productos")
             .select("id, nombre, categoria, descripcion, precio, imagen_url")
             .eq("activo", true)
-            .order("nombre");
+            .order("nombre", { ascending: true });
 
         if (error) throw error;
 
@@ -34,18 +40,20 @@ async function cargarProductos() {
             imagen: producto.imagen_url || ""
         }));
 
-        // COMPARTIR PRODUCTOS CON LOS DEMÁS ARCHIVOS
         window.productos = productos;
 
-        // AVISAR QUE LA CARGA TERMINÓ
-        document.dispatchEvent(new Event("productosCargados"));
+        document.dispatchEvent(
+            new CustomEvent("productosCargados", {
+                detail: { productos }
+            })
+        );
 
         if (productos.length === 0 && contenedor) {
-            contenedor.innerHTML = `
-                <div class="col-12 text-center">
-                    <p>Por el momento no hay productos disponibles.</p>
-                </div>
-            `;
+            const mensaje = document.createElement("p");
+            mensaje.className = "col-12 text-center";
+            mensaje.textContent = "Por el momento no hay productos disponibles.";
+
+            contenedor.replaceChildren(mensaje);
         }
 
     } catch (error) {
@@ -55,13 +63,19 @@ async function cargarProductos() {
         window.productos = productos;
 
         if (contenedor) {
-            contenedor.innerHTML = `
-                <div class="col-12 text-center">
-                    <p>No fue posible cargar los productos.</p>
-                    <p>Intenta nuevamente más tarde.</p>
-                </div>
-            `;
+            const mensaje = document.createElement("p");
+            mensaje.className = "col-12 text-center";
+            mensaje.textContent =
+                "No fue posible cargar los productos. Intenta nuevamente más tarde.";
+
+            contenedor.replaceChildren(mensaje);
         }
+
+        document.dispatchEvent(
+            new CustomEvent("productosCargados", {
+                detail: { productos: [], error: true }
+            })
+        );
     }
 }
 
