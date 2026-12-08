@@ -1,11 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ponte en contacto con Botane para resolver tus dudas.">
+
     <title>Contacto | Botane</title>
+
+    <meta name="description" content="Ponte en contacto con Botane para resolver tus dudas sobre nuestros productos naturales y botánicos.">
+    <meta name="author" content="Equipo Botane">
+    <meta name="theme-color" content="#244C35">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
@@ -13,101 +21,100 @@
 
 <body class="pagina-contacto">
 
-   
-<!-- NAVEGACIÓN BOTANE -->
-<header class="inicio-header">
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
+    <!-- NAVEGACIÓN -->
+    <header class="inicio-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal"
-                aria-expanded="false"
-                aria-label="Abrir menú">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-            <a class="marca-movil" href="index.html">
-                <span>✳</span> BOTANE
-            </a>
-
-            <div class="collapse navbar-collapse" id="menuPrincipal">
-
-                <!-- NAVEGACIÓN IZQUIERDA -->
-                <ul class="navbar-nav nav-izquierda">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Inicio</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="contacto.html">Contacto</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="nosotros.html">Nosotros</a>
-                    </li>
-                </ul>
-
-                <!-- LOGOTIPO CENTRAL -->
-                <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
+                <a class="marca-movil" href="index.html" aria-label="Botane, inicio">
                     <span>✳</span> BOTANE
                 </a>
 
-                <!-- NAVEGACIÓN DERECHA -->
-                <ul class="navbar-nav nav-derecha">
-                    <li class="nav-item">
-                        <a class="nav-link" href="productos.html">Productos</a>
-                    </li>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="cuenta.html">Mi cuenta</a>
-                    </li>
+                    <ul class="navbar-nav nav-izquierda">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio</a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link boton-sesion" href="cuenta.html">
-                            Iniciar sesión
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contacto.html" aria-current="page">
+                                Contacto
+                            </a>
+                        </li>
 
-                    <!-- BUSCADOR -->
-                    <li class="nav-item">
-                        <a class="nav-link icono-nav"
-                            href="productos.html#catalogo"
-                            aria-label="Buscar productos">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                                <path d="m16 16 5 5"></path>
-                            </svg>
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="nosotros.html">Nosotros</a>
+                        </li>
+                    </ul>
 
-                    <!-- CARRITO -->
-                    <li class="nav-item">
-                        <a class="nav-link icono-nav icono-carrito"
-                            href="carrito.html"
-                            aria-label="Ver carrito">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
-                                <circle cx="9" cy="20" r="1"></circle>
-                                <circle cx="18" cy="20" r="1"></circle>
-                            </svg>
+                    <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
+                        <span>✳</span> BOTANE
+                    </a>
 
-                            <span id="contadorCarrito" class="contador-nav">0</span>
-                        </a>
-                    </li>
-                </ul>
+                    <ul class="navbar-nav nav-derecha">
+                        <li class="nav-item">
+                            <a class="nav-link" href="productos.html">Productos</a>
+                        </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="cuenta.html">Mi cuenta</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link boton-sesion" href="cuenta.html">
+                                Iniciar sesión
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link icono-nav"
+                                href="productos.html#catalogo"
+                                aria-label="Buscar productos">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                    <path d="m16 16 5 5"></path>
+                                </svg>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link icono-nav icono-carrito"
+                                href="carrito.html"
+                                aria-label="Ver carrito">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.5L21 8H5"></path>
+                                    <circle cx="9" cy="20" r="1"></circle>
+                                    <circle cx="18" cy="20" r="1"></circle>
+                                </svg>
+                                <span id="contadorCarrito" class="contador-nav">0</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
             </div>
-        </div>
-    </nav>
-</header>
-
+        </nav>
+    </header>
 
     <!-- PORTADA -->
-    <header class="contacto-portada">
+    <section class="contacto-portada">
         <div class="container">
             <div class="contacto-portada-contenido">
+
                 <div class="contacto-portada-texto">
                     <span class="contacto-etiqueta">CONTACTO</span>
                     <h1>Estamos para <em>ayudarte</em></h1>
@@ -120,14 +127,17 @@
                 <div class="contacto-portada-imagen">
                     <img
                         src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85"
-                        alt="Flores y elementos naturales">
+                        alt="Flores y elementos naturales"
+                        fetchpriority="high">
                 </div>
+
             </div>
         </div>
-    </header>
+    </section>
 
-    <!-- FORMULARIO Y ATENCIÓN -->
     <main>
+
+        <!-- FORMULARIO Y ATENCIÓN -->
         <section class="contacto-contenido">
             <div class="container">
                 <div class="row g-4 align-items-stretch">
@@ -140,49 +150,74 @@
                                 <label for="nombre" class="form-label">
                                     Nombre completo
                                 </label>
-                                <input type="text" id="nombre"
-                                    class="form-control" required>
+
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    class="form-control"
+                                    autocomplete="name"
+                                    required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="correo" class="form-label">
                                     Correo electrónico
                                 </label>
-                                <input type="email" id="correo"
-                                    class="form-control" required>
+
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    class="form-control"
+                                    autocomplete="email"
+                                    required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="asunto" class="form-label">
                                     Asunto
                                 </label>
-                                <input type="text" id="asunto"
-                                    class="form-control" required>
+
+                                <input
+                                    type="text"
+                                    id="asunto"
+                                    name="asunto"
+                                    class="form-control"
+                                    required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="mensaje" class="form-label">
                                     Mensaje
                                 </label>
-                                <textarea id="mensaje" class="form-control"
-                                    rows="4" required></textarea>
+
+                                <textarea
+                                    id="mensaje"
+                                    name="mensaje"
+                                    class="form-control"
+                                    rows="4"
+                                    required></textarea>
                             </div>
 
                             <button type="submit" class="contacto-boton-enviar">
                                 Enviar mensaje
                             </button>
 
-                            <p id="respuestaContacto"
+                            <p
+                                id="respuestaContacto"
                                 class="contacto-respuesta"
-                                aria-live="polite">
+                                aria-live="polite"
+                                role="status">
                             </p>
 
                         </form>
                     </div>
 
-                    <!-- INFORMACIÓN -->
+                    <!-- INFORMACIÓN DE CONTACTO -->
                     <div class="col-lg-7">
                         <section class="contacto-panel">
+
                             <div class="contacto-panel-texto">
                                 <span class="contacto-etiqueta">
                                     CONTÁCTANOS
@@ -237,14 +272,18 @@
                             <div class="contacto-panel-imagen">
                                 <img
                                     src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85"
-                                    alt="Hojas verdes con gotas de agua">
+                                    alt="Hojas verdes con gotas de agua"
+                                    loading="lazy"
+                                    decoding="async">
                             </div>
+
                         </section>
                     </div>
 
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
@@ -256,20 +295,32 @@
         </div>
     </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/app.js"></script>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
 
+    <!-- VALIDACIÓN DEL FORMULARIO DE CONTACTO -->
     <script>
-        document.getElementById("formContacto").addEventListener("submit", function(event) {
-            event.preventDefault();
+        const formularioContacto = document.getElementById("formContacto");
+        const respuestaContacto = document.getElementById("respuestaContacto");
 
-            document.getElementById("respuestaContacto").textContent =
-                "¡Gracias por contactarnos! Tu mensaje fue validado en esta demostración.";
+        if (formularioContacto && respuestaContacto) {
+            formularioContacto.addEventListener("submit", function (evento) {
+                evento.preventDefault();
 
-            this.reset();
-        });
+                if (!formularioContacto.checkValidity()) {
+                    formularioContacto.reportValidity();
+                    return;
+                }
+
+                respuestaContacto.textContent =
+                    "¡Gracias por contactarnos! Tu mensaje fue validado en esta demostración.";
+
+                formularioContacto.reset();
+            });
+        }
     </script>
 
 </body>
