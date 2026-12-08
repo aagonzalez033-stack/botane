@@ -8,31 +8,46 @@
 
     <title>Botane | La esencia de la naturaleza</title>
 
-    <meta name="description" content="Productos botánicos cuidadosamente seleccionados para tu bienestar cotidiano.">
-    <meta name="keywords" content="Botane, productos naturales, botánica, extractos, aceites, infusiones">
+    <meta name="description" content="Descubre Botane, una selección de productos botánicos, extractos, aceites, aguas botánicas e infusiones para tu bienestar cotidiano.">
+    <meta name="keywords" content="Botane, productos naturales, botánica, extractos, aceites, aguas botánicas, infusiones">
     <meta name="author" content="Equipo Botane">
+    <meta name="theme-color" content="#244C35">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body class="inicio-botane">
 
-    <!-- NAVEGACIÓN -->
+    <!-- =====================================
+         NAVEGACIÓN PRINCIPAL
+    ====================================== -->
+
     <header class="inicio-header">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
 
-                <button class="navbar-toggler" type="button"
+                <!-- MENÚ MÓVIL -->
+                <button
+                    class="navbar-toggler"
+                    type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#menuPrincipal"
                     aria-controls="menuPrincipal"
                     aria-expanded="false"
-                    aria-label="Abrir menú">
+                    aria-label="Abrir menú de navegación">
+
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <a class="marca-movil" href="index.html">
+                <!-- LOGOTIPO MÓVIL -->
+                <a class="marca-movil" href="index.html" aria-label="Botane, inicio">
                     <span>✳</span> BOTANE
                 </a>
 
@@ -40,32 +55,49 @@
 
                     <!-- NAVEGACIÓN IZQUIERDA -->
                     <ul class="navbar-nav nav-izquierda">
+
                         <li class="nav-item">
-                            <a class="nav-link active" href="index.html">Inicio</a>
+                            <a class="nav-link active" href="index.html" aria-current="page">
+                                Inicio
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="contacto.html">Contacto</a>
+                            <a class="nav-link" href="contacto.html">
+                                Contacto
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="nosotros.html">Nosotros</a>
+                            <a class="nav-link" href="nosotros.html">
+                                Nosotros
+                            </a>
                         </li>
+
                     </ul>
 
                     <!-- LOGOTIPO CENTRAL -->
-                    <a class="navbar-brand" href="index.html" aria-label="Botane, inicio">
+                    <a
+                        class="navbar-brand"
+                        href="index.html"
+                        aria-label="Botane, inicio">
+
                         <span>✳</span> BOTANE
                     </a>
 
                     <!-- NAVEGACIÓN DERECHA -->
                     <ul class="navbar-nav nav-derecha">
+
                         <li class="nav-item">
-                            <a class="nav-link" href="productos.html">Productos</a>
+                            <a class="nav-link" href="productos.html">
+                                Productos
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="cuenta.html">Mi cuenta</a>
+                            <a class="nav-link" href="cuenta.html">
+                                Mi cuenta
+                            </a>
                         </li>
 
                         <li class="nav-item">
@@ -76,7 +108,8 @@
 
                         <!-- BUSCADOR -->
                         <li class="nav-item">
-                            <a class="nav-link icono-nav"
+                            <a
+                                class="nav-link icono-nav"
                                 href="productos.html#catalogo"
                                 aria-label="Buscar productos">
 
@@ -89,7 +122,8 @@
 
                         <!-- CARRITO -->
                         <li class="nav-item">
-                            <a class="nav-link icono-nav icono-carrito"
+                            <a
+                                class="nav-link icono-nav icono-carrito"
                                 href="carrito.html"
                                 aria-label="Ver carrito">
 
@@ -102,19 +136,24 @@
                                 <span id="contadorCarrito" class="contador-nav">0</span>
                             </a>
                         </li>
-                    </ul>
 
+                    </ul>
                 </div>
             </div>
         </nav>
     </header>
 
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
     <main>
 
-        <!-- PORTADA PRINCIPAL -->
+        <!-- PORTADA Y CARRUSEL -->
         <section class="portada-botane" id="inicio">
 
-            <div id="carruselBotane"
+            <div
+                id="carruselBotane"
                 class="carousel slide"
                 data-bs-ride="carousel"
                 data-bs-interval="6500"
@@ -145,6 +184,7 @@
                                     </p>
 
                                     <div class="portada-acciones">
+
                                         <a href="productos.html" class="boton-explorar">
                                             Explorar productos
                                             <span>→</span>
@@ -153,8 +193,8 @@
                                         <a href="nosotros.html" class="enlace-historia">
                                             Conoce nuestra historia
                                         </a>
-                                    </div>
 
+                                    </div>
                                 </div>
                             </div>
 
@@ -172,10 +212,10 @@
                                         DESCUBRE EL MUNDO BOTÁNICO
                                     </span>
 
-                                    <h1>
+                                    <h2>
                                         Conecta con lo
                                         <em>natural</em>
-                                    </h1>
+                                    </h2>
 
                                     <p>
                                         Explora ingredientes, aromas y productos
@@ -183,6 +223,7 @@
                                     </p>
 
                                     <div class="portada-acciones">
+
                                         <a href="productos.html" class="boton-explorar">
                                             Conocer productos
                                             <span>→</span>
@@ -191,8 +232,8 @@
                                         <a href="nosotros.html" class="enlace-historia">
                                             Nuestra historia
                                         </a>
-                                    </div>
 
+                                    </div>
                                 </div>
                             </div>
 
@@ -210,10 +251,10 @@
                                         LA ESENCIA DE BOTANE
                                     </span>
 
-                                    <h1>
+                                    <h2>
                                         La naturaleza en
                                         <em>cada detalle</em>
-                                    </h1>
+                                    </h2>
 
                                     <p>
                                         Una selección de productos botánicos
@@ -221,6 +262,7 @@
                                     </p>
 
                                     <div class="portada-acciones">
+
                                         <a href="productos.html" class="boton-explorar">
                                             Explorar colección
                                             <span>→</span>
@@ -229,8 +271,8 @@
                                         <a href="contacto.html" class="enlace-historia">
                                             Contáctanos
                                         </a>
-                                    </div>
 
+                                    </div>
                                 </div>
                             </div>
 
@@ -240,7 +282,8 @@
                 </div>
 
                 <!-- FLECHA ANTERIOR -->
-                <button class="carousel-control-prev"
+                <button
+                    class="carousel-control-prev"
                     type="button"
                     data-bs-target="#carruselBotane"
                     data-bs-slide="prev"
@@ -250,7 +293,8 @@
                 </button>
 
                 <!-- FLECHA SIGUIENTE -->
-                <button class="carousel-control-next"
+                <button
+                    class="carousel-control-next"
                     type="button"
                     data-bs-target="#carruselBotane"
                     data-bs-slide="next"
@@ -262,7 +306,8 @@
                 <!-- INDICADORES -->
                 <div class="portada-indicadores">
 
-                    <button type="button"
+                    <button
+                        type="button"
                         data-bs-target="#carruselBotane"
                         data-bs-slide-to="0"
                         class="active"
@@ -271,14 +316,16 @@
                         01
                     </button>
 
-                    <button type="button"
+                    <button
+                        type="button"
                         data-bs-target="#carruselBotane"
                         data-bs-slide-to="1"
                         aria-label="Diapositiva 2">
                         02
                     </button>
 
-                    <button type="button"
+                    <button
+                        type="button"
                         data-bs-target="#carruselBotane"
                         data-bs-slide-to="2"
                         aria-label="Diapositiva 3">
@@ -290,7 +337,10 @@
             </div>
         </section>
 
-        <!-- CATEGORÍAS -->
+        <!-- =====================================
+             CATEGORÍAS DE PRODUCTOS
+        ====================================== -->
+
         <section class="categorias-botane" id="categorias">
 
             <div class="container">
@@ -305,12 +355,15 @@
 
                     <!-- EXTRACTOS -->
                     <div class="col-6 col-lg-3">
-                        <a href="productos.html" class="tarjeta-categoria categoria-extractos">
+                        <a
+                            href="productos.html"
+                            class="tarjeta-categoria categoria-extractos">
 
                             <img
                                 src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85"
-                                alt="Extractos botánicos"
-                                loading="lazy">
+                                alt="Plantas y extractos botánicos"
+                                loading="lazy"
+                                decoding="async">
 
                             <span>Extractos <b>→</b></span>
                         </a>
@@ -318,12 +371,15 @@
 
                     <!-- ACEITES -->
                     <div class="col-6 col-lg-3">
-                        <a href="productos.html" class="tarjeta-categoria categoria-aceites">
+                        <a
+                            href="productos.html"
+                            class="tarjeta-categoria categoria-aceites">
 
                             <img
                                 src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85"
                                 alt="Aceites naturales"
-                                loading="lazy">
+                                loading="lazy"
+                                decoding="async">
 
                             <span>Aceites <b>→</b></span>
                         </a>
@@ -331,12 +387,15 @@
 
                     <!-- AGUAS BOTÁNICAS -->
                     <div class="col-6 col-lg-3">
-                        <a href="productos.html" class="tarjeta-categoria categoria-aguas">
+                        <a
+                            href="productos.html"
+                            class="tarjeta-categoria categoria-aguas">
 
                             <img
                                 src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85"
-                                alt="Aguas botánicas"
-                                loading="lazy">
+                                alt="Ingredientes y elementos botánicos"
+                                loading="lazy"
+                                decoding="async">
 
                             <span>Aguas botánicas <b>→</b></span>
                         </a>
@@ -344,12 +403,15 @@
 
                     <!-- INFUSIONES -->
                     <div class="col-6 col-lg-3">
-                        <a href="productos.html" class="tarjeta-categoria categoria-infusiones">
+                        <a
+                            href="productos.html"
+                            class="tarjeta-categoria categoria-infusiones">
 
                             <img
                                 src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85"
-                                alt="Infusiones naturales"
-                                loading="lazy">
+                                alt="Taza de infusión natural"
+                                loading="lazy"
+                                decoding="async">
 
                             <span>Infusiones <b>→</b></span>
                         </a>
@@ -361,30 +423,38 @@
 
     </main>
 
-    <!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/app.js"></script>
+    <!-- =====================================
+         SCRIPTS
+    ====================================== -->
 
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <!-- Funciones generales de Botane -->
+    <script src="js/app.js"></script>
+
+    <!-- Sincronización de indicadores del carrusel -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        const carrusel = document.getElementById("carruselBotane");
 
-            const carrusel = document.getElementById("carruselBotane");
-
-            if (!carrusel) return;
-
+        if (carrusel) {
             carrusel.addEventListener("slid.bs.carousel", function (event) {
 
                 document.querySelectorAll(".portada-indicadores button")
                     .forEach((boton, indice) => {
-                        boton.classList.toggle("active", indice === event.to);
-                        boton.setAttribute("aria-current", indice === event.to ? "true" : "false");
+
+                        const activo = indice === event.to;
+
+                        boton.classList.toggle("active", activo);
+                        boton.setAttribute("aria-current", activo ? "true" : "false");
+
                     });
-
             });
-
-        });
+        }
     </script>
 
 </body>
