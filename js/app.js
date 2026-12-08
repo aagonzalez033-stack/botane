@@ -867,15 +867,11 @@ if (obtenerProductos().length > 0) {
 // BOTANE | NAVEGACIÓN SEGÚN LA SESIÓN
 // =====================================
 
-async function actualizarMenuSesion() {
-    // Buscar los enlaces de cuenta del menú
+function mostrarMenuSesion(usuarioAutenticado) {
     const enlacesCuenta = document.querySelectorAll(
         ".nav-derecha a[href='cuenta.html']"
     );
 
-    if (enlacesCuenta.length === 0) return;
-
-    // Identificar los elementos del menú
     const enlaceCuenta = Array.from(enlacesCuenta).find(
         enlace => !enlace.classList.contains("boton-sesion")
     );
@@ -889,41 +885,39 @@ async function actualizarMenuSesion() {
     const elementoCuenta = enlaceCuenta.closest(".nav-item");
     const elementoSesion = enlaceSesion.closest(".nav-item");
 
-    try {
-        if (typeof supabaseClient === "undefined") {
-            throw new Error("Supabase no está disponible.");
-        }
+    if (usuarioAutenticado) {
+        enlaceCuenta.textContent = "Mi cuenta";
+        elementoCuenta.hidden = false;
+        elementoSesion.hidden = true;
+    } else {
+        enlaceCuenta.textContent = "Crear cuenta";
+        enlaceSesion.textContent = "Iniciar sesión";
 
+        elementoCuenta.hidden = false;
+        elementoSesion.hidden = false;
+    }
+}
+
+async function iniciarMenuSesion() {
+    if (typeof supabaseClient === "undefined") return;
+
+    try {
         const { data, error } = await supabaseClient.auth.getSession();
 
         if (error) throw error;
 
-        const usuarioAutenticado = Boolean(data.session);
+        mostrarMenuSesion(Boolean(data.session));
 
-        if (usuarioAutenticado) {
-            // Usuario con sesión iniciada
-            enlaceCuenta.textContent = "Mi cuenta";
-            enlaceCuenta.href = "cuenta.html";
-
-            elementoCuenta.hidden = false;
-            elementoSesion.hidden = true;
-
-        } else {
-            // Usuario sin sesión
-            enlaceCuenta.textContent = "Crear cuenta";
-            enlaceCuenta.href = "cuenta.html";
-
-            enlaceSesion.textContent = "Iniciar sesión";
-            enlaceSesion.href = "cuenta.html";
-
-            elementoCuenta.hidden = false;
-            elementoSesion.hidden = false;
-        }
+        supabaseClient.auth.onAuthStateChange((evento, session) => {
+            mostrarMenuSesion(Boolean(session));
+        });
 
     } catch (error) {
-        console.error("Error al actualizar el menú:", error);
+        console.error("Error al comprobar la sesión:", error);
     }
 }
+
+iniciarMenuSesion();
 
 // Actualizar el menú cuando se carga la página
 document.addEventListener("DOMContentLoaded", () => {
