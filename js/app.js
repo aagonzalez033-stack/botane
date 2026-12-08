@@ -1,30 +1,22 @@
 
 // =====================================
-// BOTANE - FUNCIONES PRINCIPALES
+// BOTANE | CONFIGURACIÓN GENERAL
 // =====================================
 
-// CONFIGURACIÓN DEL CARRITO
 const CLAVE_CARRITO = "botane_carrito";
 
-let carrito = [];
-
-try {
-    carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-
-    if (!Array.isArray(carrito)) {
-        carrito = [];
-    }
-} catch (error) {
-    carrito = [];
-}
-
-// FORMATO DE PRECIOS
 const formatoPrecio = new Intl.NumberFormat("es-MX", {
     style: "currency",
     currency: "MXN"
 });
 
-// FUNCIONES AUXILIARES
+let carrito = [];
+let categoriaActual = "todos";
+
+// =====================================
+// FUNCIONES GENERALES
+// =====================================
+
 function escaparHTML(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
         "&": "&amp;",
@@ -35,19 +27,59 @@ function escaparHTML(valor) {
     })[caracter]);
 }
 
+function normalizarTexto(texto) {
+    return String(texto ?? "").trim().toLowerCase();
+}
+
 function obtenerProductos() {
     return typeof productos !== "undefined" && Array.isArray(productos)
         ? productos
         : [];
 }
 
-function normalizarTexto(texto) {
-    return String(texto ?? "").trim().toLowerCase();
+function obtenerImagen(producto) {
+    return producto.imagen || producto.imagen_url || "";
 }
 
-// GUARDAR CARRITO
+function obtenerPrecio(producto) {
+    return Number(producto.precio) || 0;
+}
+
 function guardarCarrito() {
-    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    try {
+        localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    } catch (error) {
+        console.error("No se pudo guardar el carrito:", error);
+    }
+}
+
+function cargarCarrito() {
+    try {
+        const datos = JSON.parse(localStorage.getItem(CLAVE_CARRITO));
+        carrito = Array.isArray(datos) ? datos : [];
+    } catch {
+        carrito = [];
+    }
+
+    carrito = carrito.map(producto => ({
+        ...producto,
+        cantidad: Math.max(1, parseInt(producto.cantidad, 10) || 1)
+    }));
+}
+
+function obtenerTotalCarrito() {
+    return carrito.reduce(
+        (total, producto) =>
+            total + obtenerPrecio(producto) * producto.cantidad,
+        0
+    );
+}
+
+function obtenerCantidadCarrito() {
+    return carrito.reduce(
+        (total, producto) => total + producto.cantidad,
+        0
+    );
 }
 
 // =====================================
@@ -55,41 +87,32 @@ function guardarCarrito() {
 // =====================================
 
 function sincronizarCarritoConProductos() {
-    const productosDisponibles = obtenerProductos();
+    const disponibles = obtenerProductos();
 
-    if (productosDisponibles.length === 0 || carrito.length === 0) {
-        return;
-    }
+    if (!disponibles.length || !carrito.length) return;
 
     const carritoActualizado = [];
 
     carrito.forEach(item => {
-        const productoActual = productosDisponibles.find(
-            producto => String(producto.id) === String(item.id)
-        ) || productosDisponibles.find(
-            producto => normalizarTexto(producto.nombre) === normalizarTexto(item.nombre)
+        const producto = disponibles.find(
+            actual => String(actual.id) === String(item.id)
+        ) || disponibles.find(
+            actual =>
+                normalizarTexto(actual.nombre) === normalizarTexto(item.nombre)
         );
 
-        const cantidad = Math.max(1, parseInt(item.cantidad, 10) || 1);
+        if (!producto) return;
 
-        if (productoActual) {
-            const existente = carritoActualizado.find(
-                producto => String(producto.id) === String(productoActual.id)
-            );
+        const existente = carritoActualizado.find(
+            actual => String(actual.id) === String(producto.id)
+        );
 
-            if (existente) {
-                existente.cantidad += cantidad;
-            } else {
-                carritoActualizado.push({
-                    ...productoActual,
-                    cantidad
-                });
-            }
+        if (existente) {
+            existente.cantidad += item.cantidad;
         } else {
             carritoActualizado.push({
-                ...item,
-                id: String(item.id),
-                cantidad
+                ...producto,
+                cantidad: item.cantidad
             });
         }
     });
@@ -99,26 +122,19 @@ function sincronizarCarritoConProductos() {
 }
 
 // =====================================
-// CATÁLOGO DE PRODUCTOS
+// CATÁLOGO Y FILTROS
 // =====================================
 
 const listaProductos = document.getElementById("listaProductos");
 const buscador = document.getElementById("buscador");
 const filtros = document.querySelectorAll(".filtro");
 
-let categoriaActual = "todos";
-
-
-// =====================================
-// MOSTRAR PRODUCTOS - DISEÑO BOTANE
-// =====================================
-
 function mostrarProductos() {
     if (!listaProductos) return;
 
-    const productosDisponibles = obtenerProductos();
+    const disponibles = obtenerProductos();
 
-    if (productosDisponibles.length === 0) {
+    if (!disponibles.length) {
         listaProductos.innerHTML = `
             <div class="col-12 text-center py-5">
                 <p>No encontramos productos disponibles.</p>
@@ -131,7 +147,7 @@ function mostrarProductos() {
         ? normalizarTexto(buscador.value)
         : "";
 
-    const productosFiltrados = productosDisponibles.filter(producto => {
+    const filtrados = disponibles.filter(producto => {
         const coincideCategoria =
             categoriaActual === "todos" ||
             producto.categoria === categoriaActual;
@@ -143,9 +159,7 @@ function mostrarProductos() {
         return coincideCategoria && coincideBusqueda;
     });
 
-    listaProductos.innerHTML = "";
-
-    if (productosFiltrados.length === 0) {
+    if (!filtrados.length) {
         listaProductos.innerHTML = `
             <div class="col-12 text-center py-5">
                 <p>No encontramos productos.</p>
@@ -155,23 +169,18 @@ function mostrarProductos() {
         return;
     }
 
-    productosFiltrados.forEach(producto => {
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "col-12 col-md-6 col-xl-4";
-
-        tarjeta.innerHTML = `
+    listaProductos.innerHTML = filtrados.map(producto => `
+        <div class="col-12 col-md-6 col-xl-4">
             <article class="producto-card">
-
                 <div class="producto-imagen">
                     <img
-                        src="${escaparHTML(producto.imagen)}"
+                        src="${escaparHTML(obtenerImagen(producto))}"
                         alt="${escaparHTML(producto.nombre)}"
                         loading="lazy"
                         onerror="this.style.display='none'">
                 </div>
 
                 <div class="producto-informacion">
-
                     <h3 class="producto-nombre">
                         ${escaparHTML(producto.nombre)}
                     </h3>
@@ -181,7 +190,7 @@ function mostrarProductos() {
                     </p>
 
                     <p class="producto-precio">
-                        ${formatoPrecio.format(Number(producto.precio) || 0)}
+                        ${formatoPrecio.format(obtenerPrecio(producto))}
                     </p>
 
                     <a
@@ -196,25 +205,19 @@ function mostrarProductos() {
                         data-id="${escaparHTML(producto.id)}">
                         Agregar al carrito
                     </button>
-
                 </div>
-
             </article>
-        `;
-
-        listaProductos.appendChild(tarjeta);
-    });
+        </div>
+    `).join("");
 }
 
-
-// BUSCADOR Y FILTROS
 if (buscador) {
     buscador.addEventListener("input", mostrarProductos);
 }
 
 filtros.forEach(boton => {
     boton.addEventListener("click", () => {
-        categoriaActual = boton.dataset.categoria;
+        categoriaActual = boton.dataset.categoria || "todos";
 
         filtros.forEach(filtro => filtro.classList.remove("activo"));
         boton.classList.add("activo");
@@ -224,13 +227,11 @@ filtros.forEach(boton => {
 });
 
 // =====================================
-// AGREGAR PRODUCTOS
+// CARRITO DE COMPRAS
 // =====================================
 
 function agregarAlCarrito(id) {
-    const productosDisponibles = obtenerProductos();
-
-    const producto = productosDisponibles.find(
+    const producto = obtenerProductos().find(
         item => String(item.id) === String(id)
     );
 
@@ -253,11 +254,37 @@ function agregarAlCarrito(id) {
     actualizarCarrito();
 }
 
-// EVENTO PARA AGREGAR DESDE EL CATÁLOGO
+function modificarCantidad(id, cambio) {
+    const producto = carrito.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!producto) return;
+
+    producto.cantidad += cambio;
+
+    if (producto.cantidad <= 0) {
+        eliminarProducto(id);
+        return;
+    }
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+function eliminarProducto(id) {
+    carrito = carrito.filter(
+        producto => String(producto.id) !== String(id)
+    );
+
+    guardarCarrito();
+    actualizarCarrito();
+}
+
+// Agregar productos desde el catálogo.
 if (listaProductos) {
     listaProductos.addEventListener("click", evento => {
         const boton = evento.target.closest(".agregar-carrito");
-
         if (!boton) return;
 
         agregarAlCarrito(boton.dataset.id);
@@ -265,19 +292,17 @@ if (listaProductos) {
 }
 
 // =====================================
-// DETALLE INDIVIDUAL DEL PRODUCTO
+// DETALLE DEL PRODUCTO
 // =====================================
 
 function mostrarDetalleProducto() {
     const contenedor = document.getElementById("detalleProducto");
-
     if (!contenedor) return;
 
-    const parametros = new URLSearchParams(window.location.search);
-    const idProducto = parametros.get("id");
+    const id = new URLSearchParams(window.location.search).get("id");
 
     const producto = obtenerProductos().find(
-        item => String(item.id) === String(idProducto)
+        item => String(item.id) === String(id)
     );
 
     if (!producto) {
@@ -300,25 +325,20 @@ function mostrarDetalleProducto() {
         infusiones: "Infusiones"
     };
 
-    const nombreCategoria = Object.prototype.hasOwnProperty.call(
-        categorias,
-        producto.categoria
-    ) ? categorias[producto.categoria] : "Producto Botane";
+    const nombreCategoria =
+        categorias[producto.categoria] || "Producto Botane";
 
     contenedor.innerHTML = `
         <div class="row align-items-center g-5">
-
             <div class="col-md-6">
                 <img
-                    src="${escaparHTML(producto.imagen)}"
+                    src="${escaparHTML(obtenerImagen(producto))}"
                     alt="${escaparHTML(producto.nombre)}"
                     class="img-fluid detalle-imagen"
-                    onerror="this.style.display='none'"
-                >
+                    onerror="this.style.display='none'">
             </div>
 
             <div class="col-md-6">
-
                 <span class="badge text-bg-light mb-3">
                     ${escaparHTML(nombreCategoria)}
                 </span>
@@ -332,7 +352,7 @@ function mostrarDetalleProducto() {
                 </p>
 
                 <h2 class="detalle-precio">
-                    ${formatoPrecio.format(Number(producto.precio) || 0)}
+                    ${formatoPrecio.format(obtenerPrecio(producto))}
                 </h2>
 
                 <p>
@@ -347,191 +367,134 @@ function mostrarDetalleProducto() {
                     Agregar al carrito
                 </button>
 
-                <a href="carrito.html"
-                   class="btn btn-outline-success ms-2">
+                <a href="carrito.html" class="btn btn-outline-success ms-2">
                     Ver carrito
                 </a>
-
             </div>
         </div>
     `;
 
-    const botonAgregar = document.getElementById("agregarDetalle");
-
-    botonAgregar.addEventListener("click", () => {
+    document.getElementById("agregarDetalle").addEventListener("click", () => {
         agregarAlCarrito(producto.id);
         alert("Producto agregado al carrito.");
     });
 }
 
 // =====================================
-// MODIFICAR CANTIDADES Y ELIMINAR
-// =====================================
-
-function modificarCantidad(id, cambio) {
-    const producto = carrito.find(
-        item => String(item.id) === String(id)
-    );
-
-    if (!producto) return;
-
-    producto.cantidad += cambio;
-
-    if (producto.cantidad <= 0) {
-        carrito = carrito.filter(
-            item => String(item.id) !== String(id)
-        );
-    }
-
-    guardarCarrito();
-    actualizarCarrito();
-}
-
-function eliminarProducto(id) {
-    carrito = carrito.filter(
-        item => String(item.id) !== String(id)
-    );
-
-    guardarCarrito();
-    actualizarCarrito();
-}
-
-// =====================================
-// ACTUALIZAR CARRITO
+// ACTUALIZAR INTERFAZ DEL CARRITO
 // =====================================
 
 function actualizarCarrito() {
-    const cantidadTotal = carrito.reduce(
-        (total, producto) => total + producto.cantidad,
-        0
-    );
+    const cantidad = obtenerCantidadCarrito();
+    const total = obtenerTotalCarrito();
 
-    const precioTotal = carrito.reduce(
-        (total, producto) =>
-            total + (Number(producto.precio) || 0) * producto.cantidad,
-        0
-    );
-
-    // CONTADOR DEL MENÚ
-    const contadores = document.querySelectorAll("#contadorCarrito");
-
-    contadores.forEach(contador => {
-        contador.textContent = cantidadTotal;
+    document.querySelectorAll("#contadorCarrito").forEach(contador => {
+        contador.textContent = cantidad;
     });
 
-    // PANEL DEL CARRITO EN INICIO
     const contenidoCarrito = document.getElementById("contenidoCarrito");
     const totalCarrito = document.getElementById("totalCarrito");
 
     if (contenidoCarrito) {
-        contenidoCarrito.innerHTML = "";
-
-        if (carrito.length === 0) {
+        if (!carrito.length) {
             contenidoCarrito.innerHTML = "<p>Tu carrito está vacío.</p>";
+        } else {
+            contenidoCarrito.innerHTML = carrito.map(producto => `
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>${escaparHTML(producto.nombre)}</strong>
+                        <p class="mb-0">
+                            ${producto.cantidad} x
+                            ${formatoPrecio.format(obtenerPrecio(producto))}
+                        </p>
+                    </div>
+
+                    <div class="d-flex gap-1">
+                        <button
+                            class="btn btn-sm btn-outline-success"
+                            data-accion="menos"
+                            data-id="${escaparHTML(producto.id)}">−</button>
+
+                        <button
+                            class="btn btn-sm btn-outline-success"
+                            data-accion="mas"
+                            data-id="${escaparHTML(producto.id)}">+</button>
+
+                        <button
+                            class="btn btn-sm btn-outline-danger"
+                            data-accion="eliminar"
+                            data-id="${escaparHTML(producto.id)}">×</button>
+                    </div>
+                </div>
+            `).join("");
         }
-
-        carrito.forEach(producto => {
-            const elemento = document.createElement("div");
-            elemento.className = "d-flex justify-content-between align-items-center gap-2 mb-3";
-
-            elemento.innerHTML = `
-                <div>
-                    <strong>${escaparHTML(producto.nombre)}</strong>
-                    <p class="mb-0">
-                        ${producto.cantidad} x
-                        ${formatoPrecio.format(Number(producto.precio) || 0)}
-                    </p>
-                </div>
-
-                <div class="d-flex gap-1">
-                    <button class="btn btn-sm btn-outline-success"
-                        data-accion="menos" data-id="${escaparHTML(producto.id)}">−</button>
-
-                    <button class="btn btn-sm btn-outline-success"
-                        data-accion="mas" data-id="${escaparHTML(producto.id)}">+</button>
-
-                    <button class="btn btn-sm btn-outline-danger"
-                        data-accion="eliminar" data-id="${escaparHTML(producto.id)}">×</button>
-                </div>
-            `;
-
-            contenidoCarrito.appendChild(elemento);
-        });
     }
 
     if (totalCarrito) {
-        totalCarrito.textContent = formatoPrecio.format(precioTotal);
+        totalCarrito.textContent = formatoPrecio.format(total);
     }
 
-    // PÁGINA INDEPENDIENTE DEL CARRITO
     const carritoVacio = document.getElementById("carritoVacio");
     const carritoContenido = document.getElementById("carritoContenido");
-    const listaCarrito = document.getElementById("listaCarrito");
-    const totalCompra = document.getElementById("totalCompra");
 
     if (carritoVacio && carritoContenido) {
         carritoVacio.hidden = carrito.length > 0;
         carritoContenido.hidden = carrito.length === 0;
     }
 
+    const listaCarrito = document.getElementById("listaCarrito");
+    const totalCompra = document.getElementById("totalCompra");
+
     if (listaCarrito) {
-        listaCarrito.innerHTML = "";
-
-        carrito.forEach(producto => {
-            const fila = document.createElement("tr");
-
-            fila.innerHTML = `
+        listaCarrito.innerHTML = carrito.map(producto => `
+            <tr>
                 <td>${escaparHTML(producto.nombre)}</td>
-
-                <td>
-                    ${formatoPrecio.format(Number(producto.precio) || 0)}
-                </td>
-
+                <td>${formatoPrecio.format(obtenerPrecio(producto))}</td>
                 <td>
                     <div class="d-flex align-items-center gap-2">
-                        <button class="btn btn-sm btn-outline-success"
-                            data-accion="menos" data-id="${escaparHTML(producto.id)}">−</button>
+                        <button
+                            class="btn btn-sm btn-outline-success"
+                            data-accion="menos"
+                            data-id="${escaparHTML(producto.id)}">−</button>
 
                         <span>${producto.cantidad}</span>
 
-                        <button class="btn btn-sm btn-outline-success"
-                            data-accion="mas" data-id="${escaparHTML(producto.id)}">+</button>
+                        <button
+                            class="btn btn-sm btn-outline-success"
+                            data-accion="mas"
+                            data-id="${escaparHTML(producto.id)}">+</button>
                     </div>
                 </td>
-
                 <td>
                     ${formatoPrecio.format(
-                        (Number(producto.precio) || 0) * producto.cantidad
+                        obtenerPrecio(producto) * producto.cantidad
                     )}
                 </td>
-
                 <td>
-                    <button class="btn btn-sm btn-outline-danger"
-                        data-accion="eliminar" data-id="${escaparHTML(producto.id)}">
+                    <button
+                        class="btn btn-sm btn-outline-danger"
+                        data-accion="eliminar"
+                        data-id="${escaparHTML(producto.id)}">
                         Eliminar
                     </button>
                 </td>
-            `;
-
-            listaCarrito.appendChild(fila);
-        });
+            </tr>
+        `).join("");
     }
 
     if (totalCompra) {
-        totalCompra.textContent = formatoPrecio.format(precioTotal);
+        totalCompra.textContent = formatoPrecio.format(total);
     }
 
     actualizarResumenCheckout();
 }
 
-// EVENTOS DE LOS BOTONES DEL CARRITO
+// Acciones de los botones del carrito.
 document.addEventListener("click", evento => {
     const boton = evento.target.closest("[data-accion]");
-
     if (!boton) return;
 
-    const id = boton.dataset.id;
-    const accion = boton.dataset.accion;
+    const { id, accion } = boton.dataset;
 
     if (accion === "mas") modificarCantidad(id, 1);
     if (accion === "menos") modificarCantidad(id, -1);
@@ -539,7 +502,7 @@ document.addEventListener("click", evento => {
 });
 
 // =====================================
-// ABRIR Y CERRAR PANEL DEL CARRITO
+// PANEL DEL CARRITO
 // =====================================
 
 const btnCarrito = document.getElementById("btnCarrito");
@@ -558,15 +521,11 @@ if (cerrarCarrito && panelCarrito) {
     });
 }
 
-// =====================================
-// FINALIZAR COMPRA DESDE EL CARRITO
-// =====================================
-
 const btnFinalizarCompra = document.getElementById("btnFinalizarCompra");
 
 if (btnFinalizarCompra) {
     btnFinalizarCompra.addEventListener("click", () => {
-        if (carrito.length === 0) {
+        if (!carrito.length) {
             alert("Agrega productos antes de continuar.");
             return;
         }
@@ -576,7 +535,7 @@ if (btnFinalizarCompra) {
 }
 
 // =====================================
-// RESUMEN DEL PROCESO DE COMPRA
+// RESUMEN DEL CHECKOUT
 // =====================================
 
 function actualizarResumenCheckout() {
@@ -586,11 +545,11 @@ function actualizarResumenCheckout() {
 
     if (!resumen || !totalCheckout) return;
 
-    const botonConfirmar = formulario
-        ? formulario.querySelector('button[type="submit"]')
-        : null;
+    const botonConfirmar = formulario?.querySelector(
+        'button[type="submit"]'
+    );
 
-    if (carrito.length === 0) {
+    if (!carrito.length) {
         resumen.innerHTML = `
             <p>Tu carrito está vacío.</p>
             <a href="productos.html" class="btn btn-outline-success">
@@ -600,24 +559,14 @@ function actualizarResumenCheckout() {
 
         totalCheckout.textContent = formatoPrecio.format(0);
 
-        if (botonConfirmar) {
-            botonConfirmar.disabled = true;
-        }
-
+        if (botonConfirmar) botonConfirmar.disabled = true;
         return;
     }
 
-    if (botonConfirmar) {
-        botonConfirmar.disabled = false;
-    }
+    if (botonConfirmar) botonConfirmar.disabled = false;
 
-    resumen.innerHTML = "";
-
-    carrito.forEach(producto => {
-        const elemento = document.createElement("div");
-        elemento.className = "d-flex justify-content-between gap-3 mb-3";
-
-        elemento.innerHTML = `
+    resumen.innerHTML = carrito.map(producto => `
+        <div class="d-flex justify-content-between gap-3 mb-3">
             <div>
                 <strong>${escaparHTML(producto.nombre)}</strong>
                 <p class="text-muted mb-0">
@@ -627,21 +576,13 @@ function actualizarResumenCheckout() {
 
             <span>
                 ${formatoPrecio.format(
-                    (Number(producto.precio) || 0) * producto.cantidad
+                    obtenerPrecio(producto) * producto.cantidad
                 )}
             </span>
-        `;
+        </div>
+    `).join("");
 
-        resumen.appendChild(elemento);
-    });
-
-    const total = carrito.reduce(
-        (suma, producto) =>
-            suma + (Number(producto.precio) || 0) * producto.cantidad,
-        0
-    );
-
-    totalCheckout.textContent = formatoPrecio.format(total);
+    totalCheckout.textContent = formatoPrecio.format(obtenerTotalCarrito());
 }
 
 // =====================================
@@ -650,17 +591,19 @@ function actualizarResumenCheckout() {
 
 async function cargarDatosClienteCheckout() {
     const formulario = document.getElementById("formCheckout");
-
     if (!formulario) return;
+
+    if (typeof supabaseClient === "undefined") {
+        console.error("No se encontró la conexión con Supabase.");
+        return;
+    }
 
     const campoNombre = document.getElementById("nombre");
     const campoCorreo = document.getElementById("correo");
     const campoTelefono = document.getElementById("telefono");
 
     try {
-        // 1. Obtener el usuario autenticado
         const { data, error } = await supabaseClient.auth.getUser();
-
         if (error) throw error;
 
         if (!data.user) {
@@ -671,7 +614,6 @@ async function cargarDatosClienteCheckout() {
 
         const usuario = data.user;
 
-        // 2. Consultar los datos de su perfil
         const { data: perfil, error: errorPerfil } = await supabaseClient
             .from("perfiles")
             .select("nombre_completo, telefono")
@@ -680,7 +622,6 @@ async function cargarDatosClienteCheckout() {
 
         if (errorPerfil) throw errorPerfil;
 
-        // 3. Utilizar el perfil y los metadatos como respaldo
         if (campoNombre) {
             campoNombre.value =
                 perfil?.nombre_completo ||
@@ -701,21 +642,15 @@ async function cargarDatosClienteCheckout() {
         }
 
     } catch (error) {
-        console.error("Error al obtener los datos del cliente:", error);
+        console.error("Error al cargar los datos del cliente:", error);
 
-        alert(
-            "No se pudieron cargar los datos de tu cuenta. " +
-            "Intenta iniciar sesión nuevamente."
-        );
-
+        alert("No se pudieron cargar los datos de tu cuenta. Inicia sesión nuevamente.");
         window.location.href = "cuenta.html?redirect=checkout.html";
     }
 }
 
-cargarDatosClienteCheckout();
-
 // =====================================
-// CONFIRMAR Y REGISTRAR PEDIDO
+// REGISTRAR PEDIDO
 // =====================================
 
 const formCheckout = document.getElementById("formCheckout");
@@ -729,8 +664,13 @@ if (formCheckout) {
             return;
         }
 
-        if (carrito.length === 0) {
+        if (!carrito.length) {
             alert("Tu carrito está vacío. Agrega productos antes de continuar.");
+            return;
+        }
+
+        if (typeof supabaseClient === "undefined") {
+            alert("No se pudo conectar con el sistema de pedidos.");
             return;
         }
 
@@ -751,27 +691,22 @@ if (formCheckout) {
                 botonConfirmar.textContent = "Registrando pedido...";
             }
 
-            // 1. Verificar sesión del cliente
-            const { data: sesion, error: errorSesion } =
+            const { data: usuarioData, error: errorUsuario } =
                 await supabaseClient.auth.getUser();
 
-            if (errorSesion) throw errorSesion;
+            if (errorUsuario) throw errorUsuario;
 
-            if (!sesion.user) {
+            if (!usuarioData.user) {
                 alert("Tu sesión no está activa. Inicia sesión nuevamente.");
                 window.location.href = "cuenta.html?redirect=checkout.html";
                 return;
             }
 
-            // 2. Preparar productos para Supabase
-            // Solo enviamos identificador y cantidad.
-            // Los precios se consultan directamente en la base de datos.
             const productosPedido = carrito.map(producto => ({
                 id: producto.id,
-                cantidad: Math.max(1, parseInt(producto.cantidad, 10) || 1)
+                cantidad: producto.cantidad
             }));
 
-            // 3. Registrar pedido mediante la función segura
             const { data: pedidoId, error } = await supabaseClient.rpc(
                 "crear_pedido",
                 {
@@ -787,38 +722,27 @@ if (formCheckout) {
             );
 
             if (error) throw error;
+            if (!pedidoId) throw new Error("No se recibió el identificador del pedido.");
 
-            if (!pedidoId) {
-                throw new Error("No se recibió el identificador del pedido.");
-            }
-
-            // 4. Limpiar carrito solamente si se registró correctamente
             carrito = [];
             guardarCarrito();
             actualizarCarrito();
 
-            // 5. Confirmar registro
             alert(
                 "¡Tu pedido fue registrado correctamente en Botane!\n\n" +
                 "Número de pedido: " + pedidoId + "\n\n" +
-                "Estado: Pendiente\n" +
-                "Pago: Pendiente"
+                "Estado: Pendiente\nPago: Pendiente"
             );
 
             formCheckout.reset();
 
-            // Conservar el correo de la cuenta
             const campoCorreo = document.getElementById("correo");
-
             if (campoCorreo) {
-                campoCorreo.value = sesion.user.email || "";
+                campoCorreo.value = usuarioData.user.email || "";
                 campoCorreo.readOnly = true;
             }
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
 
         } catch (error) {
             console.error("Error al registrar el pedido:", error);
@@ -836,66 +760,37 @@ if (formCheckout) {
             }
         }
     });
+
+    cargarDatosClienteCheckout();
 }
 
 // =====================================
-// CARGA DE PRODUCTOS DESDE SUPABASE
-// =====================================
-
-document.addEventListener("productosCargados", () => {
-    sincronizarCarritoConProductos();
-    mostrarProductos();
-    mostrarDetalleProducto();
-    actualizarCarrito();
-});
-
-// =====================================
-// INICIO
-// =====================================
-
-actualizarCarrito();
-
-// Por si los productos ya estaban cargados
-// antes de registrar el evento.
-if (obtenerProductos().length > 0) {
-    sincronizarCarritoConProductos();
-    mostrarProductos();
-    mostrarDetalleProducto();
-    actualizarCarrito();
-}
-// =====================================
-// BOTANE | NAVEGACIÓN SEGÚN LA SESIÓN
+// MENÚ SEGÚN LA SESIÓN DEL USUARIO
 // =====================================
 
 function mostrarMenuSesion(usuarioAutenticado) {
-    const enlacesCuenta = document.querySelectorAll(
-        ".nav-derecha a[href='cuenta.html']"
-    );
+    const enlaceCuenta = Array.from(
+        document.querySelectorAll("a[href*='cuenta.html']")
+    ).find(enlace => !enlace.classList.contains("boton-sesion"));
 
-    const enlaceCuenta = Array.from(enlacesCuenta).find(
-        enlace => !enlace.classList.contains("boton-sesion")
-    );
-
-    const enlaceSesion = document.querySelector(
-        ".nav-derecha .boton-sesion"
-    );
+    const enlaceSesion = document.querySelector(".boton-sesion");
 
     if (!enlaceCuenta || !enlaceSesion) return;
 
-    const elementoCuenta = enlaceCuenta.closest(".nav-item");
-    const elementoSesion = enlaceSesion.closest(".nav-item");
+    const elementoCuenta =
+        enlaceCuenta.closest(".nav-item") || enlaceCuenta.parentElement;
 
-    if (usuarioAutenticado) {
-        enlaceCuenta.textContent = "Mi cuenta";
-        elementoCuenta.hidden = false;
-        elementoSesion.hidden = true;
-    } else {
-        enlaceCuenta.textContent = "Crear cuenta";
-        enlaceSesion.textContent = "Iniciar sesión";
+    const elementoSesion =
+        enlaceSesion.closest(".nav-item") || enlaceSesion.parentElement;
 
-        elementoCuenta.hidden = false;
-        elementoSesion.hidden = false;
-    }
+    enlaceCuenta.textContent = usuarioAutenticado
+        ? "Mi cuenta"
+        : "Crear cuenta";
+
+    enlaceSesion.textContent = "Iniciar sesión";
+
+    if (elementoCuenta) elementoCuenta.hidden = false;
+    if (elementoSesion) elementoSesion.hidden = Boolean(usuarioAutenticado);
 }
 
 async function iniciarMenuSesion() {
@@ -903,12 +798,11 @@ async function iniciarMenuSesion() {
 
     try {
         const { data, error } = await supabaseClient.auth.getSession();
-
         if (error) throw error;
 
         mostrarMenuSesion(Boolean(data.session));
 
-        supabaseClient.auth.onAuthStateChange((evento, session) => {
+        supabaseClient.auth.onAuthStateChange((_evento, session) => {
             mostrarMenuSesion(Boolean(session));
         });
 
@@ -917,16 +811,25 @@ async function iniciarMenuSesion() {
     }
 }
 
+// =====================================
+// INICIO DE BOTANE
+// =====================================
+
+cargarCarrito();
+actualizarCarrito();
 iniciarMenuSesion();
 
-// Actualizar el menú cuando se carga la página
-document.addEventListener("DOMContentLoaded", () => {
-    actualizarMenuSesion();
+document.addEventListener("productosCargados", () => {
+    sincronizarCarritoConProductos();
+    mostrarProductos();
+    mostrarDetalleProducto();
+    actualizarCarrito();
 });
 
-// Actualizar el menú cuando cambia la sesión
-if (typeof supabaseClient !== "undefined") {
-    supabaseClient.auth.onAuthStateChange(() => {
-        actualizarMenuSesion();
-    });
+// También funciona si los productos ya estaban cargados.
+if (obtenerProductos().length) {
+    sincronizarCarritoConProductos();
+    mostrarProductos();
+    mostrarDetalleProducto();
+    actualizarCarrito();
 }
