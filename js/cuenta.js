@@ -3,6 +3,7 @@
 // BOTANE | GESTIÓN DE CUENTAS
 // ==========================================
 
+// ELEMENTOS GENERALES
 const formRegistro = document.getElementById("formRegistro");
 const formLogin = document.getElementById("formLogin");
 const formPerfil = document.getElementById("formPerfil");
@@ -14,12 +15,39 @@ const mensajeRegistro = document.getElementById("mensajeRegistro");
 const mensajeLogin = document.getElementById("mensajeLogin");
 const mensajePerfil = document.getElementById("mensajePerfil");
 
+// ELEMENTOS DE FOTOGRAFÍA
+const avatarImagen = document.getElementById("avatarImagen");
+const avatarArchivo = document.getElementById("avatarArchivo");
+const btnSubirAvatar = document.getElementById("btnSubirAvatar");
+const btnEliminarAvatar = document.getElementById("btnEliminarAvatar");
+const mensajeAvatar = document.getElementById("mensajeAvatar");
+
+const BUCKET_AVATARS = "avatars";
+const TAMANO_MAXIMO_AVATAR = 2 * 1024 * 1024;
+
+const TIPOS_AVATAR_PERMITIDOS = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+// Imagen predeterminada integrada, sin necesitar otro archivo.
+const AVATAR_DEFAULT = "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+            <rect width="200" height="200" rx="100" fill="#E5EEDC"/>
+            <circle cx="100" cy="75" r="35" fill="#A7BD91"/>
+            <path d="M35 185c5-40 30-65 65-65s60 25 65 65" fill="#A7BD91"/>
+        </svg>
+    `);
+
 // ==========================================
 // FUNCIONES GENERALES
 // ==========================================
 
 function obtenerDestino() {
     const parametros = new URLSearchParams(window.location.search);
+
     return parametros.get("redirect") === "checkout.html"
         ? "checkout.html"
         : null;
@@ -76,6 +104,249 @@ function formatearFecha(fecha) {
 }
 
 // ==========================================
+// FOTOGRAFÍA DE PERFIL
+// ==========================================
+
+function mostrarAvatar(url) {
+    if (!avatarImagen) return;
+
+    avatarImagen.onerror = () => {
+        avatarImagen.onerror = null;
+        avatarImagen.src = AVATAR_DEFAULT;
+    };
+
+    avatarImagen.src = url || AVATAR_DEFAULT;
+}
+
+function obtenerExtensionImagen(tipo) {
+    const extensiones = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
+
+    return extensiones[tipo] || null;
+}
+
+function validarAvatar(archivo) {
+    if (!archivo) {
+        throw new Error("Selecciona una fotografía.");
+    }
+
+    if (!TIPOS_AVATAR_PERMITIDOS.includes(archivo.type)) {
+        throw new Error("Solo puedes utilizar imágenes JPG, PNG o WEBP.");
+    }
+
+    if (archivo.size > TAMANO_MAXIMO_AVATAR) {
+        throw new Error("La fotografía no debe superar los 2 MB.");
+    }
+}
+
+async function obtenerUsuarioActual() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error) throw error;
+
+    if (!data.user) {
+        throw new Error("Tu sesión ha terminado. Inicia sesión nuevamente.");
+    }
+
+    return data.user;
+}
+
+// Seleccionar una fotografía y mostrar una vista previa.
+if (avatarArchivo) {
+    avatarArchivo.addEventListener("change", () => {
+        const archivo = avatarArchivo.files[0];
+
+        if (!archivo) return;
+
+        try {
+            validarAvatar(archivo);
+
+            const vistaPrevia = URL.createObjectURL(archivo);
+            mostrarAvatar(vistaPrevia);
+
+        } catch (error) {
+            mostrarMensaje(mensajeAvatar, error.message, "danger");
+            avatarArchivo.value = "";
+        }
+    });
+}
+
+// Subir o reemplazar fotografía.
+if (btnSubirAvatar) {
+    btnSubirAvatar.addEventListener("click", async () => {
+        const archivo = avatarArchivo?.files[0];
+
+        try {
+            validarAvatar(archivo);
+
+            btnSubirAvatar.disabled = true;
+            btnSubirAvatar.textContent = "Subiendo...";
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "Estamos guardando tu fotografía..."
+            );
+
+            const usuario = await obtenerUsuarioActual();
+
+            const extension = obtenerExtensionImagen(archivo.type);
+
+            // Cada usuario tiene su propio archivo.
+            const rutaAvatar = `${usuario.id}/avatar.${extension}`;
+
+            // Si cambia de formato, se elimina el archivo anterior.
+            const { data: perfilActual, error: errorPerfil } =
+                await supabaseClient
+                    .from("perfiles")
+                    .select("avatar_url")
+                    .eq("id", usuario.id)
+                    .single();
+
+            if (errorPerfil) throw errorPerfil;
+
+            const { error: errorSubida } = await supabaseClient
+                .storage
+                .from(BUCKET_AVATARS)
+                .upload(rutaAvatar, archivo, {
+                    upsert: true,
+                    contentType: archivo.type,
+                    cacheControl: "3600"
+                });
+
+            if (errorSubida) throw errorSubida;
+
+            const { data: urlPublica } = supabaseClient
+                .storage
+                .from(BUCKET_AVATARS)
+                .getPublicUrl(rutaAvatar);
+
+            const nuevaUrl = urlPublica.publicUrl;
+
+            // Guardar la dirección en el perfil del usuario.
+            const { error: errorActualizacion } = await supabaseClient
+                .from("perfiles")
+                .update({
+                    avatar_url: nuevaUrl
+                })
+                .eq("id", usuario.id);
+
+            if (errorActualizacion) throw errorActualizacion;
+
+            // Eliminar el archivo anterior si tenía otra extensión.
+            if (perfilActual.avatar_url) {
+                const extensiones = ["jpg", "png", "webp"];
+
+                const archivosAnteriores = extensiones
+                    .filter(ext => ext !== extension)
+                    .map(ext => `${usuario.id}/avatar.${ext}`);
+
+                await supabaseClient
+                    .storage
+                    .from(BUCKET_AVATARS)
+                    .remove(archivosAnteriores);
+            }
+
+            // Evitar mostrar una versión anterior por caché.
+            mostrarAvatar(`${nuevaUrl}?actualizacion=${Date.now()}`);
+
+            avatarArchivo.value = "";
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "¡Tu fotografía se actualizó correctamente!",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Error al subir fotografía:", error);
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "No se pudo subir la fotografía: " + error.message,
+                "danger"
+            );
+
+        } finally {
+            btnSubirAvatar.disabled = false;
+            btnSubirAvatar.textContent = "Subir fotografía";
+        }
+    });
+}
+
+// Eliminar fotografía.
+if (btnEliminarAvatar) {
+    btnEliminarAvatar.addEventListener("click", async () => {
+        const confirmar = confirm(
+            "¿Estás seguro de que deseas eliminar tu fotografía de perfil?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+            btnEliminarAvatar.disabled = true;
+            btnEliminarAvatar.textContent = "Eliminando...";
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "Eliminando tu fotografía..."
+            );
+
+            const usuario = await obtenerUsuarioActual();
+
+            const extensiones = ["jpg", "png", "webp"];
+
+            const archivos = extensiones.map(
+                extension => `${usuario.id}/avatar.${extension}`
+            );
+
+            const { error: errorEliminar } = await supabaseClient
+                .storage
+                .from(BUCKET_AVATARS)
+                .remove(archivos);
+
+            if (errorEliminar) throw errorEliminar;
+
+            const { error: errorActualizacion } = await supabaseClient
+                .from("perfiles")
+                .update({
+                    avatar_url: null
+                })
+                .eq("id", usuario.id);
+
+            if (errorActualizacion) throw errorActualizacion;
+
+            mostrarAvatar("");
+
+            if (avatarArchivo) {
+                avatarArchivo.value = "";
+            }
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "Tu fotografía se eliminó correctamente.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Error al eliminar fotografía:", error);
+
+            mostrarMensaje(
+                mensajeAvatar,
+                "No se pudo eliminar la fotografía: " + error.message,
+                "danger"
+            );
+
+        } finally {
+            btnEliminarAvatar.disabled = false;
+            btnEliminarAvatar.textContent = "Eliminar fotografía";
+        }
+    });
+}
+
+// ==========================================
 // CARGAR PERFIL DEL CLIENTE
 // ==========================================
 
@@ -85,6 +356,8 @@ async function cargarPerfil(usuario) {
     mostrarVista(true);
 
     asignarValor("perfilCorreo", usuario.email);
+
+    mostrarAvatar("");
 
     try {
         const { data: perfil, error } = await supabaseClient
@@ -99,7 +372,8 @@ async function cargarPerfil(usuario) {
                 codigo_postal,
                 municipio,
                 estado,
-                referencias
+                referencias,
+                avatar_url
             `)
             .eq("id", usuario.id)
             .single();
@@ -116,6 +390,8 @@ async function cargarPerfil(usuario) {
         asignarValor("perfilMunicipio", perfil.municipio);
         asignarValor("perfilEstado", perfil.estado);
         asignarValor("perfilReferencias", perfil.referencias);
+
+        mostrarAvatar(perfil.avatar_url);
 
         const saludo = document.getElementById("saludoNombre");
 
@@ -147,11 +423,7 @@ if (formPerfil) {
         mostrarMensaje(mensajePerfil, "Guardando tus datos...");
 
         try {
-            const { data: { user }, error: errorSesion } =
-                await supabaseClient.auth.getUser();
-
-            if (errorSesion) throw errorSesion;
-            if (!user) throw new Error("Tu sesión ha terminado. Inicia sesión nuevamente.");
+            const user = await obtenerUsuarioActual();
 
             const datos = {
                 nombre_completo: obtenerValor("perfilNombre"),
@@ -223,6 +495,7 @@ async function cargarPedidos(usuarioId) {
             const mensaje = document.createElement("p");
             mensaje.className = "text-muted";
             mensaje.textContent = "Todavía no tienes pedidos registrados.";
+
             contenedor.appendChild(mensaje);
             return;
         }
@@ -257,6 +530,7 @@ async function cargarPedidos(usuarioId) {
                 `Pago: ${pedido.estado_pago || "Pendiente"} · Método: ${pedido.metodo_pago || "No especificado"}`;
 
             tarjeta.append(encabezado, total, estado, pago);
+
             contenedor.appendChild(tarjeta);
         });
 
@@ -447,13 +721,17 @@ async function inicializarCuenta() {
             }
 
             await cargarPerfil(usuario);
+
         } else {
             mostrarVista(false);
+            mostrarAvatar("");
         }
 
     } catch (error) {
         console.error("Error al inicializar la cuenta:", error);
+
         mostrarVista(false);
+        mostrarAvatar("");
     }
 }
 
