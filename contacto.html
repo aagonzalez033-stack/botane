@@ -8,7 +8,7 @@
 
     <title>Contacto | Botane</title>
 
-    <meta name="description" content="Ponte en contacto con Botane para resolver tus dudas sobre nuestros productos naturales y botánicos.">
+    <meta name="description" content="Ponte en contacto con Botane para resolver tus dudas sobre nuestros productos naturales y agenda una asesoría personalizada.">
     <meta name="author" content="Equipo Botane">
     <meta name="theme-color" content="#244C35">
 
@@ -64,8 +64,15 @@
                     </a>
 
                     <ul class="navbar-nav nav-derecha">
+
                         <li class="nav-item">
                             <a class="nav-link" href="productos.html">Productos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#agendar-cita">
+                                Agendar cita
+                            </a>
                         </li>
 
                         <li class="nav-item">
@@ -103,8 +110,8 @@
                                 <span id="contadorCarrito" class="contador-nav">0</span>
                             </a>
                         </li>
-                    </ul>
 
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -117,7 +124,9 @@
 
                 <div class="contacto-portada-texto">
                     <span class="contacto-etiqueta">CONTACTO</span>
+
                     <h1>Estamos para <em>ayudarte</em></h1>
+
                     <p>
                         ¿Tienes alguna duda sobre nuestros productos?
                         Nos encantará saber de ti.
@@ -142,7 +151,7 @@
             <div class="container">
                 <div class="row g-4 align-items-stretch">
 
-                    <!-- FORMULARIO -->
+                    <!-- FORMULARIO DE CONTACTO -->
                     <div class="col-lg-5">
                         <form id="formContacto" class="contacto-formulario">
 
@@ -219,6 +228,7 @@
                         <section class="contacto-panel">
 
                             <div class="contacto-panel-texto">
+
                                 <span class="contacto-etiqueta">
                                     CONTÁCTANOS
                                 </span>
@@ -235,6 +245,7 @@
 
                                     <div class="contacto-info-item">
                                         <span class="contacto-info-icono">✉</span>
+
                                         <div>
                                             <h3>Escríbenos</h3>
                                             <p>
@@ -246,6 +257,7 @@
 
                                     <div class="contacto-info-item">
                                         <span class="contacto-info-icono">♡</span>
+
                                         <div>
                                             <h3>Estamos para ayudarte</h3>
                                             <p>
@@ -257,6 +269,7 @@
 
                                     <div class="contacto-info-item">
                                         <span class="contacto-info-icono">✧</span>
+
                                         <div>
                                             <h3>Conoce Botane</h3>
                                             <p>
@@ -284,14 +297,131 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             BOTANE | AGENDAR ASESORÍA
+        =========================================== -->
+        <section class="asesoria-seccion" id="agendar-cita">
+
+            <div class="container">
+
+                <div class="asesoria-encabezado">
+
+                    <span class="contacto-etiqueta">
+                        ATENCIÓN PERSONALIZADA
+                    </span>
+
+                    <h2>Agenda tu asesoría</h2>
+
+                    <p>
+                        Elige el día y horario que prefieras para recibir
+                        orientación personalizada sobre nuestros productos naturales.
+                    </p>
+
+                </div>
+
+                <div class="asesoria-contenedor">
+
+                    <!-- INTRODUCCIÓN -->
+                    <div class="asesoria-introduccion">
+
+                        <span class="asesoria-numero">
+                            BOTANE / ASESORÍA
+                        </span>
+
+                        <h3>
+                            Un momento para encontrar lo que buscas.
+                        </h3>
+
+                        <p>
+                            Cuéntanos cuándo te gustaría recibir atención.
+                            Revisaremos tu solicitud y nos pondremos en contacto
+                            contigo para confirmar la disponibilidad.
+                        </p>
+
+                    </div>
+
+                    <!-- FORMULARIO DE RESERVACIÓN -->
+                    <form id="formAsesoria" class="asesoria-formulario">
+
+                        <div class="mb-3">
+
+                            <label for="nombreReservacion" class="form-label">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="nombreReservacion"
+                                maxlength="100"
+                                placeholder="Escribe tu nombre"
+                                autocomplete="name"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="fechaReservacion" class="form-label">
+                                Fecha preferida
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="fechaReservacion"
+                                required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="horaReservacion" class="form-label">
+                                Hora preferida
+                            </label>
+
+                            <input
+                                type="time"
+                                class="form-control"
+                                id="horaReservacion"
+                                required>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="asesoria-boton"
+                            id="botonReservacion">
+
+                            Agendar reservación
+
+                        </button>
+
+                        <p
+                            id="respuestaAsesoria"
+                            class="asesoria-respuesta"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
     <footer class="contacto-footer">
         <div class="container">
+
             <h4>BOTANE</h4>
+
             <p>La naturaleza en cada detalle.</p>
+
             <p>© 2026 Botane. Todos los derechos reservados.</p>
+
         </div>
     </footer>
 
@@ -300,6 +430,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/asesoria.js"></script>
 
     <!-- VALIDACIÓN DEL FORMULARIO DE CONTACTO -->
     <script>
@@ -307,7 +438,9 @@
         const respuestaContacto = document.getElementById("respuestaContacto");
 
         if (formularioContacto && respuestaContacto) {
+
             formularioContacto.addEventListener("submit", function (evento) {
+
                 evento.preventDefault();
 
                 if (!formularioContacto.checkValidity()) {
@@ -319,6 +452,7 @@
                     "¡Gracias por contactarnos! Tu mensaje fue validado en esta demostración.";
 
                 formularioContacto.reset();
+
             });
         }
     </script>
