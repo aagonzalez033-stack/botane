@@ -1,5 +1,10 @@
 
+// ==========================================
+// BOTANE | GESTIÓN DE ASESORÍAS
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", () => {
+
     const formulario = document.getElementById("formAsesoria");
 
     if (!formulario) return;
@@ -10,30 +15,59 @@ document.addEventListener("DOMContentLoaded", () => {
     const respuesta = document.getElementById("respuestaAsesoria");
     const boton = document.getElementById("botonReservacion");
 
-    // Obtener la fecha actual en horario local
-    const hoy = new Date();
-    const fechaLocal = new Date(
-        hoy.getTime() - hoy.getTimezoneOffset() * 60000
-    ).toISOString().split("T")[0];
+    // ==========================================
+    // FECHA LOCAL
+    // ==========================================
 
-    // Evitar que se seleccionen fechas anteriores
+    function obtenerFechaLocal() {
+        const hoy = new Date();
+
+        return new Date(
+            hoy.getTime() - hoy.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+    }
+
+    const fechaLocal = obtenerFechaLocal();
+
+    // No permitir fechas anteriores al día actual.
     fecha.min = fechaLocal;
 
+    // ==========================================
+    // ENVIAR SOLICITUD
+    // ==========================================
+
     formulario.addEventListener("submit", async (evento) => {
+
         evento.preventDefault();
+
         respuesta.textContent = "";
+
+        if (!formulario.checkValidity()) {
+            formulario.reportValidity();
+            return;
+        }
 
         const nombreCliente = nombre.value.trim();
         const fechaElegida = fecha.value;
         const horaElegida = hora.value;
 
+        // Validar campos.
         if (!nombreCliente || !fechaElegida || !horaElegida) {
             respuesta.textContent = "Completa todos los campos.";
             return;
         }
 
-        if (fechaElegida < fechaLocal) {
-            respuesta.textContent = "Selecciona una fecha válida.";
+        // Validar fecha.
+        if (fechaElegida < obtenerFechaLocal()) {
+            respuesta.textContent =
+                "Selecciona una fecha igual o posterior a hoy.";
+            return;
+        }
+
+        // Validar nombre.
+        if (nombreCliente.length > 100) {
+            respuesta.textContent =
+                "El nombre no puede superar los 100 caracteres.";
             return;
         }
 
@@ -41,7 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
         boton.textContent = "Enviando solicitud...";
 
         try {
-            // Comprobar que el cliente haya iniciado sesión
+
+            // ==========================================
+            // COMPROBAR SESIÓN
+            // ==========================================
+
             const { data, error: errorUsuario } =
                 await supabaseClient.auth.getUser();
 
@@ -51,11 +89,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!usuario) {
                 respuesta.textContent =
-                    "Inicia sesión para solicitar una asesoría.";
+                    "Para solicitar una asesoría, primero inicia sesión en tu cuenta.";
+
                 return;
             }
 
-            // Guardar la reservación en Supabase
+            // ==========================================
+            // GUARDAR EN SUPABASE
+            // ==========================================
+
             const { error } = await supabaseClient
                 .from("reservaciones")
                 .insert({
@@ -68,7 +110,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (error) throw error;
 
-            // Mostrar confirmación
+            // ==========================================
+            // CONFIRMACIÓN DE SOLICITUD
+            // ==========================================
+
             const fechaMostrar = new Date(
                 `${fechaElegida}T12:00:00`
             ).toLocaleDateString("es-MX", {
@@ -83,16 +128,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Nos pondremos en contacto contigo para confirmar la disponibilidad.";
 
             formulario.reset();
-            fecha.min = fechaLocal;
+
+            fecha.min = obtenerFechaLocal();
 
         } catch (error) {
-            console.error("Error al registrar la solicitud:", error);
+
+            console.error(
+                "Error al registrar la asesoría:",
+                error
+            );
 
             respuesta.textContent =
                 "No pudimos registrar tu solicitud. Inténtalo nuevamente.";
+
         } finally {
+
             boton.disabled = false;
             boton.textContent = "Agendar reservación";
+
         }
+
     });
+
 });
