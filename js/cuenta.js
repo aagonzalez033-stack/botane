@@ -15,6 +15,9 @@ const mensajeRegistro = document.getElementById("mensajeRegistro");
 const mensajeLogin = document.getElementById("mensajeLogin");
 const mensajePerfil = document.getElementById("mensajePerfil");
 
+const btnAdministracion = document.getElementById("btnAdministracion");
+const btnCerrarSesion = document.getElementById("btnCerrarSesion");
+
 // ELEMENTOS DE FOTOGRAFÍA
 const avatarImagen = document.getElementById("avatarImagen");
 const avatarArchivo = document.getElementById("avatarArchivo");
@@ -72,6 +75,10 @@ function mostrarVista(usuarioAutenticado) {
     if (seccionPerfil) {
         seccionPerfil.hidden = !usuarioAutenticado;
     }
+
+    if (!usuarioAutenticado && btnAdministracion) {
+        btnAdministracion.classList.add("d-none");
+    }
 }
 
 function obtenerValor(id) {
@@ -103,6 +110,39 @@ function formatearFecha(fecha) {
         month: "long",
         year: "numeric"
     });
+}
+
+// ==========================================
+// PERMISOS DE ADMINISTRACIÓN
+// ==========================================
+
+async function verificarPermisosAdministracion(usuario) {
+    if (!btnAdministracion) return;
+
+    // Ocultar el botón antes de comprobar los permisos.
+    btnAdministracion.classList.add("d-none");
+
+    if (!usuario) return;
+
+    try {
+        const { data, error } = await supabaseClient.rpc(
+            "es_administrador"
+        );
+
+        if (error) throw error;
+
+        if (data === true) {
+            btnAdministracion.classList.remove("d-none");
+        }
+
+    } catch (error) {
+        console.error(
+            "No se pudieron verificar los permisos de administrador:",
+            error
+        );
+
+        btnAdministracion.classList.add("d-none");
+    }
 }
 
 // ==========================================
@@ -354,6 +394,10 @@ async function cargarPerfil(usuario) {
     if (!usuario) return;
 
     mostrarVista(true);
+
+    // Comprobar si el usuario tiene permisos de administrador.
+    await verificarPermisosAdministracion(usuario);
+
     asignarValor("perfilCorreo", usuario.email);
     mostrarAvatar("");
 
@@ -796,8 +840,6 @@ if (formLogin) {
 // ==========================================
 // CERRAR SESIÓN
 // ==========================================
-
-const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
 if (btnCerrarSesion) {
     btnCerrarSesion.addEventListener("click", async () => {
