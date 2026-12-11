@@ -1,1 +1,269 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel administrativo de Botane">
+    <title>Administración | Botane</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a href="index.html" class="admin-brand">
+                Botane <span>Administración</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    Ver tienda
+                </a>
+                <button id="btnCerrarSesionAdmin" class="btn btn-light btn-sm">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid admin-container">
+
+        <section id="mensajeCargaAdmin" class="admin-message">
+            Verificando permisos de administrador...
+        </section>
+
+        <section id="accesoDenegado" class="admin-message d-none">
+            <h2>Acceso restringido</h2>
+            <p>No tienes permisos para acceder al panel administrativo.</p>
+            <a href="cuenta.html" class="btn btn-success">
+                Ir a mi cuenta
+            </a>
+        </section>
+
+        <section id="panelAdmin" class="d-none">
+
+            <div class="admin-welcome">
+                <h1>Panel administrativo</h1>
+                <p>Gestiona los productos, pedidos, clientes y reservaciones de Botane.</p>
+            </div>
+
+            <nav class="admin-navigation">
+                <button class="admin-nav-btn active" data-admin-vista="productos">
+                    Productos
+                </button>
+                <button class="admin-nav-btn" data-admin-vista="pedidos">
+                    Pedidos
+                </button>
+                <button class="admin-nav-btn" data-admin-vista="clientes">
+                    Clientes
+                </button>
+                <button class="admin-nav-btn" data-admin-vista="reservaciones">
+                    Reservaciones
+                </button>
+            </nav>
+
+            <!-- PRODUCTOS -->
+            <section class="admin-section" data-admin-seccion="productos">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Productos</h2>
+                        <p>Agrega, modifica y administra el catálogo.</p>
+                    </div>
+                    <button id="btnNuevoProducto" class="btn btn-success">
+                        Agregar producto
+                    </button>
+                </div>
+
+                <div id="formularioProducto" class="admin-card d-none">
+                    <h3 id="tituloFormularioProducto">Nuevo producto</h3>
+
+                    <form id="formProducto">
+                        <input type="hidden" id="productoId">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombreProducto" class="form-label">Nombre</label>
+                                <input type="text" id="nombreProducto" class="form-control" required maxlength="120">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="categoriaProducto" class="form-label">Categoría</label>
+                                <input type="text" id="categoriaProducto" class="form-control" required maxlength="80">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="precioProducto" class="form-label">Precio</label>
+                                <input type="number" id="precioProducto" class="form-control" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="existenciaProducto" class="form-label">Existencias</label>
+                                <input type="number" id="existenciaProducto" class="form-control" min="0" step="1" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="descripcionProducto" class="form-label">Descripción</label>
+                                <textarea id="descripcionProducto" class="form-control" rows="3"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="imagenProducto" class="form-label">URL de imagen</label>
+                                <input type="url" id="imagenProducto" class="form-control" placeholder="https://ejemplo.com/imagen.jpg">
+                            </div>
+
+                            <div class="col-12 d-flex gap-2">
+                                <button type="submit" class="btn btn-success">
+                                    Guardar producto
+                                </button>
+                                <button type="button" id="btnCancelarProducto" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="mensajeProducto" class="mt-3" role="status"></div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Existencias</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaProductosAdmin">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        Cargando productos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PEDIDOS -->
+            <section class="admin-section d-none" data-admin-seccion="pedidos">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Pedidos</h2>
+                        <p>Consulta las compras y actualiza su estado.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Pago</th>
+                                    <th>Estado del pedido</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaPedidosAdmin">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        Cargando pedidos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLIENTES -->
+            <section class="admin-section d-none" data-admin-seccion="clientes">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Clientes</h2>
+                        <p>Consulta la información de los usuarios registrados.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Municipio</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaClientesAdmin">
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        Cargando clientes...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESERVACIONES -->
+            <section class="admin-section d-none" data-admin-seccion="reservaciones">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Reservaciones</h2>
+                        <p>Consulta y administra las solicitudes de asesoría.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaReservacionesAdmin">
+                                <tr>
+                                    <td colspan="5" class="text-center">
+                                        Cargando reservaciones...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <p>Botane | La naturaleza en cada detalle</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
