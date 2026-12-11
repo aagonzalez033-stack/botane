@@ -1,0 +1,272 @@
+
+/* ==========================================
+   BOTANE | PANEL ADMINISTRATIVO
+========================================== */
+
+:root {
+    --verde-oscuro: #244C35;
+    --verde: #56845B;
+    --verde-claro: #A7BD91;
+    --fondo-verde: #E5EEDC;
+    --crema: #F8F3E8;
+    --blanco: #FFFEFA;
+    --dorado: #C58A52;
+    --texto: #343A34;
+    --gris: #747B74;
+    --borde: #E3E8DF;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--crema);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ENCABEZADO */
+
+.admin-header {
+    background: var(--verde-oscuro);
+    color: white;
+    padding: 18px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.admin-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.admin-brand span {
+    margin-left: 8px;
+    color: var(--verde-claro);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* CONTENIDO */
+
+.admin-container {
+    max-width: 1500px;
+    min-height: 75vh;
+    padding: 35px 25px;
+}
+
+.admin-welcome {
+    margin-bottom: 28px;
+}
+
+.admin-welcome h1 {
+    color: var(--verde-oscuro);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.admin-welcome p,
+.admin-section-heading p {
+    color: var(--gris);
+    margin-bottom: 0;
+}
+
+/* NAVEGACIÓN */
+
+.admin-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.admin-nav-btn {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 11px 20px;
+    background: var(--blanco);
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.admin-nav-btn:hover {
+    background: var(--fondo-verde);
+}
+
+.admin-nav-btn.active {
+    background: var(--verde-oscuro);
+    color: white;
+    border-color: var(--verde-oscuro);
+}
+
+/* SECCIONES */
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-section-heading h2 {
+    color: var(--verde-oscuro);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.admin-card {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(36, 76, 53, 0.04);
+}
+
+.admin-card h3 {
+    color: var(--verde-oscuro);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* TABLAS */
+
+.admin-card .table {
+    margin-bottom: 0;
+    color: var(--texto);
+    white-space: nowrap;
+}
+
+.admin-card .table thead th {
+    background: var(--fondo-verde);
+    color: var(--verde-oscuro);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 14px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.admin-card .table tbody td {
+    padding: 14px;
+    vertical-align: middle;
+    border-color: var(--borde);
+}
+
+.admin-card .table tbody tr:hover {
+    background: #FAFCF8;
+}
+
+/* FORMULARIOS */
+
+.admin-card .form-label {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+}
+
+.admin-card .form-control {
+    border-color: var(--borde);
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+
+.admin-card .form-control:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 0.2rem rgba(86, 132, 91, 0.15);
+}
+
+/* BOTONES */
+
+.btn-success {
+    background: var(--verde);
+    border-color: var(--verde);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+.btn-outline-secondary {
+    color: var(--gris);
+}
+
+/* MENSAJES */
+
+.admin-message {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    margin: 35px auto;
+    max-width: 650px;
+}
+
+.admin-message h2 {
+    color: var(--verde-oscuro);
+    font-weight: 700;
+}
+
+.admin-message p {
+    color: var(--gris);
+}
+
+/* PIE DE PÁGINA */
+
+.admin-footer {
+    background: var(--verde-oscuro);
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+.admin-footer p {
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 25px 15px;
+    }
+
+    .admin-header .container-fluid {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .admin-brand {
+        font-size: 1.25rem;
+    }
+
+    .admin-welcome h1 {
+        font-size: 1.6rem;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-card {
+        padding: 15px;
+    }
+
+    .admin-navigation {
+        gap: 7px;
+    }
+
+    .admin-nav-btn {
+        padding: 9px 13px;
+        font-size: 0.9rem;
+    }
+}
