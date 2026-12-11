@@ -94,9 +94,7 @@ async function verificarAdministrador() {
 
         if (sesionError) throw sesionError;
 
-        const sesion = sesionData.session;
-
-        if (!sesion) {
+        if (!sesionData.session) {
             window.location.replace("cuenta.html");
             return false;
         }
@@ -129,7 +127,7 @@ async function verificarAdministrador() {
 }
 
 // ==========================================
-// NAVEGACIÓN DEL PANEL
+// NAVEGACIÓN
 // ==========================================
 
 document.querySelectorAll("[data-admin-vista]").forEach(boton => {
@@ -158,7 +156,7 @@ async function cargarProductosAdmin() {
 
     const { data, error } = await supabaseClient
         .from("productos")
-        .select("id, nombre, categoria, precio, existencia, activo")
+        .select("id, nombre, categoria, descripcion, precio, imagen_url, existencia, activo")
         .order("nombre", { ascending: true });
 
     if (error) throw error;
@@ -225,8 +223,9 @@ function editarProducto(producto) {
     document.getElementById("imagenProducto").value =
         producto.imagen_url || "";
 
-    document.getElementById("mensajeProducto").className = "mt-3";
-    document.getElementById("mensajeProducto").textContent = "";
+    const mensaje = document.getElementById("mensajeProducto");
+    mensaje.className = "mt-3";
+    mensaje.textContent = "";
 
     formularioProducto.classList.remove("d-none");
     formularioProducto.scrollIntoView({ behavior: "smooth" });
@@ -316,7 +315,6 @@ formProducto.addEventListener("submit", async evento => {
         }
 
         await cargarProductosAdmin();
-
         setTimeout(limpiarFormularioProducto, 1000);
 
     } catch (error) {
@@ -461,8 +459,9 @@ async function actualizarEstadoPedido(id) {
         pedidoActual.estado !== "pagado"
     ) {
         alert(
-            "No marques el pedido como pagado desde aquí. El estado del pago debe confirmarse mediante el proveedor de pago."
+            "No marques el pedido como pagado desde aquí. El pago debe confirmarse mediante el proveedor de pago."
         );
+
         selector.value = pedidoActual.estado;
         return;
     }
@@ -491,7 +490,7 @@ async function cargarClientesAdmin() {
 
     const { data, error } = await supabaseClient
         .from("perfiles")
-        .select("id, nombre_completo, telefono, municipio, estado")
+        .select("id, nombre_completo, telefono, municipio, estado, rol")
         .order("nombre_completo", { ascending: true });
 
     if (error) throw error;
@@ -636,6 +635,7 @@ async function iniciarPanelAdmin() {
 
     } catch (error) {
         console.error("Error al cargar el panel:", error);
+
         alert(
             "El panel se abrió, pero ocurrió un error al consultar algunos datos. Revisa la consola del navegador."
         );
