@@ -31,7 +31,7 @@ const TIPOS_AVATAR_PERMITIDOS = [
     "image/webp"
 ];
 
-// Imagen predeterminada integrada, sin necesitar otro archivo.
+// Imagen predeterminada integrada.
 const AVATAR_DEFAULT = "data:image/svg+xml;charset=UTF-8," +
     encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
@@ -96,7 +96,9 @@ function formatearMoneda(valor) {
 function formatearFecha(fecha) {
     if (!fecha) return "Fecha no disponible";
 
-    return new Date(fecha).toLocaleDateString("es-MX", {
+    const fechaLocal = new Date(`${fecha}T12:00:00`);
+
+    return fechaLocal.toLocaleDateString("es-MX", {
         day: "2-digit",
         month: "long",
         year: "numeric"
@@ -154,7 +156,7 @@ async function obtenerUsuarioActual() {
     return data.user;
 }
 
-// Seleccionar una fotografía y mostrar una vista previa.
+// Seleccionar fotografía y mostrar vista previa.
 if (avatarArchivo) {
     avatarArchivo.addEventListener("change", () => {
         const archivo = avatarArchivo.files[0];
@@ -167,9 +169,12 @@ if (avatarArchivo) {
             const vistaPrevia = URL.createObjectURL(archivo);
             mostrarAvatar(vistaPrevia);
 
+            mostrarMensaje(mensajeAvatar, "");
+
         } catch (error) {
             mostrarMensaje(mensajeAvatar, error.message, "danger");
             avatarArchivo.value = "";
+            mostrarAvatar("");
         }
     });
 }
@@ -191,13 +196,9 @@ if (btnSubirAvatar) {
             );
 
             const usuario = await obtenerUsuarioActual();
-
             const extension = obtenerExtensionImagen(archivo.type);
-
-            // Cada usuario tiene su propio archivo.
             const rutaAvatar = `${usuario.id}/avatar.${extension}`;
 
-            // Si cambia de formato, se elimina el archivo anterior.
             const { data: perfilActual, error: errorPerfil } =
                 await supabaseClient
                     .from("perfiles")
@@ -225,7 +226,6 @@ if (btnSubirAvatar) {
 
             const nuevaUrl = urlPublica.publicUrl;
 
-            // Guardar la dirección en el perfil del usuario.
             const { error: errorActualizacion } = await supabaseClient
                 .from("perfiles")
                 .update({
@@ -235,23 +235,25 @@ if (btnSubirAvatar) {
 
             if (errorActualizacion) throw errorActualizacion;
 
-            // Eliminar el archivo anterior si tenía otra extensión.
             if (perfilActual.avatar_url) {
-                const extensiones = ["jpg", "png", "webp"];
-
-                const archivosAnteriores = extensiones
+                const archivosAnteriores = ["jpg", "png", "webp"]
                     .filter(ext => ext !== extension)
                     .map(ext => `${usuario.id}/avatar.${ext}`);
 
-                await supabaseClient
+                const { error: errorLimpieza } = await supabaseClient
                     .storage
                     .from(BUCKET_AVATARS)
                     .remove(archivosAnteriores);
+
+                if (errorLimpieza) {
+                    console.warn(
+                        "No se pudieron eliminar algunas fotografías anteriores:",
+                        errorLimpieza
+                    );
+                }
             }
 
-            // Evitar mostrar una versión anterior por caché.
             mostrarAvatar(`${nuevaUrl}?actualizacion=${Date.now()}`);
-
             avatarArchivo.value = "";
 
             mostrarMensaje(
@@ -296,9 +298,7 @@ if (btnEliminarAvatar) {
 
             const usuario = await obtenerUsuarioActual();
 
-            const extensiones = ["jpg", "png", "webp"];
-
-            const archivos = extensiones.map(
+            const archivos = ["jpg", "png", "webp"].map(
                 extension => `${usuario.id}/avatar.${extension}`
             );
 
@@ -354,9 +354,7 @@ async function cargarPerfil(usuario) {
     if (!usuario) return;
 
     mostrarVista(true);
-
     asignarValor("perfilCorreo", usuario.email);
-
     mostrarAvatar("");
 
     try {
@@ -409,7 +407,11 @@ async function cargarPerfil(usuario) {
         );
     }
 
-    await cargarPedidos(usuario.id);
+    // Los historiales se cargan aunque falle la consulta del perfil.
+    await Promise.all([
+        cargarPedidos(usuario.id),
+        cargarReservaciones(usuario.id)
+    ]);
 }
 
 // ==========================================
@@ -505,10 +507,12 @@ async function cargarPedidos(usuarioId) {
             tarjeta.className = "border rounded p-3 mb-3";
 
             const encabezado = document.createElement("div");
-            encabezado.className = "d-flex justify-content-between flex-wrap gap-2";
+            encabezado.className =
+                "d-flex justify-content-between flex-wrap gap-2";
 
             const numero = document.createElement("strong");
-            numero.textContent = `Pedido #${String(pedido.id).slice(0, 8)}`;
+            numero.textContent =
+                `Pedido #${String(pedido.id).slice(0, 8)}`;
 
             const fecha = document.createElement("span");
             fecha.className = "small text-muted";
@@ -530,7 +534,6 @@ async function cargarPedidos(usuarioId) {
                 `Pago: ${pedido.estado_pago || "Pendiente"} · Método: ${pedido.metodo_pago || "No especificado"}`;
 
             tarjeta.append(encabezado, total, estado, pago);
-
             contenedor.appendChild(tarjeta);
         });
 
@@ -539,6 +542,128 @@ async function cargarPedidos(usuarioId) {
 
         contenedor.textContent =
             "No fue posible consultar tus pedidos. Intenta más tarde.";
+    }
+}
+
+// ==========================================
+// HISTORIAL DE RESERVACIONES
+// ==========================================
+
+async function cargarReservaciones(usuarioId) {
+    const contenedor = document.getElementById("listaReservaciones");
+
+    if (!contenedor) return;
+
+    contenedor.textContent = "Cargando reservaciones...";
+
+    try {
+        const { data: reservaciones, error } = await supabaseClient
+            .from("reservaciones")
+            .select("id, nombre, fecha, hora, estado, creado_en")
+            .eq("usuario_id", usuarioId)
+            .order("creado_en", { ascending: false });
+
+        if (error) throw error;
+
+        contenedor.replaceChildren();
+
+        if (!reservaciones || reservaciones.length === 0) {
+            const mensaje = document.createElement("p");
+            mensaje.className = "text-muted";
+            mensaje.textContent =
+                "Todavía no tienes reservaciones. Puedes solicitar una asesoría desde la sección de Contacto.";
+
+            contenedor.appendChild(mensaje);
+            return;
+        }
+
+        const estados = {
+            pendiente: {
+                texto: "Pendiente",
+                clase: "bg-warning text-dark",
+                descripcion:
+                    "Tu solicitud está pendiente de revisión. Botane se pondrá en contacto contigo para confirmar la disponibilidad."
+            },
+            confirmada: {
+                texto: "Confirmada",
+                clase: "bg-success",
+                descripcion: "Tu asesoría ha sido confirmada."
+            },
+            rechazada: {
+                texto: "Rechazada",
+                clase: "bg-danger",
+                descripcion: "Esta solicitud no pudo ser confirmada."
+            },
+            cancelada: {
+                texto: "Cancelada",
+                clase: "bg-secondary",
+                descripcion: "Esta solicitud fue cancelada."
+            }
+        };
+
+        reservaciones.forEach((reservacion) => {
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "border rounded p-3 mb-3";
+
+            const encabezado = document.createElement("div");
+            encabezado.className =
+                "d-flex justify-content-between align-items-center flex-wrap gap-2";
+
+            const titulo = document.createElement("strong");
+            titulo.textContent =
+                `Asesoría #${String(reservacion.id).slice(0, 8)}`;
+
+            const estado = document.createElement("span");
+
+            const claveEstado = String(
+                reservacion.estado || "pendiente"
+            ).toLowerCase();
+
+            const estadoActual = estados[claveEstado] || {
+                texto: reservacion.estado || "Sin estado",
+                clase: "bg-secondary",
+                descripcion: "Consulta el estado de tu solicitud."
+            };
+
+            estado.className = `badge ${estadoActual.clase}`;
+            estado.textContent = estadoActual.texto;
+
+            encabezado.append(titulo, estado);
+
+            const nombre = document.createElement("p");
+            nombre.className = "mb-2 mt-3";
+            nombre.textContent = `Nombre: ${reservacion.nombre}`;
+
+            const fecha = document.createElement("p");
+            fecha.className = "mb-2";
+            fecha.textContent =
+                `Fecha solicitada: ${formatearFecha(reservacion.fecha)}`;
+
+            const hora = document.createElement("p");
+            hora.className = "mb-2";
+            hora.textContent =
+                `Hora solicitada: ${String(reservacion.hora || "").slice(0, 5) || "No disponible"}`;
+
+            const informacion = document.createElement("p");
+            informacion.className = "small text-muted mb-0";
+            informacion.textContent = estadoActual.descripcion;
+
+            tarjeta.append(
+                encabezado,
+                nombre,
+                fecha,
+                hora,
+                informacion
+            );
+
+            contenedor.appendChild(tarjeta);
+        });
+
+    } catch (error) {
+        console.error("Error al cargar reservaciones:", error);
+
+        contenedor.textContent =
+            "No fue posible consultar tus reservaciones. Intenta más tarde.";
     }
 }
 
