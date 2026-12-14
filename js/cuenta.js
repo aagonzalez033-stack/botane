@@ -1,4 +1,3 @@
-
 // ==========================================
 // BOTANE | GESTIÓN DE CUENTAS
 // ==========================================
@@ -514,7 +513,6 @@ if (formPerfil) {
         }
     });
 }
-
 // ==========================================
 // HISTORIAL DE PEDIDOS
 // ==========================================
@@ -525,6 +523,37 @@ async function cargarPedidos(usuarioId) {
     if (!contenedor) return;
 
     contenedor.textContent = "Cargando pedidos...";
+
+    const etapas = [
+        { estado: "pendiente", texto: "Recibido" },
+        { estado: "pagado", texto: "Confirmado" },
+        { estado: "preparando", texto: "Preparando" },
+        { estado: "enviado", texto: "Enviado" },
+        { estado: "entregado", texto: "Entregado" }
+    ];
+
+    const nombresEstado = {
+        pendiente: "Pedido recibido",
+        pagado: "Pago confirmado",
+        preparando: "En preparación",
+        enviado: "Pedido enviado",
+        entregado: "Pedido entregado",
+        cancelado: "Pedido cancelado"
+    };
+
+    const nombresPago = {
+        pendiente: "Pendiente",
+        aprobado: "Aprobado",
+        rechazado: "Rechazado",
+        reembolsado: "Reembolsado"
+    };
+
+    const crearTexto = (etiqueta, contenido, clase = "") => {
+        const elemento = document.createElement("p");
+        elemento.className = clase;
+        elemento.textContent = `${etiqueta}${contenido}`;
+        return elemento;
+    };
 
     try {
         const { data: pedidos, error } = await supabaseClient
@@ -541,22 +570,21 @@ async function cargarPedidos(usuarioId) {
             const mensaje = document.createElement("p");
             mensaje.className = "text-muted";
             mensaje.textContent = "Todavía no tienes pedidos registrados.";
-
             contenedor.appendChild(mensaje);
             return;
         }
 
         pedidos.forEach((pedido) => {
-            const tarjeta = document.createElement("div");
+            const tarjeta = document.createElement("article");
             tarjeta.className = "border rounded p-3 mb-3";
 
             const encabezado = document.createElement("div");
             encabezado.className =
-                "d-flex justify-content-between flex-wrap gap-2";
+                "d-flex justify-content-between align-items-center flex-wrap gap-2";
 
             const numero = document.createElement("strong");
             numero.textContent =
-                `Pedido #${String(pedido.id).slice(0, 8)}`;
+                `Pedido #${String(pedido.id).slice(0, 8).toUpperCase()}`;
 
             const fecha = document.createElement("span");
             fecha.className = "small text-muted";
@@ -564,26 +592,118 @@ async function cargarPedidos(usuarioId) {
 
             encabezado.append(numero, fecha);
 
-            const total = document.createElement("p");
-            total.className = "mb-1 mt-2";
-            total.textContent = `Total: ${formatearMoneda(pedido.total)}`;
+            const total = crearTexto(
+                "Total: ",
+                formatearMoneda(pedido.total),
+                "mt-3 mb-1 fw-semibold"
+            );
 
-            const estado = document.createElement("p");
-            estado.className = "mb-1";
-            estado.textContent = `Estado: ${pedido.estado || "Pendiente"}`;
+            const estadoActual = String(pedido.estado || "pendiente").toLowerCase();
+            const estado = document.createElement("span");
+            estado.className = "badge rounded-pill " +
+                (estadoActual === "cancelado"
+                    ? "bg-danger"
+                    : estadoActual === "entregado"
+                        ? "bg-success"
+                        : "bg-secondary");
+            estado.textContent =
+                nombresEstado[estadoActual] || "Estado no disponible";
 
-            const pago = document.createElement("p");
-            pago.className = "mb-0 small text-muted";
-            pago.textContent =
-                `Pago: ${pedido.estado_pago || "Pendiente"} · Método: ${pedido.metodo_pago || "No especificado"}`;
+            const resumenEstado = document.createElement("div");
+            resumenEstado.className = "mb-3";
+            resumenEstado.appendChild(estado);
 
-            tarjeta.append(encabezado, total, estado, pago);
+            tarjeta.append(encabezado, total, resumenEstado);
+
+            if (estadoActual === "cancelado") {
+                const cancelado = document.createElement("div");
+                cancelado.className = "alert alert-danger py-2 mb-3";
+                cancelado.textContent =
+                    "Este pedido fue cancelado. Si necesitas más información, contacta al equipo de Botane.";
+                tarjeta.appendChild(cancelado);
+            } else {
+                const tituloSeguimiento = document.createElement("p");
+                tituloSeguimiento.className = "fw-semibold mb-2";
+                tituloSeguimiento.textContent = "Seguimiento de tu pedido";
+                tarjeta.appendChild(tituloSeguimiento);
+
+                const indiceActual = etapas.findIndex(
+                    etapa => etapa.estado === estadoActual
+                );
+                const indiceProgreso = indiceActual >= 0 ? indiceActual : 0;
+
+                const lineaTiempo = document.createElement("div");
+                lineaTiempo.className =
+                    "d-flex flex-wrap justify-content-between gap-2 mb-3";
+
+                etapas.forEach((etapa, indice) => {
+                    const paso = document.createElement("div");
+                    paso.className =
+                        "d-flex flex-column align-items-center text-center flex-fill";
+                    paso.style.minWidth = "75px";
+
+                    const circulo = document.createElement("span");
+                    circulo.className =
+                        "d-flex align-items-center justify-content-center rounded-circle mb-2";
+                    circulo.style.width = "30px";
+                    circulo.style.height = "30px";
+                    circulo.style.fontSize = "0.85rem";
+                    circulo.style.fontWeight = "700";
+
+                    if (indice <= indiceProgreso) {
+                        circulo.classList.add("bg-success", "text-white");
+                        circulo.textContent = "✓";
+                    } else {
+                        circulo.classList.add("bg-light", "text-secondary");
+                        circulo.textContent = String(indice + 1);
+                    }
+
+                    const textoPaso = document.createElement("span");
+                    textoPaso.className = "small";
+                    textoPaso.textContent = etapa.texto;
+
+                    if (indice === indiceProgreso) {
+                        textoPaso.classList.add("fw-bold", "text-success");
+                    } else {
+                        textoPaso.classList.add("text-muted");
+                    }
+
+                    paso.append(circulo, textoPaso);
+                    lineaTiempo.appendChild(paso);
+                });
+
+                tarjeta.appendChild(lineaTiempo);
+            }
+
+            const estadoPago = String(
+                pedido.estado_pago || "pendiente"
+            ).toLowerCase();
+
+            const informacionPago = document.createElement("div");
+            informacionPago.className = "border-top pt-2";
+
+            informacionPago.appendChild(
+                crearTexto(
+                    "Estado del pago: ",
+                    nombresPago[estadoPago] || "No disponible",
+                    "small mb-1"
+                )
+            );
+
+            informacionPago.appendChild(
+                crearTexto(
+                    "Método de pago: ",
+                    pedido.metodo_pago || "No especificado",
+                    "small text-muted mb-0"
+                )
+            );
+
+            tarjeta.appendChild(informacionPago);
             contenedor.appendChild(tarjeta);
         });
 
     } catch (error) {
         console.error("Error al cargar pedidos:", error);
-
         contenedor.textContent =
             "No fue posible consultar tus pedidos. Intenta más tarde.";
     }
@@ -710,7 +830,6 @@ async function cargarReservaciones(usuarioId) {
             "No fue posible consultar tus reservaciones. Intenta más tarde.";
     }
 }
-
 // ==========================================
 // REGISTRO DE CLIENTES
 // ==========================================
